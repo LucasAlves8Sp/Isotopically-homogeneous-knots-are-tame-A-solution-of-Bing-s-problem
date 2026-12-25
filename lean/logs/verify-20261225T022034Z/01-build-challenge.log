@@ -1,0 +1,64 @@
+⚠ [2772/2773] Built Challenge (3.7s)
+warning: Challenge.lean:625:8: declaration uses `sorry`
+warning: Challenge.lean:631:8: declaration uses `sorry`
+warning: Challenge.lean:635:8: declaration uses `sorry`
+warning: Challenge.lean:640:8: declaration uses `sorry`
+warning: Challenge.lean:646:8: declaration uses `sorry`
+warning: Challenge.lean:651:8: declaration uses `sorry`
+warning: Challenge.lean:656:8: declaration uses `sorry`
+warning: Challenge.lean:661:8: declaration uses `sorry`
+warning: Challenge.lean:668:8: declaration uses `sorry`
+warning: Challenge.lean:671:8: declaration uses `sorry`
+warning: Challenge.lean:676:8: declaration uses `sorry`
+warning: Challenge.lean:682:8: declaration uses `sorry`
+warning: Challenge.lean:686:8: declaration uses `sorry`
+warning: Challenge.lean:691:8: declaration uses `sorry`
+warning: Challenge.lean:699:8: declaration uses `sorry`
+warning: Challenge.lean:708:8: declaration uses `sorry`
+warning: Challenge.lean:715:8: declaration uses `sorry`
+warning: Challenge.lean:721:8: declaration uses `sorry`
+warning: Challenge.lean:726:8: declaration uses `sorry`
+warning: Challenge.lean:730:8: declaration uses `sorry`
+warning: Challenge.lean:737:8: declaration uses `sorry`
+warning: Challenge.lean:744:8: declaration uses `sorry`
+warning: Challenge.lean:761:8: declaration uses `sorry`
+warning: Challenge.lean:767:8: declaration uses `sorry`
+warning: Challenge.lean:774:8: declaration uses `sorry`
+warning: Challenge.lean:778:8: declaration uses `sorry`
+warning: Challenge.lean:785:8: declaration uses `sorry`
+warning: Challenge.lean:794:17: `Set.diff_subset_diff_left` has been deprecated: Use `Set.sdiff_subset_sdiff_left` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset_s̲diff_left
+warning: Challenge.lean:795:25: `Set.diff_subset_diff_left` has been deprecated: Use `Set.sdiff_subset_sdiff_left` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset_s̲diff_left
+warning: Challenge.lean:795:61: `Set.diff_subset_diff_left` has been deprecated: Use `Set.sdiff_subset_sdiff_left` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset_s̲diff_left
+warning: Challenge.lean:796:37: `Set.diff_subset_diff_left` has been deprecated: Use `Set.sdiff_subset_sdiff_left` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset_s̲diff_left
+warning: Challenge.lean:790:8: declaration uses `sorry`
+warning: Challenge.lean:801:8: declaration uses `sorry`
+warning: Challenge.lean:807:8: declaration uses `sorry`
+warning: Challenge.lean:811:8: declaration uses `sorry`
+warning: Challenge.lean:816:8: declaration uses `sorry`
+warning: Challenge.lean:822:8: declaration uses `sorry`
+warning: Challenge.lean:830:8: declaration uses `sorry`
+warning: Challenge.lean:835:8: declaration uses `sorry`
+warning: Challenge.lean:841:8: declaration uses `sorry`
+warning: Challenge.lean:849:8: declaration uses `sorry`
+warning: Challenge.lean:854:8: declaration uses `sorry`
+warning: Challenge.lean:862:8: declaration uses `sorry`
+warning: Challenge.lean:866:8: declaration uses `sorry`
+warning: Challenge.lean:873:8: declaration uses `sorry`
+warning: Challenge.lean:882:8: declaration uses `sorry`
+warning: Challenge.lean:888:8: declaration uses `sorry`
+warning: Challenge.lean:894:8: declaration uses `sorry`
+warning: Challenge.lean:901:8: declaration uses `sorry`
+warning: Challenge.lean:909:8: declaration uses `sorry`
+Build completed successfully (2773 jobs).

@@ -1,0 +1,27 @@
+{
+  "title": "Isotopically homogeneous knots are tame: a solution of Bing's problem",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Bing asked whether a simple closed curve K in 3-space must be tame if every point of K can be carried to every other point by an ambient isotopy that preserves K at each time. Shilepsky conjectured that the answer is yes. The paper proves that it is. More precisely, a single point of K is locally flat exactly when some K-preserving isotopy moves it, even if the isotopy is defined only near that point.</p><p><b>Lean formalization.</b> 46 statements of the paper are proved in Lean 4 (v4.35.0-rc2) with Mathlib, using only Lean's standard axioms. 14 of them have no hypothesis. The others, including Theorem A and the answer to Bing's question, are proved <b>from explicit hypotheses</b> that stand for published theorems that Mathlib lacks (among them the Poincaré conjecture and theorems of Gabai, Stallings, and Boyd and Wright). Theorem D is not formalized. Code: <a href=\"https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem\">https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem</a>, folder lean/.</p><p><b>Use of AI.</b> See AI_DISCLOSURE.md.</p><p><b>Status.</b> Preprint, not peer reviewed.</p>",
+  "creators": [
+    {
+      "name": "Alves de Almeida, Lucas",
+      "affiliation": "Independent researcher",
+      "orcid": "0009-0009-5606-7291"
+    }
+  ],
+  "keywords": [
+    "wild knot",
+    "tame knot",
+    "ambient isotopy",
+    "isotopic homogeneity",
+    "local flatness",
+    "Bing's problem",
+    "Lean 4",
+    "formalization"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "notes": "Not peer reviewed. Mathematics Subject Classification 2020: Primary 57N45, 57M30; Secondary 57K10, 57K30, 57N37, 57S05, 54F15, 54H15."
+}

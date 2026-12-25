@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Isotopically homogeneous knots are tame: a solution of Bing's problem"
+type: article
+authors:
+  - family-names: "Alves de Almeida"
+    given-names: "Lucas"
+    affiliation: "Independent researcher"
+    orcid: "https://orcid.org/0009-0009-5606-7291"
+date-released: "2026-12-24"
+license: CC-BY-4.0
+repository-code: "https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem"
+keywords:
+  - wild knot
+  - tame knot
+  - ambient isotopy
+  - isotopic homogeneity
+  - local flatness
+  - Bing's problem
+  - Lean 4

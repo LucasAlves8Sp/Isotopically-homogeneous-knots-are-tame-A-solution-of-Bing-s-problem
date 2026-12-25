@@ -1,0 +1,588 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Isotopically homogeneous knots are tame (from explicit outside theorems)"
+  description: >-
+    Lean 4 / Mathlib formalization of the paper "Isotopically homogeneous knots are tame: a
+    solution of Bing's problem" (Lucas Alves de Almeida). MOST RESULTS ARE PROVED FROM EXPLICIT
+    HYPOTHESES that stand for published theorems of 3-manifold topology that Mathlib lacks.
+    Theorem A (a point of a 1-manifold K in a 3-manifold is locally flat iff a motion that
+    preserves K at each time moves it) is proved from the 15 outside theorems bundled in
+    MainInputs, and the affirmative answer to Bing's question (Corollary 1.3) from these and
+    (T6), local flatness implies tameness. The outside theorems include the Poincare conjecture,
+    Gabai's theorem that the singular norm equals the Thurston norm, Stallings' fibration
+    theorem, the loop theorem and the theorem of Boyd and Wright on 1-ALG curves. They are
+    arguments of the Lean theorems, never axioms. 14 of the 46 compared statements have no
+    hypothesis, among them the construction of the closed-up manifold, of the periodic family of
+    local maps and of the folding map from a motion, Lemmas 2.1, 3.1 to 3.3, 3.5, 6.1 and 10.1,
+    and the fact that a closed subset of a connected 3-manifold that embeds in a circle does not
+    separate it.
+  authors:
+    - "Lucas Alves de Almeida (ORCID 0009-0009-5606-7291)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Lucas Alves de Almeida"
+
+classification:
+  arxiv: ["math.GT", "math.GN"]
+  msc2020: ["57N45", "57M30", "57K10", "57K30", "57N37", "57S05", "54F15", "54H15"]
+
+sources:
+  - title: "Isotopically homogeneous knots are tame: a solution of Bing's problem"
+    authors:
+      - "Lucas Alves de Almeida"
+    type: "paper"
+    location: "Preprint, December 2026; paper/Isotopically_Homogeneous_Knots_Are_Tame.pdf in https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem"
+    relationship: "formalizes"
+    note: "Not peer reviewed. Section and statement numbers are those of this version."
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Continuum theory problems"
+    authors:
+      - "Wayne Lewis"
+    type: "paper"
+    location: "Topology Proc. 8 (1983), 361-394; Problem 52, p. 373"
+    relationship: "background"
+    note: "Source of Bing's question, which Corollary 1.3 answers. The Lean definition IsotopicallyHomogeneous follows Definition 1.1 of the paper."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Comparator-checked, standard axioms only: the 46 statements of Challenge.lean listed under
+    alignment, each from the explicit hypotheses named in its entry. NOT unconditional: Theorem
+    A, Corollary 1.3 (Bing's problem), Theorems B, C and 3.6 and everything that uses them.
+    Unconditional: fact_T7, lemma_2_1, lemma_3_1, lemma_3_2, lemma_3_3, lemma_3_3_injective,
+    lemma_3_5, sec_4_1_orientation, sec_4_1_translate, lemma_4_1, lemma_4_3, section_4_closing,
+    lemma_6_1, lemma_10_1. Not formalized: Theorem D, Lemma 2.3 (part of the hypothesis
+    TorusNormZero), the last sentence of Corollary 9.7, tameness (as opposed to local flatness
+    at every point) in 3-manifolds other than R^3, and the remarks except 7.3 and 7.6.
+  # 0 in the library and Solution.lean. Challenge.lean has one `sorry` per compared statement
+  # (46), which is the statement-file convention.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "BingProblem.Paper.theorem_A"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "KnotComplementH1"
+          source: "Hatcher AT, Prop. 2B.1(b), Thm. 4.57"
+        - statement: "ArcComplementH1"
+          source: "Hatcher AT, Prop. 2B.1(a)"
+        - statement: "SmallRegions"
+          source: "Moise 1952; Bing 1959; regular neighbourhoods"
+        - statement: "TorusH2"
+          source: "Hatcher AT, Ex. 2.3, 3.7, Prop. 1.33"
+        - statement: "TorusNormZero"
+          source: "Gabai 1983, Cor. 6.18; Person 1993 (closed case: Chen–Matveyev, Geom. Topol. 4 (2000), Thm. 2.3); Lemma 2.3 of the paper for manifolds with boundary"
+        - statement: "IntersectionPairing"
+          source: "Hatcher AT, Thm. 3.43, pp. 249–254"
+        - statement: "HalfLivesHalfDies"
+          source: "Hatcher 3M, Lemma 3.5"
+        - statement: "LocalOrientationClass"
+          source: "Hatcher AT, Lemma 3.27, Thm. 3.43"
+        - statement: "SphereSplitting"
+          source: "Hatcher AT, Thm. 1.20; Hempel, Ch. 3"
+        - statement: "PoincareBall"
+          source: "Perelman 2002–03 + Brown's Schoenflies theorem"
+        - statement: "StallingsFibration"
+          source: "Stallings 1962; Hempel, Thm. 11.6"
+        - statement: "SurfaceGroupsFree"
+          source: "classification of surfaces; Hatcher AT, §1.A"
+        - statement: "EulerCharTori"
+          source: "Hatcher AT, Cor. 3.37"
+        - statement: "BoydWright"
+          source: "Boyd–Wright 1973, Main Theorem, p. 646"
+        - statement: "TorusCompression"
+          source: "Papakyriakopoulos 1957; Hempel, Thm. 4.2"
+    - declaration: "BingProblem.Paper.cor_1_3"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "KnotComplementH1"
+          source: "Hatcher AT, Prop. 2B.1(b), Thm. 4.57"
+        - statement: "ArcComplementH1"
+          source: "Hatcher AT, Prop. 2B.1(a)"
+        - statement: "SmallRegions"
+          source: "Moise 1952; Bing 1959; regular neighbourhoods"
+        - statement: "TorusH2"
+          source: "Hatcher AT, Ex. 2.3, 3.7, Prop. 1.33"
+        - statement: "TorusNormZero"
+          source: "Gabai 1983, Cor. 6.18; Person 1993 (closed case: Chen–Matveyev, Geom. Topol. 4 (2000), Thm. 2.3); Lemma 2.3 of the paper for manifolds with boundary"
+        - statement: "IntersectionPairing"
+          source: "Hatcher AT, Thm. 3.43, pp. 249–254"
+        - statement: "HalfLivesHalfDies"
+          source: "Hatcher 3M, Lemma 3.5"
+        - statement: "LocalOrientationClass"
+          source: "Hatcher AT, Lemma 3.27, Thm. 3.43"
+        - statement: "SphereSplitting"
+          source: "Hatcher AT, Thm. 1.20; Hempel, Ch. 3"
+        - statement: "PoincareBall"
+          source: "Perelman 2002–03 + Brown's Schoenflies theorem"
+        - statement: "StallingsFibration"
+          source: "Stallings 1962; Hempel, Thm. 11.6"
+        - statement: "SurfaceGroupsFree"
+          source: "classification of surfaces; Hatcher AT, §1.A"
+        - statement: "EulerCharTori"
+          source: "Hatcher AT, Cor. 3.37"
+        - statement: "BoydWright"
+          source: "Boyd–Wright 1973, Main Theorem, p. 646"
+        - statement: "TorusCompression"
+          source: "Papakyriakopoulos 1957; Hempel, Thm. 4.2"
+        - statement: "LocallyFlatIsTame"
+          source: "Bing 1954; Moise 1954"
+    - declaration: "BingProblem.Paper.theorem_B"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "KnotComplementH1"
+          source: "Hatcher AT, Prop. 2B.1(b), Thm. 4.57"
+        - statement: "ArcComplementH1"
+          source: "Hatcher AT, Prop. 2B.1(a)"
+        - statement: "SmallRegions"
+          source: "Moise 1952; Bing 1959; regular neighbourhoods"
+        - statement: "TorusH2"
+          source: "Hatcher AT, Ex. 2.3, 3.7, Prop. 1.33"
+        - statement: "TorusNormZero"
+          source: "Gabai 1983, Cor. 6.18; Person 1993 (closed case: Chen–Matveyev, Geom. Topol. 4 (2000), Thm. 2.3); Lemma 2.3 of the paper for manifolds with boundary"
+        - statement: "IntersectionPairing"
+          source: "Hatcher AT, Thm. 3.43, pp. 249–254"
+        - statement: "HalfLivesHalfDies"
+          source: "Hatcher 3M, Lemma 3.5"
+        - statement: "LocalOrientationClass"
+          source: "Hatcher AT, Lemma 3.27, Thm. 3.43"
+        - statement: "SphereSplitting"
+          source: "Hatcher AT, Thm. 1.20; Hempel, Ch. 3"
+        - statement: "PoincareBall"
+          source: "Perelman 2002–03 + Brown's Schoenflies theorem"
+        - statement: "StallingsFibration"
+          source: "Stallings 1962; Hempel, Thm. 11.6"
+        - statement: "SurfaceGroupsFree"
+          source: "classification of surfaces; Hatcher AT, §1.A"
+        - statement: "EulerCharTori"
+          source: "Hatcher AT, Cor. 3.37"
+        - statement: "BoydWright"
+          source: "Boyd–Wright 1973, Main Theorem, p. 646"
+        - statement: "TorusCompression"
+          source: "Papakyriakopoulos 1957; Hempel, Thm. 4.2"
+        - statement: "TubularNeighborhood"
+          source: "Moise 1954; regular neighbourhoods"
+    - declaration: "BingProblem.Paper.theorem_C"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "KnotComplementH1"
+          source: "Hatcher AT, Prop. 2B.1(b), Thm. 4.57"
+        - statement: "ArcComplementH1"
+          source: "Hatcher AT, Prop. 2B.1(a)"
+        - statement: "SmallRegions"
+          source: "Moise 1952; Bing 1959; regular neighbourhoods"
+        - statement: "TorusH2"
+          source: "Hatcher AT, Ex. 2.3, 3.7, Prop. 1.33"
+        - statement: "TorusNormZero"
+          source: "Gabai 1983, Cor. 6.18; Person 1993 (closed case: Chen–Matveyev, Geom. Topol. 4 (2000), Thm. 2.3); Lemma 2.3 of the paper for manifolds with boundary"
+        - statement: "IntersectionPairing"
+          source: "Hatcher AT, Thm. 3.43, pp. 249–254"
+        - statement: "HalfLivesHalfDies"
+          source: "Hatcher 3M, Lemma 3.5"
+        - statement: "LocalOrientationClass"
+          source: "Hatcher AT, Lemma 3.27, Thm. 3.43"
+        - statement: "SphereSplitting"
+          source: "Hatcher AT, Thm. 1.20; Hempel, Ch. 3"
+        - statement: "PoincareBall"
+          source: "Perelman 2002–03 + Brown's Schoenflies theorem"
+        - statement: "StallingsFibration"
+          source: "Stallings 1962; Hempel, Thm. 11.6"
+        - statement: "SurfaceGroupsFree"
+          source: "classification of surfaces; Hatcher AT, §1.A"
+        - statement: "EulerCharTori"
+          source: "Hatcher AT, Cor. 3.37"
+        - statement: "BoydWright"
+          source: "Boyd–Wright 1973, Main Theorem, p. 646"
+        - statement: "TorusCompression"
+          source: "Papakyriakopoulos 1957; Hempel, Thm. 4.2"
+        - statement: "AndersonCurves"
+          source: "Anderson 1958 (two papers)"
+    - declaration: "BingProblem.Paper.theorem_3_6"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "KnotComplementH1"
+          source: "Hatcher AT, Prop. 2B.1(b), Thm. 4.57"
+        - statement: "ArcComplementH1"
+          source: "Hatcher AT, Prop. 2B.1(a)"
+        - statement: "SmallRegions"
+          source: "Moise 1952; Bing 1959; regular neighbourhoods"
+        - statement: "TorusH2"
+          source: "Hatcher AT, Ex. 2.3, 3.7, Prop. 1.33"
+        - statement: "TorusNormZero"
+          source: "Gabai 1983, Cor. 6.18; Person 1993 (closed case: Chen–Matveyev, Geom. Topol. 4 (2000), Thm. 2.3); Lemma 2.3 of the paper for manifolds with boundary"
+        - statement: "IntersectionPairing"
+          source: "Hatcher AT, Thm. 3.43, pp. 249–254"
+        - statement: "HalfLivesHalfDies"
+          source: "Hatcher 3M, Lemma 3.5"
+        - statement: "LocalOrientationClass"
+          source: "Hatcher AT, Lemma 3.27, Thm. 3.43"
+        - statement: "SphereSplitting"
+          source: "Hatcher AT, Thm. 1.20; Hempel, Ch. 3"
+        - statement: "PoincareBall"
+          source: "Perelman 2002–03 + Brown's Schoenflies theorem"
+        - statement: "StallingsFibration"
+          source: "Stallings 1962; Hempel, Thm. 11.6"
+        - statement: "SurfaceGroupsFree"
+          source: "classification of surfaces; Hatcher AT, §1.A"
+        - statement: "EulerCharTori"
+          source: "Hatcher AT, Cor. 3.37"
+    - declaration: "BingProblem.Paper.section_4_closing"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude (Anthropic) agent session with file and shell tools"
+      tool_setup: >-
+        Lean code written in an agent session of 24 December 2026 and compiled in a Linux cloud container (Lean
+        v4.35.0-rc2, Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 built from source). Fresh agents without
+        memory of the writing of the code reviewed the definitions, the hypotheses and the statements against the
+        paper; their reports are in reports/reviews.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud container"
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean code (definitions, hypotheses, statements and proofs) was written by Claude Opus 5.6. The files
+    Classical/ArcMinimal.lean and Classical/ArcParam.lean (arc theorem) are copied from the author's repository on
+    the double midset conjecture (Apache-2.0).
+
+fidelity:
+  divergences: >-
+    (1) Every theorem that is not listed as unconditional takes hypotheses. LoopInputs =
+    KnotComplementH1, ArcComplementH1, SmallRegions, TorusH2, TorusNormZero,
+    IntersectionPairing, HalfLivesHalfDies, LocalOrientationClass, SphereSplitting,
+    PoincareBall, StallingsFibration, SurfaceGroupsFree, EulerCharTori. MainInputs = LoopInputs
+    and BoydWright, TorusCompression. In words: KnotComplementH1: `H₁(ℝ³∖K) ≅ ℤ`, the
+    isomorphism given by a map `ℝ³∖K → S¹`. ArcComplementH1: loops in the complement of an arc
+    in `ℝ³` are null-homologous. SmallRegions: (T5) compact connected subsets of 3-manifolds
+    have small neighbourhoods that are compact regions with bicollared boundary and connected
+    interior. TorusH2: `H₂(𝕋²) ≅ ℤ`; a self-map of `𝕋²` acts on it by the determinant on `H¹`;
+    maps `S² → 𝕋²` are zero on `H₂`. TorusNormZero: (T2) the class of a singular torus in a
+    compact region is a sum of classes of disjoint embedded tori and spheres.
+    IntersectionPairing: a null-homologous embedded torus is not crossed exactly once by a
+    closed curve or by an arc with ends on the boundary. HalfLivesHalfDies: (T4) if `∂W` is one
+    torus, some loop `(m,n) ≠ 0` on it is null-homologous in `W`; a simply connected `W` has no
+    torus in its boundary. LocalOrientationClass: (T8) the kernel of `H₂(X∖C) → H₂(X)` is
+    generated by one class `g`, and every torus that bounds a region around `C` represents `±
+    g`. SphereSplitting: (T9, part 1) a 2-sphere splits `π₁` of a compact region as a free
+    product. PoincareBall: (T10) a simply connected compact region bounded by one 2-sphere is a
+    ball. StallingsFibration: (T3) fibering theorem, irreducible `A`, toral boundary.
+    SurfaceGroupsFree: `π₁` of a compact connected surface with boundary is free of finite rank.
+    EulerCharTori: `rank H₁(A) = rank H₂(A) + 1` for a connected region with nonempty toral
+    boundary. BoydWright: (T1) a simple closed curve in `ℝ³` with 1-ALG complement at each point
+    is locally flat. TorusCompression: (T9, part 2) a compact region with compressible torus
+    boundary is `W₁` plus a 1-handle, `∂W₁` a sphere. LocallyFlatIsTame: (T6) a locally flat
+    simple closed curve in `ℝ³` is tame. TubularNeighborhood: the locally flat part `K∖Wild(K)`
+    has a closed product neighbourhood in `ℝ³∖Wild(K)`. AnnulusBundles: an orientable bundle
+    over `S¹` with fibre an annulus and two boundary tori is `𝕋² × [0,1]`. WaldhausenProduct: a
+    bicollared torus in `𝕋² × (0,1)` that is injective on `π₁` is taken to `𝕋² × {1/2}` by a
+    homeomorphism of `𝕋² × [0,1]`. AndersonCurves: a homogeneous locally connected 1-dimensional
+    continuum is a simple closed curve or the Menger curve. (2) First homology is the
+    abelianized fundamental group (a loop is null-homologous if its class lies in the commutator
+    subgroup), second homology is Mathlib's singular homology, and classes in first cohomology
+    are maps to R/Z, with winding numbers defined by lifts to R. No cup product is used; the
+    class nu of the paper is the map (l, theta) to the torus. (3) A 3-manifold is oriented if it
+    has an atlas whose changes of charts preserve orientation, tested by a homotopy of maps of a
+    small sphere into R^3 minus the origin. (4) Compact submanifolds are regions: compact sets
+    whose boundary is a closed surface with an open bicollar. No PL structure is used. (5)
+    section_4_closing states Lemmas 4.3, 4.4 and 4.6 as the existence of a structure Closing;
+    Sections 5 to 8 are proved for every such structure. The parameter circle is R/Z instead of
+    R/LZ. (6) cor_1_3_manifold and theorem_C conclude 'locally flat at every point' instead of
+    'tame', because (T6) is stated only in R^3. (7) theorem_C is stated for manifolds in the
+    lowest universe (Type). (8) prop_6_2 states the last sentence of Proposition 6.2, which is
+    what the paper uses; the lift is constructed in the proof and is not part of the statement.
+    section_4_closing records the conclusions of Lemmas 4.4 and 4.6, not the formulas for the
+    maps T and Phi. lemma_6_1 says that zeta commutes with each P o omega. prop_7_1, remark_7_3
+    and cor_7_5 hold for all tori as in Proposition 5.3 in small neighbourhoods
+    (Closing.ForChoices). In cor_9_6_group and cor_9_7 the topology of the group of
+    homeomorphisms of R^3 is the compact-open topology for h and its inverse together; it agrees
+    with the compact-open topology by Arens 1946, which is not proved in Lean. (9) The proofs
+    follow the paper; in Corollary 9.4 the incompressibility of the torus is proved with maps to
+    the circle instead of second homology. The paper was revised during the formalization so
+    that both give the same arguments.
+
+review:
+  status: "AI reviews only; no human review of the Lean code"
+  reviewers: []
+  notes: >-
+    The statements and hypotheses were reviewed by separate instances of Claude Opus 5.6. The printed sources of
+    the hypotheses were not opened for these reviews. No human has reviewed the Lean code.
+
+alignment:
+  namespace: "BingProblem.Paper"
+  # Statements without hypotheses come first.
+  statements:
+    - source: "(T7) of Table 1, for closed subsets of 3-manifolds that embed in a circle"
+      lean: "BingProblem.Paper.fact_T7"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      note: "The case of (T7) that the paper uses for 3-manifolds."
+      hypotheses: []
+    - source: "Lemma 2.1"
+      lean: "BingProblem.Paper.lemma_2_1"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      hypotheses: []
+    - source: "Lemma 3.1"
+      lean: "BingProblem.Paper.lemma_3_1"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      hypotheses: []
+    - source: "Lemma 3.2"
+      lean: "BingProblem.Paper.lemma_3_2"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      hypotheses: []
+    - source: "Lemma 3.3"
+      lean: "BingProblem.Paper.lemma_3_3"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      note: "For open embeddings, the case used in the paper."
+      hypotheses: []
+    - source: "Lemma 3.3"
+      lean: "BingProblem.Paper.lemma_3_3_injective"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      note: "As stated in the paper, for injective maps."
+      hypotheses: []
+    - source: "Lemma 3.5"
+      lean: "BingProblem.Paper.lemma_3_5"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      hypotheses: []
+    - source: "Section 4.1, orientation"
+      lean: "BingProblem.Paper.sec_4_1_orientation"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      hypotheses: []
+    - source: "Section 4.1, equation (3)"
+      lean: "BingProblem.Paper.sec_4_1_translate"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      hypotheses: []
+    - source: "Lemma 4.1"
+      lean: "BingProblem.Paper.lemma_4_1"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      hypotheses: []
+    - source: "Lemma 4.3"
+      lean: "BingProblem.Paper.lemma_4_3"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      hypotheses: []
+    - source: "Lemmas 4.3, 4.4 and 4.6 together"
+      lean: "BingProblem.Paper.section_4_closing"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      note: "Existence of the structure Closing, whose fields are the conclusions of these lemmas."
+      hypotheses: []
+    - source: "Lemma 6.1"
+      lean: "BingProblem.Paper.lemma_6_1"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      hypotheses: []
+    - source: "Lemma 10.1"
+      lean: "BingProblem.Paper.lemma_10_1"
+      module: "Solution"
+      status: "proved, no hypothesis"
+      hypotheses: []
+    - source: "Theorem A"
+      lean: "BingProblem.Paper.theorem_A"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["MainInputs"]
+    - source: "Corollary 1.3 (Bing's problem)"
+      lean: "BingProblem.Paper.cor_1_3"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Concludes that K is tame (a homeomorphism of R^3 carries it to a polygon)."
+      hypotheses: ["MainInputs", "LocallyFlatIsTame"]
+    - source: "Corollary 1.3, second sentence"
+      lean: "BingProblem.Paper.cor_1_3_manifold"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Concludes that K is locally flat at every point; tameness in M is not formalized."
+      hypotheses: ["MainInputs"]
+    - source: "Theorem B, first statement"
+      lean: "BingProblem.Paper.theorem_B"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["MainInputs", "TubularNeighborhood"]
+    - source: "Theorem B, second statement"
+      lean: "BingProblem.Paper.theorem_B_endpoint"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Orientation preserving = homotopic to the identity of the circle."
+      hypotheses: ["MainInputs", "TubularNeighborhood"]
+    - source: "Theorem C"
+      lean: "BingProblem.Paper.theorem_C"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Concludes that C is a simple closed curve that is locally flat at every point."
+      hypotheses: ["MainInputs", "AndersonCurves"]
+    - source: "Theorem C in R^3"
+      lean: "BingProblem.Paper.theorem_C_R3"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "With 'tame' as conclusion."
+      hypotheses: ["MainInputs", "LocallyFlatIsTame", "AndersonCurves"]
+    - source: "Theorem C, Steps 1 and 2 of the proof"
+      lean: "BingProblem.Paper.theorem_C_intrinsic"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Intrinsic part."
+      hypotheses: ["AndersonCurves"]
+    - source: "Lemma 2.2"
+      lean: "BingProblem.Paper.lemma_2_2"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["ArcComplementH1"]
+    - source: "Theorem 3.6"
+      lean: "BingProblem.Paper.theorem_3_6"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["LoopInputs"]
+    - source: "Theorem 3.6, last sentence"
+      lean: "BingProblem.Paper.theorem_3_6_oneALG"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["LoopInputs"]
+    - source: "Equation (12)"
+      lean: "BingProblem.Paper.eq_4_alpha"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["TorusH2"]
+    - source: "Lemma 5.2"
+      lean: "BingProblem.Paper.lemma_5_2"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["SmallRegions", "TorusH2"]
+    - source: "Proposition 5.3"
+      lean: "BingProblem.Paper.prop_5_3"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["LoopInputs"]
+    - source: "Proposition 6.2, last sentence"
+      lean: "BingProblem.Paper.prop_6_2"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "The last statement of the proposition (the group Lambda_x and its central element)."
+      hypotheses: ["SmallRegions"]
+    - source: "Proposition 7.1"
+      lean: "BingProblem.Paper.prop_7_1"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["LoopInputs"]
+    - source: "Remark 7.3"
+      lean: "BingProblem.Paper.remark_7_3"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["LoopInputs"]
+    - source: "Corollary 7.5"
+      lean: "BingProblem.Paper.cor_7_5"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["LoopInputs", "AnnulusBundles"]
+    - source: "Remark 7.6"
+      lean: "BingProblem.Paper.remark_7_6"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["LoopInputs"]
+    - source: "Lemma 8.1"
+      lean: "BingProblem.Paper.lemma_8_1"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["MainInputs"]
+    - source: "Corollary 9.1"
+      lean: "BingProblem.Paper.cor_9_1"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["MainInputs"]
+    - source: "Corollary 9.3, first sentence"
+      lean: "BingProblem.Paper.cor_9_3"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["MainInputs", "TubularNeighborhood"]
+    - source: "Corollary 9.3, second sentence"
+      lean: "BingProblem.Paper.cor_9_3_homogeneous"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["MainInputs", "LocallyFlatIsTame", "TubularNeighborhood"]
+    - source: "Corollary 9.4, wildness of K"
+      lean: "BingProblem.Paper.cor_9_4_wild"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["TubularNeighborhood", "WaldhausenProduct"]
+    - source: "Corollary 9.4"
+      lean: "BingProblem.Paper.cor_9_4"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["MainInputs", "TubularNeighborhood", "WaldhausenProduct"]
+    - source: "Corollary 9.5"
+      lean: "BingProblem.Paper.cor_9_5"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["MainInputs"]
+    - source: "Corollary 9.6"
+      lean: "BingProblem.Paper.cor_9_6"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "For one path in Homeo(K)."
+      hypotheses: ["MainInputs"]
+    - source: "Corollary 9.6"
+      lean: "BingProblem.Paper.cor_9_6_group"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "As stated in the paper."
+      hypotheses: ["MainInputs"]
+    - source: "Corollary 9.7, first sentence"
+      lean: "BingProblem.Paper.cor_9_7"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "The last sentence, on Bothe's knot, is not formalized."
+      hypotheses: ["MainInputs"]
+    - source: "Corollary 9.8, first statement"
+      lean: "BingProblem.Paper.cor_9_8"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["MainInputs"]
+    - source: "Corollary 9.8, last statement"
+      lean: "BingProblem.Paper.cor_9_8_orbit"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["MainInputs"]
+    - source: "Corollary 9.9"
+      lean: "BingProblem.Paper.cor_9_9"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      hypotheses: ["MainInputs"]

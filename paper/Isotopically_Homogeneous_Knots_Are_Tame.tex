@@ -1,0 +1,1262 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,enumitem,booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{xurl,longtable}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Isotopically homogeneous knots are tame},pdfauthor={Lucas Alves de Almeida}}
+\usepackage[nameinlink,capitalise]{cleveref}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{mainthm}{Theorem}{Theorems}
+\crefname{question}{Question}{Questions}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\inn}{\operatorname{int}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\Ps}{\mathcal P}
+\newcommand{\Khat}{\widehat K}
+\newcommand{\Tor}{\mathcal T}
+\newcommand{\Wild}{\operatorname{Wild}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\from}{\colon}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\idea}{\medskip\noindent\textbf{Idea.} }
+\newcommand{\role}{\medskip\noindent\textbf{Role in the proof.} }
+\newcommand{\step}[1]{\medskip\noindent\textbf{#1}}
+
+\title[A solution of Bing's problem]{Isotopically homogeneous knots are tame:\\ a solution of Bing's problem}
+\author{Lucas Alves de Almeida}
+\email{lucasderiva8x@gmail.com}
+\date{December 24, 2026}
+\subjclass[2020]{Primary 57N45, 57M30; Secondary 57K10, 57K30, 57N37, 57S05, 54F15, 54H15}
+\keywords{Wild knot, tame knot, ambient isotopy, isotopic homogeneity, local flatness, Bing's problem, Thurston norm, homogeneous continuum}
+
+\begin{document}
+
+\begin{abstract}
+Bing asked whether a simple closed curve $K$ in $3$-space must be tame if every point of $K$ can be carried to every other point by an ambient isotopy that preserves $K$ at each time. Shilepsky conjectured that the answer is yes. We prove that it is. More precisely, a single point of $K$ is locally flat exactly when some $K$-preserving isotopy moves it, even if the isotopy is defined only near that point. The proof closes up a short piece of the isotopy to a periodic family of local maps in an auxiliary $3$-manifold. We also describe all motions of a wild knot along itself, and we show that dimension three is essential.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+A \emph{knot} in this paper is any simple closed curve $K\subset\R^3$, that is, the image of a circle under a topological embedding. No smoothness is assumed. The knot is \emph{tame} if a homeomorphism of $\R^3$ takes it to a polygon, and \emph{wild} otherwise. Wildness is caused by single points. A point $p\in K$ is \emph{locally flat} if it has a neighborhood $W$ in $\R^3$ such that the pair $(W,W\cap K)$ is homeomorphic to $(\R^3,\R)$, where $\R\subset\R^3$ is a straight line. A knot is tame if and only if all its points are locally flat, by theorems of Bing \cite{Bing54} and Moise \cite{Moise54}. A point that is not locally flat is called a \emph{wild point}.
+
+How homogeneous can a wild knot be? If $K$ has both flat points and wild points, then no homeomorphism of $\R^3$ that preserves $K$ exchanges the two kinds. But there are wild knots for which all points look alike. We say that $K$ is \emph{ambiently homogeneous} if for all $p,q\in K$ there is a homeomorphism $h$ of $\R^3$ with $h(K)=K$ and $h(p)=q$. Bothe \cite{Bothe67} and Shilepsky \cite{Shilepsky74} constructed wild knots with this property. All points of such a knot are wild.
+
+Bing's problem replaces the single homeomorphism $h$ by a continuous motion.
+
+\begin{definition}\label{def:isotopy}
+A \emph{$K$-preserving isotopy} is a family of homeomorphisms $H_t\from\R^3\to\R^3$, $t\in[0,1]$, such that $(x,t)\mapsto (H_t(x),t)$ is a homeomorphism of $\R^3\times[0,1]$, $H_0=\id$, and $H_t(K)=K$ \emph{for every} $t$. The knot $K$ is \emph{isotopically homogeneous} if for all $p,q\in K$ there is a $K$-preserving isotopy with $H_1(p)=q$.
+\end{definition}
+
+In the literature, ambiently homogeneous knots are also called \emph{homogeneously embedded} \cite{Shilepsky74,Lewis84}, and isotopically homogeneous knots are said to be \emph{homogeneous by isotopy} \cite{Cannon73,Shilepsky73,Burgess75}. Garza \cite{Garza79} uses the latter phrase for the stronger property that every isotopy of the embedded set extends to an ambient isotopy, and Ferry and Pedersen \cite{FerryPedersen} use the term \emph{isotopy homogeneous}. A tame knot is isotopically homogeneous: slide $K$ along itself inside a tubular neighborhood, damping the motion to zero at its boundary. Bing asked for the converse. The question is Problem 52 in Lewis's list of problems in continuum theory \cite[p.~373]{Lewis83}. The 1984 update of that list \cite[p.~376]{Lewis84} records that Shilepsky conjectured an affirmative answer, and that Shilepsky and Bothe had constructed ambiently homogeneous wild knots that are not isotopically homogeneous. The problem appears again, without a solution, in the 2003 collection \cite[p.~171]{Pearl03}.
+
+\subsection{Results}
+The answer is yes. We prove a pointwise statement, which needs only a motion near one point.
+
+\begin{definition}\label{def:movable}
+Let $M$ be a $3$-manifold without boundary, and let $K\subset M$ be a subset that is a $1$-manifold, possibly with boundary, in the subspace topology. (Such a set is locally compact, so it is a closed subset of some open subset of $M$.) Let $p\in K$ be a point that is not an endpoint of $K$. A \emph{motion} of $p$ is a pair $(U,H)$, where $U$ is an open neighborhood of $p$ in $M$ and $H\from U\times[0,1]\to M$ is continuous, such that
+\begin{enumerate}[label=(M\arabic*)]
+\item\label{M1} $H_0$ is the inclusion and each $H_t=H(\cdot,t)$ is an open embedding;
+\item\label{M2} $H_t^{-1}(K)=U\cap K$ for every $t$;
+\item\label{M3} $H_t(p)\ne p$ for some $t$.
+\end{enumerate}
+We call $p$ \emph{locally movable} if it has a motion.
+\end{definition}
+
+If a $K$-preserving isotopy moves $p$, then its restriction to any open neighborhood of $p$ is a motion. Condition \ref{M2} says $H_t(U\cap K)=H_t(U)\cap K$; the weaker condition $H_t(U\cap K)\subset K$ would not suffice, since $H_t(U)$ could then swallow other strands of $K$. By invariance of domain, \ref{M1} holds as soon as each $H_t$ is injective. In the classical terminology a motion is a $K$-preserving isotopy of embeddings $U\hookrightarrow M$ starting at the inclusion. The definition allows knots, links, arcs, and lines, each possibly wild, in any $3$-manifold. Local flatness at $p$ is defined in $M$ as in $\R^3$, with an open set $W\subset M$ around $p$ and $(W,W\cap K)\cong(\R^3,\R)$. A simple closed curve in $M$ is tame if a homeomorphism of $M$ takes it to a polygonal curve of some triangulation of $M$.
+
+\begin{mainthm}\label{thm:main}
+Let $M$ be a $3$-manifold without boundary, let $K\subset M$ be a $1$-manifold in the subspace topology, and let $p\in K$ be a point that is not an endpoint. Then $K$ is locally flat at $p$ if and only if $p$ is locally movable.
+\end{mainthm}
+
+\begin{corollary}[Bing's problem]\label{cor:bing}
+Every isotopically homogeneous simple closed curve in $\R^3$ is tame. The same holds for simple closed curves in any $3$-manifold without boundary.
+\end{corollary}
+\begin{proof}
+Let $p\in K$ and choose $q\ne p$ in $K$. The isotopy that carries $p$ to $q$ gives a motion of $p$. By \cref{thm:main}, $K$ is locally flat at $p$. Since $p$ was arbitrary, $K$ is tame by \cite{Bing54,Moise54}.
+\end{proof}
+
+The next result says exactly which movements of $K$ along itself are possible. Let $\Wild(K)$ be the set of wild points of $K$, which is closed in $K$. Let $\Homeo_+(K)$ be the group of orientation-preserving homeomorphisms of the circle $K$.
+
+\begin{mainthm}\label{thm:image}
+Let $K\subset\R^3$ be a simple closed curve, and let $(g_t)_{t\in[0,1]}$ be a path in $\Homeo(K)$ with $g_0=\id_K$. There is a $K$-preserving isotopy $H$ with $H_t|_K=g_t$ for all $t$ if and only if every $g_t$ fixes $\Wild(K)$ pointwise. In particular, a homeomorphism $g\from K\to K$ is the restriction of $H_1$ for some $K$-preserving isotopy $H$ if and only if $g\in\Homeo_+(K)$ and $g(w)=w$ for every $w\in\Wild(K)$.
+\end{mainthm}
+
+So a wild point is pinned, and everything else is free. In particular an ambiently homogeneous wild knot admits no continuous movement along itself at all: \emph{every} $K$-preserving isotopy is constant on $K$, although single homeomorphisms move its points. For tame knots all of $\Homeo_+(K)$ occurs.
+
+\Cref{thm:main} also has consequences for continua.
+
+\begin{mainthm}\label{thm:continua}
+Let $M$ be a $3$-manifold without boundary and let $C\subset M$ be a nondegenerate continuum of dimension one. If $C$ is isotopically homogeneous in $M$ (\cref{def:isotopy} with $M$, $C$ in place of $\R^3$, $K$), then $C$ is a tame simple closed curve.
+\end{mainthm}
+
+Finally, dimension three is essential.
+
+\begin{mainthm}\label{thm:high}
+Let $k\ge1$ and $n\ge k+3$. There is a continuous action of $SO(k+1)$ on $\R^n$ with an orbit $K$ homeomorphic to $\Sph^k$ that is not locally flat at any point. In particular $K$ is isotopically homogeneous. Moreover, every isotopy of $K$ that starts at the identity extends to a $K$-preserving isotopy of $\R^n$. For $k=1$ and $n=4$ we get a circle action on $\R^4$ with an everywhere wild orbit.
+\end{mainthm}
+
+We call an embedded sphere \emph{wild} if it is not locally flat at some point. Lewis asked whether a wild embedding of $\Sph^k$ in $\R^n$ is ever isotopically homogeneous \cite[Problem 168, p.~182]{Pearl03}. Examples were known before. If $\Sigma^d$ is a homology sphere with $\pi_1(\Sigma)\ne1$ and $d\ge3$, the join $\Sph^k*\Sigma$ is homeomorphic to $\Sph^{k+d+1}$ by the double suspension theorem of Edwards and Cannon \cite{Edwards06,Cannon79}, and the sphere $\Sph^k\subset\Sph^k*\Sigma$ is an orbit of $SO(k+1)$ that is wild at every point. This gives examples for all $k\ge1$ and $n\ge k+4$. Wild circles in $\Sph^n$ that are isotopy homogeneous in their sense were also constructed by Ferry and Pedersen \cite{FerryPedersen} by means of algebraic $K$-theory. (We do not know whether the case $n=4$ appears there.) The local model behind \cref{thm:high} is older as well. If $\alpha\subset\R^{n-1}$, $n\ge4$, is an arc whose complement is not simply connected, then $(\R^{n-1}/\alpha)\times\R\cong\R^n$ by Andrews and Curtis \cite{AndrewsCurtis}, and the line $\{[\alpha]\}\times\R$ is wild at every point. This is Example~2.6.5 in Rushing's book \cite{Rushing73}, and Examples~2.6.8 and~2.6.9 there give everywhere wild $k$-spheres in $\R^n$ for all $n\ge3$ and $0<k<n$ with $n-k\ne2$, so also in codimension three. (For cells see also \cite[Example~2.7.1]{DavermanVenema}.) Those examples are stated without group actions or isotopies. For circles in dimension four there is also a dynamical example, due to Cannon and Daverman \cite{CannonDaverman}, and the existence of a wild isotopically homogeneous circle in $\R^4$ already follows from it; see \cref{rem:earlier}. So we claim no priority for the case $k=1$, $n=4$, nor for everywhere wild spheres in codimension three. What we have not found in the literature for $n=k+3$ is the form given in \cref{thm:high}: an everywhere wild $k$-sphere in $\R^n$ that is an orbit of $SO(k+1)$, and all of whose isotopies extend. Together with \cref{thm:main} we obtain a complete answer for curves: a wild isotopically homogeneous $\Sph^1$ in $\R^n$ exists if and only if $n\ge4$. (In the plane every simple closed curve is flat, by the Schoenflies theorem.)
+
+\subsection{What was known}\label{sec:known}
+The question was studied by Shilepsky in his thesis \cite{Shilepsky71} and in \cite{Shilepsky73}; see also \cite{Shilepsky72}. The paper \cite{Shilepsky73} states the general question and announces that the ambiently homogeneous wild knots known then are not isotopically homogeneous. It also states, without proof, that a $2$-sphere in $\R^3$ that is homogeneous by isotopy is tame; Burgess \cite[\S4.5]{Burgess75} notes that no proof had appeared in print. Garza \cite{Garza79} proved this under the stronger hypothesis that \emph{every} isotopy of the sphere extends to an isotopy of $\R^3$, answering Question~3C.23 of Daverman \cite{Daverman78}. A simple closed curve $K$ \emph{pierces} an embedded disk $D$ at $p$ if $K\cap D=\{p\}\subset\inn D$ and $\partial D$ links $K$, that is, $\lk(\partial D,K)=\pm1$; Cannon also uses a version for singular disks \cite[\S3]{Cannon73}. Cannon \cite[Theorem~3.28, p.~58]{Cannon73} proved the following: a simple closed curve in $\R^3$ is tame if (i) it is isotopically homogeneous \emph{and} (ii) it pierces a singular disk at some point. Cannon's theorem assumes both. Condition (ii) alone does not imply tameness: a knot with a single wild point pierces a disk at each of its other points. Bothe \cite{Bothe81} studied homogeneously wild curves by means of infinite knot products. \Cref{cor:bing} removes hypothesis (ii) from Cannon's theorem. Why does a continuous motion help where single homeomorphisms do not? For the homogeneously embedded wild knots of Bothe and Shilepsky, a homeomorphism moving one point to a nearby one exists, and the closed-up manifold of \cref{sec:X} can still be built from it. Nested tori around the closed-up curve also exist, but they are locally knotted inside one another; the model case after \cref{prop:region} shows how this kills the central element that our argument needs. A motion produces this central element by sweeping small loops along the closed-up curve (\cref{sec:central}). The two outside results that turn the central element into a product structure, the equality of the singular and Thurston norms \cite{Gabai83} and Stallings' fibration theorem \cite{Stallings62}, are classical, but the first appeared after the problem was posed. For special classes of knots there is an overlap with \cite{Shilepsky73}, and we claim no priority there; see \cref{sec:priority}.
+
+\subsection{The idea of the proof}\label{sec:idea}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+% knot tile: long trefoil hanging from a line
+\newcommand{\knottile}[2]{%
+\begin{scope}[shift={(#1,0)},scale=#2]
+ \begin{scope}[yshift=-2.3cm]
+ \draw[line width=.8pt,blue!60!black,line join=round] (-4.6,2.3) .. controls (-3.6,2.3) and (-3.25,2.4) .. (-2.961,1.808) -- plot[domain=-2.1:2.1,samples=80,variable=\t] ({(\t)^3-3*(\t)},{(\t)^4-4*(\t)^2}) .. controls (3.25,2.4) and (3.6,2.3) .. (4.6,2.3);
+ \draw[white,line width=10pt*#2] plot[domain=.36:.68,samples=12,variable=\t] ({(\t)^3-3*(\t)},{(\t)^4-4*(\t)^2});
+ \draw[white,line width=10pt*#2] plot[domain=-1.78:-1.68,samples=8,variable=\t] ({(\t)^3-3*(\t)},{(\t)^4-4*(\t)^2});
+ \draw[white,line width=10pt*#2] plot[domain=1.89:1.97,samples=8,variable=\t] ({(\t)^3-3*(\t)},{(\t)^4-4*(\t)^2});
+ \draw[line width=.8pt,blue!60!black] plot[domain=.3:.74,samples=14,variable=\t] ({(\t)^3-3*(\t)},{(\t)^4-4*(\t)^2});
+ \draw[line width=.8pt,blue!60!black] plot[domain=-1.82:-1.64,samples=10,variable=\t] ({(\t)^3-3*(\t)},{(\t)^4-4*(\t)^2});
+ \draw[line width=.8pt,blue!60!black] plot[domain=1.86:2.0,samples=10,variable=\t] ({(\t)^3-3*(\t)},{(\t)^4-4*(\t)^2});
+ \end{scope}
+\end{scope}}
+\draw[line width=.8pt,blue!60!black] (-3.4,0)--(-.5,0);
+\knottile{.7}{.26}
+\knottile{2.8}{.196}
+\knottile{4.4}{.148}
+\knottile{5.6}{.111}
+\knottile{6.5}{.083}
+\knottile{7.18}{.062}
+\knottile{7.69}{.046}
+\knottile{8.08}{.035}
+\draw[line width=.8pt,blue!60!black] (8.24,0)--(8.55,0);
+\draw[line width=.8pt,blue!60!black] (8.55,0)--(10.4,0);
+\fill (8.55,0) circle (2pt) node[above=3pt] {$w$};
+\fill (-2,0) circle (2pt) node[above=3pt] {$q$};
+\draw[dashed] (-2,0) circle (.75);
+\draw[->,red!70!black,thick] (-1.75,-.28)--(-1.05,-.28);
+\node[font=\small,align=center] at (-2,-1.35) {flat point:\\ slide along the line};
+\node[font=\small,align=center] at (8.6,-1.1) {wild point:\\ cannot be moved};
+\end{tikzpicture}
+\caption{A knot with one wild point $w$, where infinitely many knotted pieces accumulate. The flat point $q$ is moved by a $K$-preserving isotopy with support in a small ball. A $K$-preserving homeomorphism cannot move $w$, since $w$ is the only wild point. In an ambiently homogeneous wild knot this simple obstruction disappears, because every point is wild. \Cref{thm:main} says that a \emph{continuous} motion is still impossible.}
+\label{fig:wild}
+\end{figure}
+
+\Cref{fig:wild} shows why the problem is easy for a knot with isolated wild points, and why ambiently homogeneous knots are different. For them, single homeomorphisms that move wild points do exist. We must use the intermediate times $0<t<1$. Here is how.
+
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em]
+\item \textbf{What has to be shown.} Local flatness of a curve in a $3$-manifold is detected by small loops. By a theorem of Boyd and Wright, it is enough that, near every point of the curve, a small loop that misses $K$ and does not link $K$ can be contracted near that point without touching $K$.
+\item \textbf{Sweeping a loop.} A small loop $c$ that links $K$ once, carried along by the motion, sweeps out an annulus around $K$ that never touches $K$. It is a singular annulus; in $\R^3$ the motion does not return to its starting position, so the annulus does not close up.
+\item \textbf{Closing up.} We cut out the short piece of $K$ between $a$ and $b=G_1(a)$, where $G$ is a short part of the motion, and glue its two ends together by $G_1$. The short piece of $K$ becomes a closed curve $\Khat$ in a new $3$-manifold $X$. The motion becomes a \emph{periodic family} of local maps: after time $1$ every point near $a$ is back where it started. (The maps need not form a group; no circle action is claimed or used.) So the swept annulus becomes a torus $\Sph^1\times\Sph^1\to X\sm\Khat$. We denote by $\zeta$ the closed path of one point.
+\item \textbf{Two consequences.} First, a theorem of Gabai replaces the singular torus by an embedded torus around $\Khat$, as close to $\Khat$ as we like. Second, every loop near $a$ sweeps out a torus together with $\zeta$. So $\zeta$ commutes with every such loop in the fundamental group.
+\item \textbf{The region between two tori.} Let $A$ be the region between two nested embedded tori around $\Khat$. We show that $\pi_1(A)$ has a central element that goes around $\Khat$ once. By Stallings' theorem $A$ fibers over the circle. A homology count then gives $\pi_1(A)\cong\Z^2$. So a loop in $A$ that has linking number zero and does not go around is contractible in $A$.
+\item \textbf{Coming back.} The contraction takes place in $X$ and may go around $\Khat$ many times. A \emph{folding map} $X\to\R^3$, built from the inverse motion, brings it back to a small ball around $a$ and keeps it off $K$. So small loops of linking number zero contract near $a$, that is, $\R^3\sm K$ is 1-ALG along an arc through $p$.
+\item \textbf{Local flatness.} The same region computation shows that the torus $S$ bounds a solid torus around $\Khat$, which embeds in $\R^3$. The theorem of Boyd and Wright, applied in $\R^3$, makes $\Khat$, and hence $K$ near $p$, locally flat.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth,
+ box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,fill=#1},box/.default=blue!4]
+\node[box] (mot) at (0,0) {motion of $p$, clean step\\ \Cref{sec:clean}};
+\node[box] (X) at (0,-1.7) {closed-up manifold $X\supset\Khat$\\ \Cref{sec:defX}};
+\node[box=red!7] (per) at (5,-1.7) {periodic family $\Tor$\\ \Cref{lem:periodic}};
+\node[box=red!7] (tori) at (10.2,-.6) {embedded tori $S,S'$\\ \Cref{prop:torus}};
+\node[box=red!7] (cent) at (10.2,-2.4) {central element $\zeta$\\ \Cref{lem:central,prop:lift}};
+\node[box] (A) at (10.2,-4.4) {$\pi_1(A)\cong\Z^2$\\ \Cref{prop:region}};
+\node[box=green!9] (fold) at (0,-4.4) {folding map $\Phi$\\ \Cref{lem:Phi}};
+\node[box] (loops) at (5,-4.4) {small loops contract\\ \Cref{thm:loops}};
+\node[box=yellow!15] (end) at (5,-6.1) {$K$ is locally flat at $p$\\ \Cref{sec:end}, (T1) in $\R^3$};
+\node[box] (st) at (10.2,-6.1) {$W$ is a solid torus\\ \Cref{lem:solidtorus}};
+\draw[->] (mot)--(X); \draw[->] (X)--(per); \draw[->] (X)--(fold);
+\draw[->] (per.east)--(tori.west); \draw[->] (per.east)--(cent.west);
+\draw[->] (cent)--(A);
+\draw[->] (tori.east) -- ++(1.15,0) |- (A.east);
+\draw[->] (A)--(loops); \draw[->] (fold)--(loops); \draw[->] (loops)--(end);
+\draw[->] (A)--(st); \draw[->] (st)--(end);
+\end{tikzpicture}
+\caption{The structure of the proof. Every box uses that $K$ is preserved at every time; the red boxes use it in an essential way. The green box also uses that the step $a\to G_1(a)$ is short.}
+\label{fig:plan}
+\end{figure}
+
+\subsection{Organization}
+\Cref{sec:prelim} fixes conventions, lists every outside result with its source, proves two elementary lemmas, and extends the consequence of Gabai's theorem that we need to manifolds with boundary. \Cref{sec:clean} extracts a short clean step from the motion. \Cref{sec:X} constructs $X$, the periodic family of local maps, and the folding map. \Cref{sec:tori} finds the tori, \cref{sec:central} proves centrality, and \cref{sec:region} studies the region between two tori and proves the main technical statement, \cref{thm:loops}. \Cref{sec:end} shows that $\Khat$ has a solid-torus neighborhood and completes the proof of \cref{thm:main}. \Cref{sec:conseq} contains the consequences, including \cref{thm:image,thm:continua} and the case of toroidal knots. \Cref{sec:high} proves \cref{thm:high}. \Cref{sec:hyp} records where each hypothesis is used and lists open questions. \Cref{sec:lean} describes a formalization in Lean~4, which proves \cref{thm:main,thm:image,thm:continua} and \cref{cor:bing} from explicitly stated outside theorems. \Cref{fig:plan} shows how the parts of the proof fit together.
+
+%=====================================================================
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Conventions}
+Homology has integer coefficients unless we say otherwise. $B(x,r)$ is the open ball in $\R^3$. A \emph{loop} is a map of a circle, and loops are compared up to free homotopy; when a basepoint matters we say so. ``PL'' means piecewise linear. All $3$-manifolds are Hausdorff and second countable.
+
+For a simple closed curve $K\subset\R^3$ we have $H_1(\R^3\sm K)\cong\Z$, also when $K$ is wild \cite[Prop.~2B.1]{HatcherAT}. (The reference treats $\Sph^3$; removing the point at infinity does not change $H_1$.) We fix a generator, and for a loop $\omega$ in $\R^3\sm K$ the \emph{linking number} $\lk(\omega,K)\in\Z$ is the class of $\omega$. Equivalently, the generator is represented by a map $\R^3\sm K\to\R/\Z$, and $\lk(\omega,K)$ is the degree of its composition with $\omega$.
+
+\subsection{Results from the literature}\label{sec:tools}
+\Cref{tab:tools} lists the theorems that we use as black boxes in the proof of \cref{thm:main} and, for (T6), of its consequences. Four of them deserve comments.
+
+\begin{table}[t]
+\caption{Results used in the proof of \cref{thm:main} and of its consequences.}
+\label{tab:tools}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3cm}@{}}
+\toprule
+ & Statement & Source & Used in\\
+\midrule
+(T1) & A simple closed curve in a $3$-manifold whose complement is 1-ALG at each of its points is tame & Boyd--Wright \cite[Main Theorem, p.~646]{BoydWright73} & \cref{sec:end}\\
+(T2) & The singular norm on $H_2$ of a closed oriented $3$-manifold equals the Thurston norm & Gabai \cite[Cor.~6.18]{Gabai83}; PL proof: Person \cite{Person93} & \cref{lem:normzero}, and through it \cref{prop:torus}\\
+(T3) & Fibering theorem (for irreducible $A$) & Stallings \cite{Stallings62}; see \cite[Thm.~11.6]{Hempel76} & \cref{prop:region}\\
+(T4) & ``Half lives, half dies'' & Hatcher \cite[Lemma~3.5]{Hatcher3M} & \cref{prop:torus,rem:irreducible}\\
+(T5) & $3$-manifolds are triangulable; so compact connected subsets have small compact neighborhoods whose boundary is a bicollared surface & Moise \cite{Moise52}; see also Bing \cite{Bing59} & \cref{lem:normzero,sec:tori}\\
+(T6) & Locally tame closed subsets of a $3$-manifold are tame; for a $1$-manifold, locally tame at a point is equivalent to locally flat there & Bing \cite{Bing54}, Moise \cite{Moise54} & \cref{cor:bing,thm:image,thm:continua,cor:orbits,cor:toroidal}\\
+(T7) & A closed subset of dimension $\le n-2$ does not separate a connected $n$-manifold & Hurewicz--Wallman \cite[Thm.~IV.4 and Cor.~1]{HurewiczWallman} & throughout\\
+(T8) & For $C\ne\emptyset$ compact and connected in an oriented $3$-manifold $X$, $H_3(X,X\sm C)\cong\Z$, and a class is determined by its image in $H_3(X,X\sm\{x\})$ for any $x\in C$ & Hatcher \cite[Lemma~3.27]{HatcherAT} & \cref{prop:torus,prop:region}\\
+(T9) & Splitting of $\pi_1$ along a $2$-sphere (van Kampen); the loop theorem & \cite[Thm.~1.20]{HatcherAT}; Papakyriakopoulos \cite{Papa57}; see \cite{Hempel76} & \cref{rem:irreducible,lem:solidtorus}\\
+(T10) & Poincar\'e conjecture & Perelman \cite{Perelman} & \cref{rem:irreducible,lem:solidtorus}; avoidable, \cref{rem:noperelman}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{On (T1).} Let $J$ be a simple closed curve in a $3$-manifold $M$. The complement $M\sm J$ is \emph{1-ALG} at $x\in J$ if every sufficiently small open set $U\ni x$ contains an open set $U'\ni x$ such that each loop in $U'\sm J$ that bounds in $U\sm J$, that is, is null-homologous there, is null-homotopic in $U\sm J$. The title of \cite{BoydWright73} mentions only Euclidean space, but the theorem is stated for arbitrary $3$-manifolds. ``Tame'' means equivalent to a polygon, so in particular $J$ is locally flat. The case of arcs, with a uniform version of the hypothesis, is due to Cannon \cite[Thm.~3.16]{Cannon73}; the last step of \cite{BoydWright73} uses McMillan's criterion \cite{McMillan66}. In \cref{sec:end} we arrange things so that the theorem is used only in $\R^3$, although Boyd and Wright reduce the general case to $\R^3$ themselves (they write $E^3$). Since \cref{thm:loops} holds at every point of a compact arc, a compactness argument also gives the uniform version of the hypothesis used by Cannon \cite[Def.~3.15]{Cannon73}. Note also that \cref{thm:loops} below contracts \emph{every} loop of linking number $0$ in a small ball, which implies 1-ALG in each of the usual variants of the definition (null-homologous in $U\sm J$ or in $U'\sm J$).
+\item \emph{On (T2).} For a compact oriented surface $S$ let $\chi_-(S)$ be the sum of $\max(0,-\chi)$ over its components. Let $D$ be a closed oriented $3$-manifold. The Thurston norm of $z\in H_2(D;\Z)$ is the minimum of $\chi_-(S)$ over \emph{embedded} closed oriented surfaces $S$ that represent $z$. The singular norm is the infimum of $\frac1n\chi_-(S)$ over all \emph{maps} $f\from S\to D$ of closed oriented surfaces with $f_*[S]=nz$. If $z$ is represented by a map of a surface whose components are spheres and tori, its singular norm is $0$. By (T2) its Thurston norm is $0$. So $z$ is represented by an embedded surface all of whose components are spheres and tori. This is the only way in which we use (T2). Gabai states his corollary for compact oriented $3$-manifolds. We quote only the closed case, which is also the form in \cite[Thm.~2.3]{ChenMatveyev}, because we need the \emph{absolute} group $H_2(Y)$ for manifolds $Y$ whose boundary may be compressible and may have components of any genus, a case that is seldom stated explicitly. \Cref{lem:normzero} deduces it from the closed case.
+\item \emph{On (T3).} Let $A$ be a compact $3$-manifold whose boundary components are aspherical, and let $\phi\from\pi_1(A)\to\Z$ be onto with finitely generated kernel $Q$. If $A$ is irreducible and $Q\ne\Z/2$, then $A$ is the total space of a fiber bundle over $\Sph^1$ that induces $\phi$, so its fiber $F$ is a compact connected surface with $\pi_1(F)\cong Q$. If $\partial A\ne\emptyset$, then $\partial F\ne\emptyset$, since otherwise $A$ would be a closed manifold. This is Stallings' theorem in the form of \cite[Thm.~11.6]{Hempel76}. We prove irreducibility of the relevant $A$ in \cref{rem:irreducible}, using the Poincar\'e conjecture. (A version without irreducibility and without the condition on $Q$ is \cite[Theorem~1]{BKK} (arXiv v2, 2025); we do not need it.)
+\item \emph{On (T8).} By \cite[Lemma~3.27]{HatcherAT} a class in $H_3(X,X\sm C)$ is determined by its local values in the groups $H_3(X,X\sm\{x\})\cong\Z$, $x\in C$, and the orientation of $X$ gives a class whose local values are all generators. The local values of a class are locally constant in $x$, and $C$ is connected.
+\end{itemize}
+
+Besides the results in \cref{tab:tools} we use the following textbook facts: covering spaces, van Kampen's theorem, $H_1(\R^3\sm K)\cong\Z$ and $H_1(\R^3\sm C)=0$ for an arc $C$, and the homology of the torus with the action of its self-maps (all in \cite{HatcherAT}); Poincar\'e--Lefschetz duality in the form of intersection numbers; the fact that sufficiently close maps into a manifold are homotopic \cite[Ch.~IV, Thm.~1.1]{Hu65}; the finite generation of $\pi_1$ of a compact manifold and $\chi(A)=\frac12\chi(\partial A)$ for a compact $3$-manifold $A$; the freeness of $\pi_1$ of a compact surface with nonempty boundary; and invariance of domain. The proof of \cref{thm:image} also uses tubular neighborhoods of locally flat curves \cite{Moise54}. \Cref{cor:product} uses that homeomorphisms of the annulus that preserve orientation and each boundary circle are isotopic to the identity, and \cref{cor:toroidal} uses the classification of closed incompressible surfaces in $\TT^2\times[0,1]$ \cite{Waldhausen68}. In the formalization described in \cref{sec:lean} some of these facts and (T7) are proved; the others, and the rest of \cref{tab:tools}, are explicit hypotheses.
+
+\subsection{Two elementary lemmas}
+The first lemma lets us work with a simple closed curve in $\R^3$, although \cref{thm:main} is about more general sets.
+
+\begin{lemma}[reduction to $\R^3$]\label{lem:reduce}
+Let $K\subset M$ and $p$ be as in \cref{def:movable}, and let $p$ be locally movable. There are an open neighborhood $D$ of $p$, an embedding $\psi\from D\to\R^3$ onto an open set, and a simple closed curve $K'\subset\R^3$ such that $\psi(K\cap D)$ and $K'$ coincide in a neighborhood of $p'=\psi(p)$, and $p'$ is a locally movable point of $K'$.
+\end{lemma}
+\begin{proof}
+Let $(U,H)$ be a motion of $p$. By \ref{M3} there is $t_1$ with $H_{t_1}(p)\neq p$. Let $t_0$ be the last time in $[0,t_1]$ with $H_{t_0}(p)=p$; so $t_0<t_1$. For $0\le t\le t_1-t_0$ the maps $H'_t=H_{t_0+t}\circ H_{t_0}^{-1}$ are defined on the neighborhood $H_{t_0}(U)$ of $p$. They satisfy \ref{M1} and \ref{M2}, and $H'_t(p)\neq p$ for $t>0$.
+
+Let $\psi\from D\to\R^3$ be a chart at $p$, and let $J\subset D\cap K$ be a closed arc with $p$ in its interior relative to $K$. Let $C=\psi(J)$, an arc with endpoints $c_1,c_2$, and let $C_1,C_2\subset C$ be disjoint closed subarcs that contain $c_1$ and $c_2$, respectively, and miss $p'=\psi(p)$. By (T7), $\R^3\sm C$ is path connected and dense in $\R^3$. Choose a ball around $c_1$ that misses $\cl(C\sm C_1)$ and a point $x_1$ of this ball that is not in $C$. Walk on the straight segment from $x_1$ to $c_1$ and stop at the first point $c_1'$ of $C$; it lies in $C_1$. In the same way we find $x_2\notin C$ and $c_2'\in C_2$. Join $x_1$ to $x_2$ in $\R^3\sm C$. Together we obtain a path from $c_1'$ to $c_2'$ that meets $C$ only in its endpoints. The image of the path is a Peano continuum, hence arcwise connected (Hahn--Mazurkiewicz--Moore). So it contains an arc $\gamma_0$ from $c_1'$ to $c_2'$, and $\gamma_0\cap C=\{c_1',c_2'\}$. Let $K'$ be the union of $\gamma_0$ and the subarc $C'$ of $C$ between $c_1'$ and $c_2'$. Replace $J$ by $\psi^{-1}(C')$, which still contains $p$ in its interior.
+
+Choose an open set $B\subset D$ around $p$ with $B\cap K\subset J$, $B\cap K$ missing the endpoints of $J$, and $\psi(B)\cap\gamma_0=\emptyset$. Then $\psi(B\cap K)=\psi(B)\cap K'$. Choose $\eps>0$ and a neighborhood $U'\subset B$ of $p$ with $H'_t(U')\subset B$ for $t\le\eps$. Then the maps $\psi H'_t\psi^{-1}$ on $\psi(U')$, $t\le\eps$, satisfy \ref{M2} for $K'$. After rescaling time they form a motion of $p'$.
+\end{proof}
+
+Since local flatness at $p$ depends only on a neighborhood of $p$, it is enough to prove \cref{thm:main} for the knot $K'\subset\R^3$.
+
+\begin{lemma}[small meridians]\label{lem:meridian}
+Let $K\subset\R^3$ be a simple closed curve, $a\in K$, and $B$ an open ball with center $a$. Then $B\sm K$ is path connected, and there is a loop $c$ in $B\sm K$ with $\lk(c,K)=1$.
+\end{lemma}
+\begin{proof}
+The first statement is (T7). For the second, let $J\subset B\cap K$ be an open arc of $K$ around $a$ with $\cl J\subset B$ and $\cl J\neq K$, and let $C=K\sm J$, which is an arc. Then $H_1(\R^3\sm C)=0$ \cite[Prop.~2B.1]{HatcherAT} (again, removing a point from $\Sph^3$ does not change $H_1$). The open sets $B\sm C$ and $\R^3\sm K$ have union $\R^3\sm C$ and intersection $B\sm K$, and all of them are path connected by (T7). Take a base point in $B\sm K$. The linking numbers of the loops in $B\sm K$ form a subgroup $n\Z$ of $\Z$. The homomorphism $\pi_1(\R^3\sm K)\to\Z/n\Z$ given by the linking number modulo $n$ and the trivial homomorphism on $\pi_1(B\sm C)$ agree on $\pi_1(B\sm K)$. So by van Kampen's theorem they extend to a homomorphism $\pi_1(\R^3\sm C)\to\Z/n\Z$. It is trivial, since $H_1(\R^3\sm C)=0$. But some loop in $\R^3\sm K$ has linking number $1$. So $n\Z=\Z$, and there is a loop $c$ in $B\sm K$ with $\lk(c,K)=1$.
+\end{proof}
+
+\subsection{Singular tori in manifolds with boundary}
+The following lemma extends the consequence of (T2) that we need from closed manifolds to compact manifolds with arbitrary boundary. It is used only in Step~2 of the proof of \cref{prop:torus}.
+
+\begin{lemma}\label{lem:normzero}
+Let $Y$ be a compact oriented $3$-manifold, possibly with boundary, and let $z\in H_2(Y)$ be represented by a map of a closed oriented surface all of whose components are spheres and tori. Then $z$ is represented by an embedded, bicollared, closed oriented surface in $\inn Y$ all of whose components are spheres and tori.
+\end{lemma}
+\begin{proof}
+We work in the PL category (T5). By an \emph{ST-surface} we mean a closed oriented surface, possibly empty, all of whose components are spheres and tori. If we cut an ST-surface along finitely many disjoint simple closed curves and cap off all the resulting boundary circles with disks, we obtain an ST-surface again. We call a disk $\Delta$ properly embedded in $Y$ \emph{compressing} if $\partial\Delta$ does not bound a disk in $\partial Y$. An embedded closed oriented surface in $\inn Y$ is bicollared, since $Y$ is oriented.
+
+\step{Step 1: reduction to the case without compressing disks.} Let $\Delta$ be a compressing disk, let $\Delta\times[-1,1]$ be a product neighborhood of it in $Y$, and let $Y_\Delta=Y\sm(\Delta\times(-1,1))$. Let $f\from S\to Y$ be a map of an ST-surface that represents $z$. We may assume that $f$ is transverse to $\Delta$ and that $f^{-1}(\Delta\times[-1,1])=f^{-1}(\Delta)\times[-1,1]$, where $f$ preserves the second coordinate. Remove these annuli from $S$ and cap off each new boundary circle by a disk that is mapped to $\Delta\times\{1\}$ or $\Delta\times\{-1\}$. We obtain a map $f'\from S'\to Y_\Delta$ of an ST-surface. The classes of $f$ and $f'$ in $H_2(Y)$ are equal, because they differ by classes of maps of spheres into the cell $\Delta\times[-1,1]$. So the lemma for $Y_\Delta$ implies the lemma for $Y$. Cutting along $\Delta$ replaces a component of $\partial Y$ of genus $g\ge1$ either by one of genus $g-1$ or by two of genera $g_1,g_2\ge1$ with $g_1+g_2=g$. So the sum of the squares of the genera of the boundary components decreases, and after finitely many cuts there is no compressing disk. It is also enough to prove the lemma for each component of $Y$. So we assume that $Y$ is connected and has no compressing disk. If $\partial Y=\emptyset$, the lemma is (T2).
+
+\step{Step 2: the double.} Let $F=\partial Y\ne\emptyset$, let $D=Y\cup_F\overline Y$ be the double of $Y$, and let $\varrho\from D\to Y$ be the folding retraction. The image of $z$ in $H_2(D)$ is represented by a map of an ST-surface. By (T2) it is represented by an embedded ST-surface $T\subset D$. We choose $T$ transverse to $F$ and such that the number of circles of $T\cap F$ is as small as possible. We claim that no circle of $T\cap F$ bounds a disk in $F$ or in $T$. If some circle bounds a disk in $F$, choose an innermost one, $\Delta\subset F$, so that $T\cap\inn\Delta=\emptyset$. Surgery of $T$ along $\Delta$ gives an embedded ST-surface that represents the same class and has fewer circles in common with $F$, a contradiction. If no circle bounds a disk in $F$ but some circle bounds a disk in $T$, an innermost such disk in $T$ is properly embedded in $Y$ or in $\overline Y$, and it is compressing, again a contradiction. This proves the claim. So the spheres of $T$ are disjoint from $F$, and $F$ cuts the tori of $T$ that it meets into annuli whose boundary circles do not bound disks in $F$. Let $P=T\cap Y$ and $P'=\varrho(T\cap\overline Y)$. These are properly embedded surfaces in $Y$ with the same boundary $C=T\cap F$, and their components are spheres, tori and annuli.
+
+\step{Step 3: folding.} Since $\varrho$ is a retraction, $z=\varrho_*[T]$ is represented by $\varrho|_T$. After an isotopy of $T\cap\overline Y$ in $\overline Y$ that is fixed on $F$, there is a collar $F\times[0,1]$ of $F=F\times\{0\}$ in $Y$ that meets both $P$ and $P'$ in $C\times[0,1]$. Let $C^*\subset F$ be a parallel copy of $C$, disjoint from $C$, and let $E\subset F$ be the disjoint union of the annuli between the circles of $C$ and their copies. Let $P^*$ be a copy of $P'$, moved slightly by an isotopy, that meets the collar in $C^*\times[0,1]$. Put
+\[ Y_1=Y\sm(F\times[0,1)),\qquad Q=P\cap Y_1,\qquad Q^*=P^*\cap Y_1 .\]
+Then $\varrho|_T$ is homotopic to a map that is an embedding onto $Q$, onto $Q^*$, and onto the annuli
+\[ C\times[\tfrac12,1]\ \cup\ E\times\{\tfrac12\}\ \cup\ C^*\times[\tfrac12,1] \]
+on the corresponding parts of $T$. The boundaries of $Q$ and $Q^*$ are the disjoint sets $C\times\{1\}$ and $C^*\times\{1\}$. After a small motion of $P^*$, $Q$ and $Q^*$ are transverse, so $Q\cap Q^*$ consists of finitely many disjoint circles in $\inn Y_1$.
+
+\step{Step 4: removing inessential circles.} Suppose that a circle of $Q\cap Q^*$ bounds a disk in $Q$ or in $Q^*$. Among all such disks choose one, $\Delta$, whose interior contains no point of $Q\cap Q^*$; say $\Delta\subset Q$. Surgery of $Q^*$ along $\Delta$, with two parallel copies of $\Delta$ that are disjoint from $Q$, does not change $\partial Q^*$ or the class $z$, and it removes at least one circle of $Q\cap Q^*$. The components of the new surface $Q^*$ are again spheres, tori and annuli. Indeed, otherwise $\partial\Delta$ would be a core of an annulus component of $Q^*$, and the surgery would give disks in $Y_1$ bounded by circles of $C^*\times\{1\}$. Since $(Y_1,F\times\{1\})\cong(Y,F)$ has no compressing disk, these circles would bound disks in $F\times\{1\}$, against Step~2. If $\Delta\subset Q^*$, we exchange the roles of $Q$ and $Q^*$. After finitely many steps no circle of $Q\cap Q^*$ bounds a disk in $Q$ or in $Q^*$.
+
+\step{Step 5: cut and paste.} Now cut $Q$ and $Q^*$ along the circles of $Q\cap Q^*$ and reglue them there in the other way that respects the orientations. This gives an embedded oriented surface with the same boundary. Together with the annuli of Step~3 it is an embedded closed oriented surface $S'\subset\inn Y$, and $[S']=z$. By Step~4 the circles of $Q\cap Q^*$ are essential curves on tori and annuli, so they cut these into annuli. So each component of $S'$ is a sphere or a torus of $Q$ or $Q^*$ that was not cut, or a union of annuli glued along their boundary circles. In the last case it is a closed oriented surface with Euler characteristic $0$, that is, a torus.
+\end{proof}
+
+%=====================================================================
+\section{A short clean step}\label{sec:clean}
+From now on $K\subset\R^3$ is a simple closed curve and $p\in K$ is locally movable. Let $\kappa\from(-1,1)\to K$ be a homeomorphism onto an open arc of $K$ with $\kappa(0)=p$. We use $\kappa$ as a coordinate on $K$ near $p$.
+
+\subsection{The range of a motion}
+\idea The track of $p$ under the motion can go back and forth in a complicated way. We only know that it is a continuous path in $K$ that is not constant. In this section we choose a time interval in which the track goes from one point to another \emph{without leaving the segment between them}. This is the only regularity of the track that we ever need.
+
+\begin{lemma}\label{lem:range}
+There is a motion $(U,H)$ of some point $p_0\in K$ such that $H_t(p_0)=\kappa(w_t)$ with $w_t\in(-\frac12,\frac12)$ for all $t$, and $\{w_t:t\in[0,1]\}$ is an interval $[\alpha,\beta]$ with $\alpha<0<\beta$.
+\end{lemma}
+\begin{proof}
+As in the proof of \cref{lem:reduce} we find a motion $(U,H)$ of $p$ with $H_t(p)\neq p$ for all $t>0$. Since $\kappa((-\frac14,\frac14))$ is open in $K$, after cutting and rescaling time we may assume that $H_t(p)=\kappa(w^p_t)$ with $|w^p_t|<\frac14$ for all $t$, and that $w:=w^p_1\ne0$. Reversing $\kappa$ if necessary, $w>0$. The sets $\kappa((-\frac12,\frac12))$ and $\kappa((\frac w2,\frac12))$ are open in $K$. (Other strands of a wild $K$ may come close to the arc $\kappa((-1,1))$; this openness is what keeps the tracks in the coordinate arc.) By \ref{M2}, $H_t$ maps $U\cap K$ into $K$. So, by continuity of $H$ and compactness of $[0,1]$, there is $\delta>0$ with $\kappa([-\delta,\delta])\subset U$ such that $H_t(x)\in\kappa((-\frac12,\frac12))$ for all $x\in\kappa([-\delta,\delta])$ and all $t$, and $H_1(x)\in\kappa((\frac w2,\frac12))$ for these $x$. Fix $w_0\in[-\delta,0)$ and let $p_0=\kappa(w_0)$. Then $H_t(p_0)=\kappa(w_t)$ with $w_t\in(-\frac12,\frac12)$ for all $t$, and $w_1>\frac w2>0$. The image of the continuous function $t\mapsto w_t$ is an interval $[\alpha,\beta]$ with $\alpha\le w_0<0<w_1\le\beta$. Since $H_1(p_0)\neq p_0$, $(U,H)$ is a motion of $p_0$.
+\end{proof}
+
+We fix this motion and write $q_t=H_t(p_0)=\kappa(w_t)$. The next lemma says that the motion has a uniform size control along the whole track.
+
+\begin{lemma}[transport]\label{lem:transport}
+For every $r>0$ there is $r'>0$ such that for all $s,t\in[0,1]$ we have $B(q_t,r')\subset H_t(U)$, and
+\[ |x-q_t|<r'\quad\Longrightarrow\quad |H_s H_t^{-1}(x)-q_s|<r .\]
+\end{lemma}
+\begin{proof}
+By compactness of $[0,1]$ there is $\rho_0>0$ with $\overline B(p_0,\rho_0)\subset U$ and $|H_s(y)-q_s|<r$ whenever $|y-p_0|\le\rho_0$ and $s\in[0,1]$. Let $\Sigma=\partial B(p_0,\rho_0)$ and $r'=\min_{t}\dist(q_t,H_t(\Sigma))$. It is positive, because $(t,y)\mapsto|H_t(y)-q_t|$ is continuous and nonzero on the compact set $[0,1]\times\Sigma$. The set $H_t(B(p_0,\rho_0))$ is open, it is relatively closed in $\R^3\sm H_t(\Sigma)$, and it contains $q_t$. So it contains the connected set $B(q_t,r')$, and the claim follows.
+\end{proof}
+
+\begin{lemma}[inverse families are jointly continuous]\label{lem:inverse}
+Let $U\subset\R^3$ be open, and let $F\from U\times[0,1]\to\R^3$ be continuous such that each $F_\tau=F(\cdot,\tau)$ is injective. Then the set
+\[ \mathcal D=\{(x,\tau)\in\R^3\times[0,1]:x\in F_\tau(U)\}\]
+is open in $\R^3\times[0,1]$, and the map $\mathcal D\to U$, $(x,\tau)\mapsto F_\tau^{-1}(x)$, is continuous in both variables together.
+\end{lemma}
+\begin{proof}
+By Brouwer's invariance of domain \cite[Thm.~2B.3]{HatcherAT} each $F_\tau$ is an open embedding. (In our applications this is part of the hypotheses, and then invariance of domain is not needed.) Let $x_0=F_{\tau_0}(y_0)$, and let $\eps>0$ with $\overline B(y_0,\eps)\subset U$. Let $\Sigma=\partial B(y_0,\eps)$. The compact set $F_{\tau_0}(\Sigma)$ does not contain $x_0$. By continuity of $F$ and compactness of $\Sigma$ we can choose first $\delta>0$ and then $\delta_1>0$ such that for all $\tau\in[0,1]$ with $|\tau-\tau_0|<\delta_1$ the set $F_\tau(\Sigma)$ misses $B(x_0,\delta)$ and $F_\tau(y_0)\in B(x_0,\delta)$. For such $\tau$ the set $F_\tau(B(y_0,\eps))\cap B(x_0,\delta)$ is open, it is closed in $B(x_0,\delta)$, because it equals $F_\tau(\overline B(y_0,\eps))\cap B(x_0,\delta)$, and it is not empty. So $B(x_0,\delta)\subset F_\tau(B(y_0,\eps))$. Hence $(x,\tau)\in\mathcal D$ and $F_\tau^{-1}(x)\in B(y_0,\eps)$ whenever $|x-x_0|<\delta$, $\tau\in[0,1]$ and $|\tau-\tau_0|<\delta_1$. Since $\eps$ can be taken arbitrarily small, this proves both claims.
+\end{proof}
+
+We use this lemma for the family $G_\tau$ below. Note that the domain $G_\tau(U_a)$ of $G_\tau^{-1}$ depends on $\tau$.
+
+\subsection{Clean steps}
+\begin{definition}\label{def:step}
+Let $v_0<v_1$ in $[\alpha,\beta]$ and $a=\kappa(v_0)$, $b=\kappa(v_1)$. A \emph{clean step} from $a$ to $b$ is a continuous family of open embeddings $G_\tau\from U_a\to\R^3$, $\tau\in[0,1]$, on an open neighborhood $U_a$ of $a$, such that $G_0$ is the inclusion, $G_\tau^{-1}(K)=U_a\cap K$ for all $\tau$, and
+\begin{equation}\label{eq:clean}
+G_\tau(a)=\kappa(u_\tau)\quad\text{with}\quad u_\tau\in[v_0,v_1]\ \text{ for all }\tau,\qquad u_0=v_0,\quad u_1=v_1 .
+\end{equation}
+\end{definition}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.05cm,y=1cm]
+\draw[->] (0,0)--(9.6,0) node[right] {$t$};
+\draw[->] (0,-.3)--(0,3.6) node[left] {$w_t$};
+\draw[dashed,gray] (0,1.1) node[left,black] {$v_0$}--(9.3,1.1);
+\draw[dashed,gray] (0,2.3) node[left,black] {$v_1$}--(9.3,2.3);
+\fill[red!8] (4.35,1.1) rectangle (6.75,2.3);
+\draw[blue!60!black,thick] plot[smooth] coordinates {(0,1.1)(.7,1.75)(1.3,2.05)(1.9,1.3)(2.4,.55)(3,.75)(3.4,1.6)(3.75,1.45)(4.35,1.1)};
+\draw[red!75!black,very thick] plot[smooth] coordinates {(4.35,1.1)(4.75,1.7)(5.1,1.9)(5.55,1.45)(5.95,1.6)(6.3,2.0)(6.75,2.3)};
+\draw[blue!60!black,thick] plot[smooth] coordinates {(6.75,2.3)(7.2,2.9)(7.9,2.7)(8.4,1.7)(9.1,1.9)};
+\draw[dotted] (4.35,1.1)--(4.35,0) node[below] {$t_0$};
+\draw[dotted] (6.75,2.3)--(6.75,0) node[below] {$t_1$};
+\fill (0,1.1) circle (1.6pt); \fill (4.35,1.1) circle (1.6pt); \fill (6.75,2.3) circle (1.6pt);
+\end{tikzpicture}
+\caption{Choosing a clean step. The time $t_1$ is the first time at which the track reaches $v_1$, and $t_0$ is the last earlier time at which it is at $v_0$. Between them (red) the track may oscillate but stays in $[v_0,v_1]$.}
+\label{fig:clean}
+\end{figure}
+
+\begin{lemma}[clean steps exist]\label{lem:step}
+\begin{enumerate}[label=(\alph*)]
+\item For all $v_0<v_1$ in $[\alpha,\beta]$ there is a clean step from $\kappa(v_0)$ to $\kappa(v_1)$.
+\item For every $r>0$ there is $r'>0$, depending only on $r$ and the motion $H$, such that for each clean step $G$ constructed in the proof of (a) and all $\tau$ the map $G_\tau^{-1}$ is defined on $B(\kappa(u_\tau),r')$ and maps it into $B(a,r)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Choose times $s,s'$ with $w_s=v_0$ and $w_{s'}=v_1$. We look for times $t_0,t_1$ such that $w_{t_0}=v_0$, $w_{t_1}=v_1$, and $w_t\in[v_0,v_1]$ for all $t$ between $t_0$ and $t_1$.
+
+If $s<s'$, let $t_1$ be the first time after $s$ with $w_{t_1}=v_1$, and let $t_0$ be the last time in $[s,t_1]$ with $w_{t_0}=v_0$; see \cref{fig:clean}. If $s>s'$, let $t_1$ be the last time before $s$ with $w_{t_1}=v_1$, and let $t_0$ be the first time in $[t_1,s]$ with $w_{t_0}=v_0$. In both cases the required property follows from the intermediate value theorem. In the second case $t_1<t_0$, and we run the motion backwards. Put
+\[ U_a=H_{t_0}(U),\qquad G_\tau=H_{t_0+\tau(t_1-t_0)}\circ H_{t_0}^{-1}. \]
+Then $G_0$ is the inclusion, and $G_\tau^{-1}(K)=H_{t_0}(U\cap K)=U_a\cap K$ by \ref{M2}.
+
+(b) We have $G_\tau^{-1}=H_{t_0}\circ H_t^{-1}$ with $t=t_0+\tau(t_1-t_0)$, and $q_{t_0}=a$, $q_t=\kappa(u_\tau)$. Apply \cref{lem:transport}.
+\end{proof}
+
+\role Part (b) makes the folding map possible. The scale $r'$ does not depend on the length $L=v_1-v_0$ of the step, so we may choose $L$ \emph{after} $r'$. Steps that are not short are used only in \cref{sec:end}.
+
+\subsection{The main technical statement}
+\begin{theorem}[small loops contract]\label{thm:loops}
+Let $v_0\in[\alpha,\beta]$ and $a=\kappa(v_0)$. For every $r>0$ there is $\rho>0$ such that every loop in $B(a,\rho)\sm K$ with linking number $0$ with $K$ is null-homotopic in $B(a,r)\sm K$. In particular $\R^3\sm K$ is 1-ALG at $a$.
+\end{theorem}
+
+The last sentence follows from the first. Given an open set $U\ni a$, choose $r$ with $B(a,r)\subset U$ and put $U'=B(a,\rho)$. A loop in $U'\sm K$ that bounds in $U\sm K$ has linking number $0$. \Cref{sec:X,sec:tori,sec:central,sec:region} are devoted to the proof of the first sentence. Throughout we fix $v_0$, $a$, and $r$. If $v_0=\beta$, we replace $\kappa(v)$ by $\kappa(-v)$, which replaces $[\alpha,\beta]$ by $[-\beta,-\alpha]$ and $v_0$ by $-v_0$. So we may assume $v_0<\beta$.
+
+%=====================================================================
+\section{Closing up the motion}\label{sec:X}
+
+\subsection{Choices}\label{sec:choices}
+Let $r'$ be the number that \cref{lem:step}(b) gives for $r$. By \cref{lem:step}(a) there are $v_1\in(v_0,\beta]$, as close to $v_0$ as we like, and a clean step $G_\tau\from U_a\to\R^3$ from $a$ to $b=\kappa(v_1)$ with
+\begin{equation}\label{eq:short}
+\diam\kappa([v_0,v_1])<\tfrac12r'.
+\end{equation}
+Put $L=v_1-v_0$ and $h=G_1$, so $h(a)=b$. Each $G_\tau$ preserves the orientation of $\R^3$, in the following sense. An open embedding $f$ of a neighborhood of $y$ into $\R^3$ \emph{preserves orientation at} $y$ if for small $\eps>0$ the map $z\mapsto f(y+z)-f(y)$ of the sphere $|z|=\eps$ into $\R^3\sm\{0\}$ is homotopic to the inclusion. (By degree theory this is the usual notion.) For $f=G_\tau$ the maps $z\mapsto G_{s}(y+z)-G_{s}(y)$, $0\le s\le\tau$, are such a homotopy, since each $G_s$ is injective and $G_0$ is the inclusion. In the same way $G_1^{-1}$ preserves orientation at each point: near a point $x=G_1(y)$ use the maps $z\mapsto G_s^{-1}(G_s(y)+z)-y$, which are defined and jointly continuous for small $z$ by \cref{lem:inverse}. In particular $h$ and $h^{-1}$ preserve orientation.
+
+\emph{Monotonicity along $K$.} The set $\kappa((-1,1))$ is open in $K$ and contains all the points $G_\tau(a)=\kappa(u_\tau)$. By continuity of $G$ and compactness of $[0,1]$ there is $\delta>0$ with $[v_0-\delta,v_0+\delta]\subset(-1,1)$, $\kappa([v_0-\delta,v_0+\delta])\subset U_a$ and $G_\tau(\kappa(v))\in\kappa((-1,1))$ for $|v-v_0|\le\delta$ and all $\tau$. So $f_\tau=\kappa^{-1}G_\tau\kappa$ is defined on $[v_0-\delta,v_0+\delta]$. It is jointly continuous in $(v,\tau)$ and injective in $v$. For $v<v'$ in this interval the number $f_\tau(v')-f_\tau(v)$ depends continuously on $\tau$, never vanishes, and is positive for $\tau=0$. So every $f_\tau$ is increasing. Put $\eta=f_1$. Then $h(\kappa(v))=\kappa(\eta(v))$ near $v_0$, and $\eta(v_0)=v_1$.
+
+\emph{Reparametrization.} Choose $0<\delta'\le\min(\delta,\frac L4,\frac14)$ with $\eta(v_0-\delta')>\frac12(v_0+v_1)$. Let $\varpi$ be the increasing homeomorphism of $(-1,1)$ that is the identity on $(-1,v_0+\delta']$, equals $u\mapsto\eta(u-L)$ on $[v_1-\delta',v_1+\delta']$, is affine on $[v_0+\delta',v_1-\delta']$, and is affine on $[v_1+\delta',1)$ with limit $1$ at $1$. Then $\varpi$ fixes $v_0$ and $v_1$, so $\varpi([v_0,v_1])=[v_0,v_1]$, and $\kappa\varpi=\kappa$ on $(-1,v_0+\delta']$. For $|v-v_0|<\delta'$,
+\[ h(\kappa\varpi(v))=h(\kappa(v))=\kappa(\eta(v))=\kappa\varpi(v+L).\]
+From now on, \emph{in the proof of \cref{thm:loops} for this $v_0$} (and in the same way in \cref{sec:end}), we write $\kappa$ for $\kappa\circ\varpi$ and $u_\tau$ for $\varpi^{-1}(u_\tau)\in[v_0,v_1]$. Then
+\begin{equation}\label{eq:translate}
+h(\kappa(v))=\kappa(v+L)\qquad\text{for }|v-v_0|<\delta'.
+\end{equation}
+The arc $\kappa([v_0,v_1])$, the points $a$ and $b$, the step $G$ and the number $r'$ are unchanged. So \cref{eq:short} still holds, and \cref{eq:clean} holds for the new track. In the rest of this proof the interval $[\alpha,\beta]$ is not used, except that \cref{sec:end} applies \cref{thm:loops} at the points of the arc $\kappa([v_0,v_1])$; this statement concerns points of $K$, not parameters, and so is not affected by the reparametrization.
+
+\subsection{The manifold \texorpdfstring{$X$}{X}}\label{sec:defX}
+\idea We take a thin open set $O$ around the arc $\kappa([v_0,v_1])$ and glue its beginning to its end by $h$; see \cref{fig:glue}. The only care needed is to make the ends of $O$ match exactly, so that the quotient is Hausdorff. For this we use a function $\theta$ that extends the coordinate $v$ on $K$.
+
+\begin{lemma}\label{lem:tube}
+For every neighborhood $\Omega$ of $\kappa([v_0,v_1])$ in $\R^3$ there are a number $0<e<L/4$, an open set $O\subset\Omega$, and a continuous function $\theta\from O\to(v_0-e,v_1+e)$ with the following properties.
+\begin{enumerate}[label=(O\arabic*)]
+\item\label{O1} $O\cap K=\kappa((v_0-e,v_1+e))$ and $\theta(\kappa(v))=v$.
+\item\label{O2} The sets $O_a=\{x\in O:|\theta(x)-v_0|<e\}$ and $O_b=\{x\in O:|\theta(x)-v_1|<e\}$ are disjoint, $\cl O_a\subset U_a$ is compact, $\cl O_a\cap h(\cl O_a)=\emptyset$, and $h(O_a)=O_b$.
+\item\label{O3} $\theta(h(x))=\theta(x)+L$ for $x\in O_a$, and $\theta$ extends continuously to $\R^3$ in such a way that $\theta(h(x))=\theta(x)+L$ holds on $\cl O_a$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\step{The ball $D$.} Choose $0<\delta_0\le\min(\delta',\frac L4)$. Since $\kappa((v_0-\delta_0,v_0+\delta_0))$ is an open subset of $K$ that contains $a$, and $a\ne b$, there is a closed round ball $D$ centred at $a$ with
+\begin{enumerate}[label=(D\arabic*)]
+\item\label{D1} $D\subset U_a\cap\Omega$, $h(D)\subset\Omega$ and $D\cap h(D)=\emptyset$;
+\item\label{D2} $K\cap D\subset\kappa((v_0-\delta_0,v_0+\delta_0))$.
+\end{enumerate}
+Since $h^{-1}(K)=U_a\cap K$, \ref{D2} and \cref{eq:translate} give
+\begin{equation}\label{eq:hDK}
+h(D)\cap K=h(D\cap K)=\{\kappa(v+L):\kappa(v)\in D\}\subset\kappa\bigl((v_1-\tfrac L4,v_1+\tfrac L4)\bigr).
+\end{equation}
+
+\step{The function $\theta$.} Let $I=\kappa([v_0-\frac L4,v_1+\frac L4])$. By \ref{D2}, $D\cap I=D\cap K$. By Tietze's theorem the continuous function $\kappa^{-1}$ on the closed set $D\cap K$ extends to a continuous function $\theta_D\from D\to\R$. On the closed set $F=D\cup h(D)\cup I$ put
+\[\theta=\theta_D\ \text{on }D,\qquad\theta=\theta_D\circ h^{-1}+L\ \text{on }h(D),\qquad\theta=\kappa^{-1}\ \text{on }I.\]
+These formulas agree on the overlaps. Indeed, $D\cap h(D)=\emptyset$; on $D\cap I=D\cap K$ we have $\theta_D=\kappa^{-1}$; and by \eqref{eq:hDK} a point of $h(D)\cap I$ has the form $\kappa(v+L)=h(\kappa(v))$ with $\kappa(v)\in D$, where both formulas give $v+L$. So $\theta$ is continuous on $F$, and Tietze's theorem extends it to a continuous $\theta\from\R^3\to\R$ with
+\begin{equation}\label{eq:thetaprops}
+\theta(\kappa(v))=v\ \text{ for }v\in[v_0-\tfrac L4,v_1+\tfrac L4],\qquad\theta(h(x))=\theta(x)+L\ \text{ for }x\in D.
+\end{equation}
+
+\step{The sets.} Choose $0<e<\frac L4$ with $\kappa([v_0-e,v_0+e])\subset\inn D$. Let $W_a$ be an open neighborhood of this arc with $\cl W_a\subset\inn D$, and put $W_b=h(W_a)$, which is open. The compact arc $\kappa([v_0+\frac e2,v_1-\frac e2])$ misses the closed sets
+\[ \Xi_a=\{\theta\le v_0+e\}\sm W_a,\qquad \Xi_b=\{\theta\ge v_1-e\}\sm W_b,\qquad K\sm\kappa((v_0,v_1)).\]
+For $\Xi_a$ this holds because $\kappa(v)\in W_a$ when $v\le v_0+e$. For $\Xi_b$ it holds because $\kappa(v)=h(\kappa(v-L))\in W_b$ when $v\ge v_1-e$, by \cref{eq:translate}. Let $W_m\subset\Omega$ be an open neighborhood of the arc that misses all three sets. Let
+\[ O_a=W_a\cap\{|\theta-v_0|<e\},\quad O_b=W_b\cap\{|\theta-v_1|<e\},\quad O_m=W_m\cap\{v_0+\tfrac e2<\theta<v_1-\tfrac e2\},\]
+and $O=O_a\cup O_m\cup O_b$. By \eqref{eq:thetaprops}, $h(O_a)=O_b$ and $\theta(O)\subset(v_0-e,v_1+e)$.
+
+\step{\ref{O1}.} By \ref{D2}, $W_a\cap K\subset\kappa((v_0-\frac L4,v_0+\frac L4))$, where $\theta\circ\kappa=\id$. Hence $O_a\cap K=\kappa((v_0-e,v_0+e))$. It follows that $O_b\cap K=h(O_a\cap K)=\kappa((v_1-e,v_1+e))$. Since $W_m\cap K\subset\kappa((v_0,v_1))$, we get $O_m\cap K=\kappa((v_0+\frac e2,v_1-\frac e2))$. The union of the three arcs is $\kappa((v_0-e,v_1+e))$.
+
+\step{\ref{O2} and \ref{O3}.} Let $x\in O$ with $|\theta(x)-v_0|<e$. Then $x\notin O_b$, because $v_1-e>v_0+e$. If $x\in O_m$, then $\theta(x)\le v_0+e$, so $x\notin\Xi_a$ gives $x\in W_a$, and hence $x\in O_a$. Thus $O_a=\{x\in O:|\theta(x)-v_0|<e\}$, and in the same way $O_b=\{x\in O:|\theta(x)-v_1|<e\}$. These sets are disjoint because $L>2e$. Further, $\cl O_a\subset\cl W_a\subset D\subset U_a$ is compact, and $\cl O_a\cap h(\cl O_a)\subset D\cap h(D)=\emptyset$. Finally, \ref{O3} holds on $D\supset\cl O_a$ by \eqref{eq:thetaprops}.
+\end{proof}
+
+We choose the neighborhood $\Omega$ in \cref{lem:tube} so that every point of $\Omega$ has distance less than $\frac12r'$ from $\kappa([v_0,v_1])$. By \cref{eq:short},
+\begin{equation}\label{eq:thin}
+|x-\kappa(u)|<r'\qquad\text{for all }x\in O\text{ and all }u\in[v_0,v_1].
+\end{equation}
+
+\begin{definition}\label{def:X}
+Let $X=O/\bigl(x\sim h(x),\ x\in O_a\bigr)$, let $P\from O\to X$ be the projection, and let $\Khat=P(O\cap K)$.
+\end{definition}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\begin{scope}
+\fill[gray!15] (-.75,-.55) .. controls (0,-.35) and (.6,.2) .. (1.4,.15) .. controls (2.4,.05) and (2.8,-.9) .. (4.1,-.55) .. controls (4.5,-.45) .. (4.9,-.25) -- (4.7,.65) .. controls (4.2,.4) .. (3.9,.4) .. controls (3,.3) and (2.4,1.05) .. (1.4,1.05) .. controls (.6,1.05) and (0,.6) .. (-.95,.35) -- cycle;
+\fill[red!18] (-.75,-.55) .. controls (-.3,-.43) and (0,-.3) .. (.35,-.13) -- (.1,.75) .. controls (-.3,.6) and (-.6,.45) .. (-.95,.35) -- cycle;
+\fill[red!18] (3.6,-.62) .. controls (4,-.6) and (4.5,-.45) .. (4.9,-.25) -- (4.7,.65) .. controls (4.3,.42) and (4,.38) .. (3.55,.36) -- cycle;
+\draw[thick,blue!60!black] (-1.5,-.4) .. controls (-1,-.2) and (-.4,0) .. (-.2,.05) .. controls (.4,.25) and (.8,.6) .. (1.4,.6) .. controls (2.4,.6) and (2.9,-.35) .. (4.2,-.05) .. controls (4.6,.05) and (5,.3) .. (5.4,.5);
+\fill (-.2,.05) circle (1.8pt) node[below=9pt] {$a$};
+\fill (4.2,-.05) circle (1.8pt) node[below=11pt] {$b$};
+\node[font=\small] at (-.75,.85) {$O_a$}; \node[font=\small] at (4.75,1.0) {$O_b$}; \node[font=\small] at (1.45,-.35) {$O_m$};
+\draw[->,red!75!black,thick] (0,1.0) .. controls (1,2) and (3,1.9) .. (4,.75) node[midway,above] {$h=G_1$};
+\node[font=\small] at (2,-1.35) {$O\subset\R^3$};
+\end{scope}
+\draw[->,thick] (5.8,.3)--(6.8,.3) node[midway,above] {$P$};
+\begin{scope}[xshift=9.3cm,yshift=.1cm]
+\fill[gray!15,even odd rule] (0,0) ellipse (2 and 1.25) (0,0) ellipse (1.05 and .5);
+\begin{scope}\clip (-2.1,-.55) rectangle (-.8,.55);
+\fill[red!18,even odd rule] (0,0) ellipse (2 and 1.25) (0,0) ellipse (1.05 and .5);\end{scope}
+\draw[thick,blue!60!black] (0,0) ellipse (1.5 and .87);
+\fill (-1.5,0) circle (1.8pt) node[below left=17pt and 1pt,font=\small] {$P(a)=P(b)$};
+\node[blue!60!black] at (0,.12) {$\Khat$};
+\node[font=\small] at (0,-1.55) {$X$};
+\end{scope}
+\end{tikzpicture}
+\caption{The open set $O$ is a thin neighborhood of a short arc of $K$. Its two ends (red) are glued by $h$. The arc becomes the closed curve $\Khat$. Nothing is assumed about how $K$ sits in $O$; it may be wild everywhere.}
+\label{fig:glue}
+\end{figure}
+
+\begin{lemma}\label{lem:X}
+$X$ is an oriented $3$-manifold, $P$ is a local homeomorphism with $P^{-1}(\Khat)=O\cap K$, the function $\theta$ induces a continuous map $\hat\theta\from X\to\R/L\Z$, and $\Khat$ is a simple closed curve that $\hat\theta$ maps homeomorphically onto $\R/L\Z$.
+\end{lemma}
+\begin{proof}
+The relation identifies $x\in O_a$ with $h(x)\in O_b$ and nothing else. Since $O_a\cap O_b=\emptyset$, each class has at most two points. The map $P$ is open: for $Z\subset O$ open, $P^{-1}P(Z)=Z\cup h(Z\cap O_a)\cup h^{-1}(Z\cap O_b)$ is open. It is locally injective: by \ref{O2}, each $z\in O$ lies outside $\cl O_a$ or outside $h(\cl O_a)\supset O_b$, and accordingly has a neighborhood that misses $O_a$ or misses $O_b$. So $P$ is a local homeomorphism, and $X=P(O)$ is locally Euclidean and second countable. Since $P$ is open, $X$ is Hausdorff if the relation is closed in $O\times O$, and we show this. Let $x_n\in O_a$ with $x_n\to x\in O$ and $h(x_n)\to y\in O$. Then $x\in\cl O_a$, so $y=h(x)$, $|\theta(x)-v_0|\le e$, and $\theta(y)=\theta(x)+L$ by \ref{O3}. Since $x\in O$, $\theta(x)>v_0-e$. Since $y\in O$, $\theta(y)<v_1+e$, so $\theta(x)<v_0+e$. Hence $x\in O_a$ and $x\sim y$. The local inverses of $P$ are charts of $X$, and the changes of charts are locally $\id$, $h$ or $h^{-1}$, which preserve orientation. So $X$ is oriented. Since $h(U_a\cap K)\subset K$ and $h^{-1}(K)=U_a\cap K$, we have $P^{-1}(P(O\cap K))=O\cap K$. By \ref{O3}, $\theta\bmod L$ is constant on classes, so it induces $\hat\theta$, which is continuous because $P$ is a quotient map. By \ref{O1}, $\Khat=P(\kappa([v_0,v_1]))$ is compact and $\hat\theta(P(\kappa(v)))=v\bmod L$. If $v<v'$ in $(v_0-e,v_1+e)$ and $v\equiv v'\pmod L$, then $v'=v+L$ and $\kappa(v)\in O_a$, so $P(\kappa(v))=P(\kappa(v'))$ by \cref{eq:translate}. Hence $\hat\theta|_{\Khat}$ is a continuous bijection from a compact space onto $\R/L\Z$, so it is a homeomorphism.
+\end{proof}
+
+We do not claim that $X$ is connected, and we do not need it. We write $X^\circ=X\sm\Khat$.
+
+\subsection{The periodic family of local maps}\label{sec:periodic}
+Let $V\subset O_a$ be an open ball with center $a$ such that $G_\tau(V)\subset O$ for all $\tau\in[0,1]$. It exists because $G_\tau(a)\in\kappa([v_0,v_1])\subset O$ for all $\tau$. Here we use that the step is clean. For $\tau\in[0,1]$ the maps $P\circ G_\tau\from V\to X$ form a continuous family, and it closes up at $\tau=1$. So we define
+\begin{equation}\label{eq:T}
+\Tor\from V\times\R/\Z\to X,\qquad \Tor(y,\tau)=P(G_\tau(y)),\quad 0\le\tau\le1.
+\end{equation}
+
+\begin{lemma}[periodic family]\label{lem:periodic}
+$\Tor$ is well defined and continuous, and $\Tor^{-1}(\Khat)=(V\cap K)\times\R/\Z$. For each $y\in V$ the loop $\tau\mapsto\hat\theta(\Tor(y,\tau))$ has degree $1$ in $\R/L\Z$. There is a ball $V'\subset V$ with center $a$ such that for every $\tau$ the map $\Tor(\cdot,\tau)$ is an open embedding of $V'$.
+\end{lemma}
+\begin{proof}
+It is well defined because $P(G_1(y))=P(h(y))=P(y)=P(G_0(y))$. The second claim holds because $G_\tau$ preserves $K$ and its complement for each $\tau$. For $y\in V$ the function $\tau\mapsto\theta(G_\tau(y))$, $0\le\tau\le1$, lifts the loop $\tau\mapsto\hat\theta(\Tor(y,\tau))$, and $\theta(G_1(y))-\theta(G_0(y))=\theta(h(y))-\theta(y)=L$ by \ref{O3}. So the degree is $1$. For the last claim, $G_\tau$ is an open embedding, and $P$ is open and is injective on sets of small diameter: if $P(x)=P(x')$ and $x\ne x'$, then $x'=h(x)$ or $x=h(x')$, and $|x-h(x)|$ is bounded below on $\cl O_a$ by \ref{O2}. By continuity of $G$ and compactness of $[0,1]$ we may choose $V'$ with $\diam G_\tau(V')<\dist(\cl O_a,h(\cl O_a))$ for all $\tau$.
+\end{proof}
+
+\begin{remark}
+$\Tor$ is a family of maps that is periodic in $\tau$. It is not an action of the circle, not even a local one. In general $\Tor(\Tor(y,\tau),\tau')$ has no meaning, and we do not claim any relation between the maps for different values of $\tau$ except $\Tor(\cdot,0)=\Tor(\cdot,1)$. We never use a group law.
+\end{remark}
+
+\role In $\R^3$ the motion never comes back exactly to its starting position, and each return would cost some precision. In $X$ it comes back \emph{exactly}. The equality $\Tor^{-1}(\Khat)=(V\cap K)\times\R/\Z$ is where we use that $K$ is preserved \emph{at every time}: the path of a point outside $K$ never meets $\Khat$.
+
+\subsection{The folding map}\label{sec:fold}
+By \cref{lem:step}(b) and \cref{eq:thin}, for every $x\in O$ and \emph{every} $\tau\in[0,1]$ the point $G_\tau^{-1}(x)$ is defined and lies in $B(a,r)$. Define the \emph{folding map} $\Phi\from X\to B(a,r)$ (\cref{fig:fold}) by
+\begin{equation}\label{eq:Phi}
+\Phi(P(x))=G_{\tau(x)}^{-1}(x),\qquad \tau(x)=\frac{\theta(x)-v_0}{L},\qquad\text{for }x\in O\text{ with }\theta(x)\in[v_0,v_1].
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\begin{scope}
+\draw[gray!25,line width=22pt] (0,0) ellipse (1.7 and 1.05);
+\draw[thick,blue!60!black] (0,0) ellipse (1.7 and 1.05);
+\fill (-1.7,0) circle (1.8pt);
+\fill[red!75!black] (1.45,.85) circle (1.8pt) node[right=6pt,black] {$P(x)$};
+\draw[->,red!75!black] (1.25,.98) arc (45:165:1.62 and 1.12);
+\node[font=\small] at (0,.05) {\begin{tabular}{c}go back for\\ time $\tau(x)$\end{tabular}};
+\node at (0,-1.75) {$X$};
+\end{scope}
+\draw[->,thick] (3.1,0)--(4.3,0) node[midway,above] {$\Phi$};
+\begin{scope}[xshift=6.7cm]
+\fill[gray!12] (0,0) circle (1.5);
+\draw[dashed] (0,0) circle (1.5);
+\begin{scope}\clip (0,0) circle (1.5);
+\draw[thick,blue!60!black] (-1.8,-.5) .. controls (-1,-.4) and (-.5,.1) .. (0,0) .. controls (.6,-.15) and (.9,.6) .. (1.8,.5);\end{scope}
+\fill (0,0) circle (1.8pt) node[below=2pt] {$a$};
+\fill[red!75!black] (.05,.45) circle (1.8pt) node[above,black,font=\small] {$G_{\tau(x)}^{-1}(x)$};
+\node at (0,-1.8) {$B(a,r)\subset\R^3$};
+\end{scope}
+\end{tikzpicture}
+\caption{The folding map. A point at position $\tau(x)$ along $\Khat$ is carried back by the motion for the time $\tau(x)$. All of $X$ lands in the small ball $B(a,r)$, and points outside $\Khat$ land outside $K$.}
+\label{fig:fold}
+\end{figure}
+
+\begin{lemma}[folding map]\label{lem:Phi}
+$\Phi$ is well defined and continuous, and $\Phi^{-1}(K)=\Khat$. The composition $\Phi\circ P\from V\sm K\to B(a,r)\sm K$ is homotopic to the inclusion.
+\end{lemma}
+\begin{proof}
+Every point of $X$ has a representative $x$ with $\theta(x)\in[v_0,v_1]$: replace $x\in O_a$ with $\theta(x)<v_0$ by $h(x)$, and $x\in O_b$ with $\theta(x)>v_1$ by $h^{-1}(x)$. The representative is unique unless $\theta(x)=v_0$. In that case $x$ and $h(x)$ are both representatives, and \cref{eq:Phi} gives $G_0^{-1}(x)=x$ and $G_1^{-1}(h(x))=x$. So $\Phi$ is well defined. For the continuity, note that for $x\in O$ and $\tau\in[0,1]$ we have $u_\tau\in[v_0,v_1]$ by \cref{eq:clean}, hence $x\in B(\kappa(u_\tau),r')$ by \cref{eq:thin}, hence $x\in G_\tau(U_a)$ by \cref{lem:step}(b). (This is the second place where the cleanness of the step is used.) So $(x,\tau)$ lies in the open domain $\{(x,\tau):x\in G_\tau(U_a)\}$, and $(x,\tau)\mapsto G_\tau^{-1}(x)$ is jointly continuous there by \cref{lem:inverse}. Since $P$ is an open map, it is enough that $\Phi\circ P$ is continuous on $O$. This is clear where $v_0<\theta<v_1$. On $O_a$ the map $\Phi\circ P$ is given by $x\mapsto G_{\tau(x)}^{-1}(x)$ where $\theta\ge v_0$, and by $x\mapsto G_{1+\tau(x)}^{-1}(h(x))$ where $\theta\le v_0$. Both formulas are continuous on relatively closed subsets of $O_a$ and agree where $\theta=v_0$. On $O_b$ use $\Phi\circ P=\Phi\circ P\circ h^{-1}$. Since each $G_\tau$ preserves $K$ and its complement, $\Phi^{-1}(K)=\Khat$.
+
+For the homotopy, let $y\in V$ and $s\in[0,1]$, and put
+\[ F_s(y)=\begin{cases}G_{s\tau(y)}^{-1}(y)&\text{if }\theta(y)\ge v_0,\\[2pt] G_{1+s\tau(y)}^{-1}(h(y))&\text{if }\theta(y)\le v_0,\end{cases}\qquad\tau(y)=\frac{\theta(y)-v_0}L\in(-\tfrac14,\tfrac14).\]
+If $\theta(y)=v_0$, both lines give $y$. So $F$ is continuous in $(y,s)$, again by \cref{lem:inverse}. All values are in $B(a,r)$ because $y,h(y)\in O$, and they are outside $K$ if $y\notin K$. For $s=0$ we get $F_0(y)=y$ in both cases. For $s=1$ we get $F_1(y)=\Phi(P(y))$, since $\tau(h(y))=1+\tau(y)$.
+\end{proof}
+
+\role Suppose that a loop $\omega$ in $V\sm K$ becomes contractible in $X\sm\Khat$, by a homotopy that may run around $\Khat$ many times. Apply $\Phi$ to the homotopy. By \cref{lem:Phi}, $\omega$ is contractible in $B(a,r)\sm K$. So no size control is needed in $X$. This allows us to use theorems about compact $3$-manifolds that give no estimates.
+
+\subsection{Two cohomology classes}\label{sec:classes}
+Recall that $X^\circ=X\sm\Khat$. We use two homomorphisms $H_1(X^\circ)\to\Z$, which we regard as classes in $H^1(X^\circ;\Z)$:
+\[ \theta(\omega)=\text{degree of }\hat\theta\circ\omega,\qquad \ell(\omega)=\lk(\Phi\circ\omega,K).\]
+We use the letter $\theta$ for the function on $O$ and for this class, because the class is induced by the function. The class $\theta$ counts how often a loop goes \emph{along} $\Khat$. The class $\ell$ counts how often it goes \emph{around} $\Khat$. For a loop $\omega$ in $V\sm K$,
+\begin{equation}\label{eq:classes}
+\ell(P\circ\omega)=\lk(\omega,K),\qquad\theta(P\circ\omega)=0 ,
+\end{equation}
+by \cref{lem:Phi} and because $\theta(V)$ is contained in $(v_0-e,v_0+e)$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\fill[red!9] (0,0) ellipse (3.1 and 1.55);
+\fill[white] (-1.28,.05) .. controls (-.7,-.42) and (.7,-.42) .. (1.28,.05) .. controls (.7,.42) and (-.7,.42) .. (-1.28,.05);
+\draw[red!70!black,thick] (0,0) ellipse (3.1 and 1.55);
+\draw[red!70!black,thick] (-1.5,.2) .. controls (-.8,-.5) and (.8,-.5) .. (1.5,.2);
+\draw[red!70!black,thick] (-1.28,.05) .. controls (-.7,.42) and (.7,.42) .. (1.28,.05);
+\draw[blue!60!black,thick,dashed] (0,-.02) ellipse (2.25 and .88);
+\node[blue!60!black] at (-1.95,-.02) {$\Khat$};
+\draw[very thick] (0,-.31) .. controls (-.35,-.5) and (-.35,-1.36) .. (0,-1.55);
+\draw[very thick,densely dotted] (0,-.31) .. controls (.35,-.5) and (.35,-1.36) .. (0,-1.55);
+\node at (0,-1.85) {$P\circ c$};
+\draw[green!45!black,very thick,->] (.0,-1.24) .. controls (1.6,-1.24) and (2.72,-.75) .. (2.72,0) .. controls (2.72,.78) and (1.5,1.2) .. (0,1.2) .. controls (-1.5,1.2) and (-2.72,.78) .. (-2.72,0) .. controls (-2.72,-.75) and (-1.8,-1.24) .. (-.33,-1.24);
+\node[green!45!black] at (3.45,-.9) {$\zeta$};
+\draw[green!45!black] (3.3,-.85)--(2.55,-.6);
+\end{tikzpicture}
+\caption{The torus $f_c$ of \cref{eq:sweep}, drawn as if it were embedded. The loop $P\circ c$ goes once around $\Khat$, so $(\ell,\theta)=(1,0)$. The path $\zeta$ of a point goes once along $\Khat$, so $\theta(\zeta)=1$. In general $f_c$ has self-intersections. It never meets $\Khat$.}
+\label{fig:sweep}
+\end{figure}
+
+The two classes are represented by maps to $\R/\Z$ (for $\theta$ we divide $\hat\theta$ by $L$), and we let $\Pi=(\ell,\theta)\from X^\circ\to\TT^2=(\R/\Z)^2$ be the resulting map. Let $\nu=\ell\cup\theta\in H^2(X^\circ;\Z)$; this is the pull-back under $\Pi$ of a generator of $H^2(\TT^2;\Z)$. So for $z\in H_2(X^\circ)$ the number $\langle\nu,z\rangle$ is, up to a common sign, the image $\Pi_*(z)\in H_2(\TT^2)\cong\Z$. (In this paper $\ell$ is the \emph{meridional} class, which a knot theorist would call $\mu$; we avoid the letters $\mu,\lambda$ for meridian and longitude, since a wild knot has no peripheral torus to define them on.) For a map $f\from\TT^2\to X^\circ$ of the torus with standard generators $\lambda_1,\lambda_2$ of $H_1(\TT^2)$ we have
+\begin{equation}\label{eq:det}
+\langle\nu,f_*[\TT^2]\rangle=\pm\det\begin{pmatrix}\ell(f\lambda_1)&\theta(f\lambda_1)\\ \ell(f\lambda_2)&\theta(f\lambda_2)\end{pmatrix}.
+\end{equation}
+Let $c$ be a loop in $V\sm K$ with $\lk(c,K)=1$ (\cref{lem:meridian}). The motion sweeps out the torus (\cref{fig:sweep})
+\begin{equation}\label{eq:sweep}
+f_c\from\Sph^1\times\R/\Z\to X^\circ,\qquad f_c(s,\tau)=\Tor(c(s),\tau).
+\end{equation}
+Its two generators are $P\circ c$, with $(\ell,\theta)=(1,0)$, and the path of a point, with $\theta=1$ by \cref{lem:periodic}. So
+\begin{equation}\label{eq:alpha}
+\langle\nu,(f_c)_*[\TT^2]\rangle=\pm1 .
+\end{equation}
+
+%=====================================================================
+\section{Embedded tori around \texorpdfstring{$\Khat$}{K-hat}}\label{sec:tori}
+
+\idea The torus $f_c$ surrounds $\Khat$, but it is only a map, with possibly very complicated self-intersections. We want an embedded torus with the same homological properties. Gabai's theorem (T2) provides it. The price is that we lose control of its position, except that it stays in a given neighborhood of $\Khat$. This is enough.
+
+\subsection{Neighborhoods}
+A \emph{region} in a $3$-manifold $X$ is a compact subset $N$ whose topological boundary $\partial N$ is a closed surface (possibly empty or not connected) with a bicollar: there is an open embedding $c\from\partial N\times\R\to X$ with $c(s,0)=s$ and $c(s,t)\in N$ if and only if $t\le0$. So a region is a compact $3$-manifold with boundary $\partial N$, and it need not be connected. In this paper a \emph{neighborhood of $\Khat$} (in this special sense; other neighborhoods will be called open neighborhoods) means a region $N\subset X$ with $\Khat\subset\inn N$, $\inn N$ connected, and $\partial N\neq\emptyset$. By (T5) these sets form a neighborhood basis of $\Khat$: take regular neighborhoods in fine triangulations of $X$. (The boundary of a small one is not empty. Otherwise $N$ would be open and closed, so it would contain the connected set $P(V)$, which contains points outside $\Khat$; but we may choose $N$ so as to miss one of them.)
+
+\begin{definition}\label{def:deep}
+Let $N'\subset\inn N$ be neighborhoods of $\Khat$. We say that $N'$ is \emph{deep in} $N$ if the inclusion induces the zero map $H_2(N')\to H_2(\inn N)$.
+\end{definition}
+
+\begin{lemma}\label{lem:deep}
+Every neighborhood $N$ of $\Khat$ contains arbitrarily small neighborhoods that are deep in $N$.
+\end{lemma}
+\begin{proof}
+By \cref{lem:X} the map $\varrho=(\hat\theta|_{\Khat})^{-1}\circ\hat\theta$ is a retraction of $X$ onto $\Khat$. If $N'$ is small, $\varrho(x)$ is close to $x$ for $x\in N'$. Then $\varrho|_{N'}$ is homotopic in $\inn N$ to the inclusion. Indeed, $\inn N$ is an open subset of a manifold, hence an ANR, so there is an open cover $\mathcal U$ of $\inn N$ such that any two $\mathcal U$-close maps of a space into $\inn N$ are homotopic in $\inn N$ \cite[Ch.~IV, Thm.~1.1]{Hu65}; by compactness of $\Khat$ and continuity of $\varrho$, $\varrho|_{N'}$ is $\mathcal U$-close to the inclusion if $N'$ is small. So $H_2(N')\to H_2(\inn N)$ factors through $H_2(\Khat)=0$. (The boundary of $N'$ is not empty: otherwise $N'$ would be open and closed and would contain the connected set $\inn N$, hence also $N=\cl(\inn N)$, although $N'\subset\inn N$ and $\partial N\neq\emptyset$.)
+\end{proof}
+
+\role We know nothing about the shape of small neighborhoods of $\Khat$; they may have complicated boundary. Deep neighborhoods replace solid tori: a closed surface in $N'$ need not bound in $N'$, but it bounds in $N$.
+
+\subsection{Finding the tori}
+\begin{proposition}\label{prop:torus}
+Let $N_2$ be deep in $N_1$. There are an embedded bicollared torus $S\subset\inn N_2\sm\Khat$ and a connected region $W\subset\inn N_1$ with $\partial W=S$ and $\Khat\subset\inn W$, such that
+\[ (\ell,\theta)\from H_1(S)\to\Z^2\quad\text{is an isomorphism.}\]
+\end{proposition}
+\begin{proof}
+\step{Step 1: a singular torus in $\inn N_2\sm\Khat$.} Let $V_2\subset V$ be a ball around $a$ so small that $\Tor(V_2\times\R/\Z)\subset\inn N_2$. By \cref{lem:meridian} there is a loop $c$ in $V_2\sm K$ with $\lk(c,K)=1$. The image of the torus $f_c$ of \cref{eq:sweep} is a compact subset of $\inn N_2\sm\Khat$.
+
+\step{Step 2: embedded tori.} Choose a neighborhood $N'\subset\inn N_2$ of $\Khat$ that misses the image of $f_c$. Let $Y=N_2\sm\inn N'$. It is a compact oriented $3$-manifold, possibly not connected, and it contains the image of $f_c$. Its boundary $\partial N_2\sqcup\partial N'$ can be complicated. By \cref{lem:normzero}, which is a consequence of (T2), the class $(f_c)_*[\TT^2]\in H_2(Y)$ is represented by a disjoint union of embedded, oriented and bicollared spheres and tori $S_1,\dots,S_m$ in $\inn Y$. Put $d_i=\langle\nu,[S_i]\rangle$. By \cref{eq:alpha}, $\sum_i d_i=\pm1$. Every map of a sphere to $\TT^2$ lifts to $\R^2$, so $\nu$ vanishes on spheres. Hence some $d_i\ne0$, and for each such $i$ the surface $S_i$ is a torus. By \cref{eq:det}, $(\ell,\theta)$ is injective on $H_1(S_i;\Q)$ for each such $i$.
+
+\step{Step 3: $S_i$ bounds in $N_1$.} Let $d_i\neq0$. Since $N_2$ is deep in $N_1$, $[S_i]=0$ in the \emph{absolute} group $H_2(N_1)$. By Poincar\'e--Lefschetz duality there is an intersection pairing
+\begin{equation}\label{eq:pairing}
+H_2(N_1)\times H_1(N_1,\partial N_1)\to\Z .
+\end{equation}
+If a closed curve in $N_1$, or an arc in $N_1$ with its endpoints on $\partial N_1$, crosses the bicollared surface $S_i\subset\inn N_1$ transversally, then the pairing of its \emph{relative} class with $[S_i]$ is the number of intersection points, counted with signs. So this number is $0$, and no such curve or arc crosses $S_i$ exactly once. Let $b_i\from S_i\times\R\to\inn N_1$ be a bicollar. The two sides $b_i(S_i\times(0,\infty))$ and $b_i(S_i\times(-\infty,0))$ are not joined by a path in $N_1\sm S_i$; otherwise a closed curve would cross $S_i$ once. They are not both joined to $\partial N_1$ by paths in $N_1\sm S_i$; otherwise an arc would cross $S_i$ once. Choose a side that is not joined to $\partial N_1$, and let $W_i$ be the union of $S_i$ and the path component of $N_1\sm S_i$ that contains this side. Then $W_i\subset\inn N_1$ is a connected region with $\partial W_i=S_i$. Indeed, the path components of $N_1\sm S_i$ are open in $N_1\sm S_i$, so $W_i$ is closed in $N_1$, hence compact, and $W_i\sm S_i$ is open in $X$, since it misses $\partial N_1$. The other side of $S_i$ is not in $W_i$, so $b_i$ (with the sign of $t$ changed if necessary) is a bicollar as required.
+
+\step{Step 4: $\Khat\subset\inn W_i$.} The set $\Khat$ is connected and misses $S_i=\partial W_i$. If it is not contained in $\inn W_i$, then $W_i\subset X^\circ$. By (T4) some nonzero class in $H_1(S_i;\Q)$ is zero in $H_1(W_i;\Q)$, hence in $H_1(X^\circ;\Q)$. This contradicts the injectivity of $(\ell,\theta)$ on $H_1(S_i;\Q)$.
+
+\step{Step 5: $d_i=\pm1$.} Let $\gamma\in H_3(X,X^\circ)\cong\Z$ be the class whose local value at each $x\in\Khat$ is the orientation of $X$ (T8). Fix $i$ with $d_i\ne0$. By Step 4, $\Khat\subset\inn W_i$, so the fundamental class $[W_i,S_i]\in H_3(W_i,S_i)$ has local value $\pm$(orientation) at every $x\in\Khat$; by (T8) its image under $(W_i,S_i)\to(X,X^\circ)$ is $\pm\gamma$. Naturality of the boundary map gives
+\[ [S_i]=\partial[W_i,S_i]=\pm\,\partial\gamma\quad\text{in }H_2(X^\circ),\qquad\text{so}\qquad d_i=\pm d,\quad d:=\langle\nu,\partial\gamma\rangle. \]
+Hence $\pm1=\sum_i d_i=d\cdot\sum_{d_i\ne0}(\pm1)$, and $d=\pm1$. (Without this step $\sum_id_i=\pm1$ would not exclude, for example, $d_1=3$ and $d_2=-2$.)
+
+Take $S=S_i$ and $W=W_i$ for one $i$ with $d_i\ne0$. By \cref{eq:det} the determinant of $(\ell,\theta)$ on $H_1(S)$ is $\pm1$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.95]
+\fill[blue!4] plot[smooth cycle,tension=.7] coordinates {(4.6,0)(3.4,2.3)(.6,2.75)(-2.6,2.5)(-4.4,.6)(-3.6,-2)(-.8,-2.7)(2.8,-2.35)};
+\draw plot[smooth cycle,tension=.7] coordinates {(4.6,0)(3.4,2.3)(.6,2.75)(-2.6,2.5)(-4.4,.6)(-3.6,-2)(-.8,-2.7)(2.8,-2.35)};
+\draw[densely dashed,gray] plot[smooth cycle,tension=.7] coordinates {(3.75,.1)(2.6,1.8)(.2,2.2)(-2.3,1.9)(-3.6,.3)(-2.7,-1.6)(-.4,-2.15)(2.3,-1.8)};
+\fill[red!14] (.05,0) circle (1.72);
+\draw[very thick,red!70!black] (.05,0) circle (1.72);
+\fill[white] (0,.05) circle (.62);
+\draw[very thick,red!70!black] (0,.05) circle (.62);
+\draw[densely dashed,gray] plot[smooth cycle,tension=.8] coordinates {(1.0,.15)(.45,.9)(-.5,.85)(-.98,-.05)(-.45,-.88)(.5,-.85)};
+\node[gray!70!black,font=\scriptsize] at (1.3,.55) {$\partial N_3$};
+\fill[blue!60!black] (0,.05) circle (2pt) node[right=1pt,font=\small] {$\Khat$};
+\draw[thick] (-.55,1.2) circle (.13); \node[font=\small] at (-.1,1.25) {$P\omega$};
+\node[red!70!black] at (1.45,-1.45) {$S$}; \node[red!70!black,font=\small,fill=red!14,inner sep=1pt] at (0,-.8) {$S'$};
+\node at (-1.32,-.3) {$A$};
+\node[font=\small] at (-3.5,1.35) {$N_0$};
+\node[font=\small,gray!70!black] at (-2.6,.9) {$N_1$};
+\draw[->,font=\small] (6.6,1.2) node[right,align=left] {$W$: inside of $S$,\\ $W'$: inside of $S'$,\\ $A=W\sm\inn W'$} -- (1.3,-.2);
+\end{tikzpicture}
+\caption{Schematic cross section of $X$ transverse to $\Khat$. The torus $S$ bounds $W\subset N_1$. A second torus $S'$ bounds $W'\subset W$ and is chosen so close to $\Khat$ that the image of the given loop $\omega$ lies in the region $A$ between $S$ and $S'$. The pictures of $S$, $S'$ as circles and of $A$ as a round annulus are what we want to \emph{prove}; a priori only $\partial A=S\sqcup S'$ is known.}
+\label{fig:tori}
+\end{figure}
+
+%=====================================================================
+\section{A central element}\label{sec:central}
+
+Let $N_0$ be a neighborhood of $\Khat$ and $M_0=\inn N_0\sm\Khat$, which is connected by (T7). Shrink the ball $V$ so that $\Tor(V\times\R/\Z)\subset\inn N_0$ and every map $\Tor(\cdot,\tau)\from V\to X$ is an open embedding (\cref{lem:periodic}). Fix a point $y_0\in V\sm K$, let $\zeta$ be the loop $\tau\mapsto\Tor(y_0,\tau)$, and let
+\[ \Lambda=\bigl\langle P_*\pi_1(V\sm K,y_0),\ \zeta\bigr\rangle\ \le\ \pi_1(M_0,P(y_0)).\]
+By \cref{lem:periodic}, $\theta(\zeta)=1$.
+
+\begin{lemma}\label{lem:central}
+The element $\zeta$ is central in $\Lambda$.
+\end{lemma}
+\begin{proof}
+Let $\omega$ be a loop in $V\sm K$ at $y_0$. The map $(s,\tau)\mapsto\Tor(\omega(s),\tau)$ is a map of a torus into $M_0$ whose two generators are $P\circ\omega$ and $\zeta$. So they commute.
+\end{proof}
+
+\idea The group $\Lambda$ is generated by loops near the single point $P(a)$ and by one loop $\zeta$ that goes around. Loops near other points of $\Khat$ should also belong to $\Lambda$, because the maps $\Tor(\cdot,\tau)$ carry a neighborhood of $a$ to a neighborhood of each point of $\Khat$. The next proposition makes this precise: a thin neighborhood of $\Khat$, with $\Khat$ removed, has its fundamental group in $\Lambda$. The difficulty is that the track of $a$ can go back and forth, so a point of $\Khat$ may be visited several times, and we must check that all visits give the same answer. We do this with the covering space that belongs to $\Lambda$. The only possible monodromy, once around $\Khat$, is removed by putting $\zeta$ into $\Lambda$; backtracking of the track is harmless because $\Khat$, unrolled, is a line, and on a line sections that fit together locally fit together globally. ``The fundamental group lies in $\Lambda$'' means that the inclusion lifts to this covering. Near $P(a)$ there is an obvious lift. The family $\Tor$ transports it along the track of $a$. At later visits to the same point of $\Khat$ we compare two lifts on a common cell, where a lift is determined by one value.
+
+\begin{proposition}\label{prop:lift}
+There is a neighborhood $N_*\subset\inn N_0$ of $\Khat$ such that the inclusion $N_*\sm\Khat\to M_0$ lifts to the covering $\pi\from M_\Lambda\to M_0$ with $\pi_*\pi_1(M_\Lambda)=\Lambda$. Consequently, for each $x\in N_*\sm\Khat$ there is a subgroup $\Lambda_x\le\pi_1(M_0,x)$ that contains the image of $\pi_1(N_*\sm\Khat,x)$ and has a central element $\zeta_x$ with $\theta(\zeta_x)=1$.
+\end{proposition}
+
+We split the proof into four lemmas; the proof of the proposition is at the end of this section. Let $m_0\in M_\Lambda$ be the basepoint over $P(y_0)$, so $\pi_*\pi_1(M_\Lambda,m_0)=\Lambda$. A \emph{section over} $Z\subset M_0$ means a continuous map $\sigma\from Z\to M_\Lambda$ with $\pi\circ\sigma=\id_Z$.
+
+\begin{lemma}[transport of a lift]\label{lem:transportlift}
+There is a continuous family of maps $s_\tau\from V\sm K\to M_\Lambda$, $\tau\in\R/\Z$, such that $\pi(s_\tau(y))=\Tor(y,\tau)$ for all $y$ and $\tau$.
+\end{lemma}
+\begin{proof}
+The space $(V\sm K)\times\R/\Z$ is path connected and locally path connected, and its fundamental group is generated by the loops in $(V\sm K)\times\{0\}$ and the loop $\{y_0\}\times\R/\Z$. The map $\Tor$ takes the former to $P_*\pi_1(V\sm K,y_0)\subset\Lambda$ and the latter to $\zeta\in\Lambda$. By the lifting criterion $\Tor$ lifts to a map $(V\sm K)\times\R/\Z\to M_\Lambda$ that takes $(y_0,0)$ to $m_0$. Let $s_\tau(y)$ be the value of this lift at $(y,\tau)$.
+\end{proof}
+
+Let $x_\tau=\Tor(a,\tau)\in\Khat$, and let $V_\tau=\Tor(V,\tau)$, an open neighborhood of $x_\tau$ in $\inn N_0$. Since $\Tor(\cdot,\tau)$ is an embedding and $\Tor^{-1}(\Khat)=(V\cap K)\times\R/\Z$, the lifts of \cref{lem:transportlift} give a section
+\[ \sigma_\tau\from V_\tau\sm\Khat\to M_\Lambda,\qquad\sigma_\tau(\Tor(y,\tau))=s_\tau(y).\]
+
+\subsection{Two lifts on a common cell}
+The following observation is the key to the argument. An \emph{open cell} is an open subset of $\inn N_0$ homeomorphic to $\R^3$.
+
+\begin{lemma}[common cell]\label{lem:cell}
+Let $D\subset\inn N_0$ be an open cell, and let $\sigma,\sigma'\from D\sm\Khat\to M_\Lambda$ be two sections of $\pi$. If $\sigma(z)=\sigma'(z)$ for one point $z\in D\sm\Khat$, then $\sigma=\sigma'$ on all of $D\sm\Khat$.
+\end{lemma}
+\begin{proof}
+Both are lifts of the inclusion $D\sm\Khat\to M_0$, and $D\sm\Khat$ is connected by (T7).
+\end{proof}
+
+We say that $\sigma_\tau$ and $\sigma_{\tau'}$ \emph{agree near} a point $x\in V_\tau\cap V_{\tau'}\cap\Khat$ if $\sigma_\tau=\sigma_{\tau'}$ on $D\sm\Khat$ for some open set $D$ with $x\in D\subset V_\tau\cap V_{\tau'}$. By \cref{lem:cell}, if $D\subset V_\tau\cap V_{\tau'}$ is an open cell and $\sigma_\tau,\sigma_{\tau'}$ agree near one point of $D\cap\Khat$, then they agree at some point of $D\sm\Khat$ (every open set that meets $\Khat$ contains points outside $\Khat$ by (T7)), hence on $D\sm\Khat$, and so near every point of $D\cap\Khat$.
+
+\begin{lemma}[neighboring times]\label{lem:hausdorff}
+For every $\tau$ there are a ball $V''\subset V$ around $a$ and a neighborhood $I$ of $\tau$ in $\R/\Z$ such that $\Tor(V''\times I)\subset V_\tau$ and $s_{\tau'}(y)=\sigma_\tau(\Tor(y,\tau'))$ for all $\tau'\in I$ and $y\in V''\sm K$. In particular $\sigma_{\tau'}$ and $\sigma_\tau$ agree near $x_{\tau'}$ for $\tau'\in I$.
+\end{lemma}
+\begin{proof}
+Since $\Tor(a,\tau)\in V_\tau$, there are $V''$ and an open interval $I$ around $\tau$ with $\Tor(V''\times I)\subset V_\tau$. Let $y\in V''\sm K$. The two paths $\tau'\mapsto s_{\tau'}(y)$ and $\tau'\mapsto\sigma_\tau(\Tor(y,\tau'))$, $\tau'\in I$, lift the same path $\tau'\mapsto\Tor(y,\tau')$ in $M_0$, and they agree for $\tau'=\tau$. So they are equal. For $\tau'\in I$ this says that $\sigma_{\tau'}=\sigma_\tau$ on $\Tor(V'',\tau')\sm\Khat$, and $\Tor(V'',\tau')$ is an open neighborhood of $x_{\tau'}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm]
+\foreach \y/\c in {3.3/gray!45,2.75/gray!45,1.65/gray!45}{\draw[\c,thick] (0,\y)--(11,\y);}
+\draw[red!75!black,very thick] (0,2.2)--(11,2.2);
+\node[left] at (0,2.5) {lifts};
+\draw[->] (5.5,1.4)--(5.5,.95);
+\draw[thick,blue!60!black,->] (0,.6)--(11.2,.6) node[right] {$\R$};
+\foreach \x/\l in {1.5/{},4.5/{},7.5/{}}{\draw (\x,.5)--(\x,.7);}
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (4.5,.4)--(7.5,.4) node[midway,below=4pt,font=\small] {$L$: once around $\Khat$};
+\draw[->,red!75!black] plot[smooth] coordinates {(1.5,-.55)(2.6,-.55)(3.3,-.62)(3.2,-.78)(2.5,-.8)(2.2,-.95)(2.6,-1.05)(4.5,-1.05)};
+\draw[->,red!75!black] plot[smooth] coordinates {(4.5,-1.05)(5.6,-1.05)(6.3,-1.12)(6.2,-1.28)(5.5,-1.3)(5.2,-1.45)(5.6,-1.55)(7.5,-1.55)};
+\node[font=\small,align=left] at (9.7,-1.05) {track $\tilde u_t$ of $a$\\ (drawn below the line)};
+\end{tikzpicture}
+\caption{The local lifts over $\Khat$, unrolled over $\R$. Over a short interval of the line the lifts form a stack of copies of the interval. The track of $a$ may turn back, but the lift transported by $\Tor$ stays on one sheet (red). So two visits of the track to the same point give the same lift.}
+\label{fig:germs}
+\end{figure}
+
+\begin{lemma}[the same point gives the same section]\label{lem:globalgerm}
+If $x_\tau=x_{\tau'}$, then $\sigma_\tau$ and $\sigma_{\tau'}$ agree near this point.
+\end{lemma}
+\begin{proof}
+Let $\mathfrak q\from\R\to\Khat$ be the composition of $\R\to\R/L\Z$ with the inverse of $\hat\theta|_{\Khat}$. We index the sections by real numbers $t$, with $\sigma_{t+1}=\sigma_t$. Lift $t\mapsto x_t$ to a continuous function $t\mapsto\tilde u_t$, so $\mathfrak q(\tilde u_t)=x_t$; see \cref{fig:germs}. By \cref{lem:periodic}, $\tilde u_{t+1}=\tilde u_t+L$. So, if $x_t=x_{t'}$, we may add an integer to $t'$ and assume that $\tilde u_t=\tilde u_{t'}$. For each $t$ let $A_t$ be an open interval around $\tilde u_t$ with $\mathfrak q(A_t)\subset V_t$. For $d\in A_t\cap A_{t'}$ write $t\sim_dt'$ if $\sigma_t$ and $\sigma_{t'}$ agree near $\mathfrak q(d)$. We use the following facts.
+\begin{enumerate}[label=(\roman*)]
+\item For fixed $d$, $\sim_d$ is an equivalence relation on $\{t:d\in A_t\}$.
+\item If $t\sim_dt'$ for one $d\in A_t\cap A_{t'}$, then for all. Indeed, by \cref{lem:cell} the set of all $d$ with $t\sim_dt'$ and its complement are open in the interval $A_t\cap A_{t'}$: use an open cell $D$ with $\mathfrak q(d)\in D\subset V_t\cap V_{t'}$.
+\item For $t'$ close to $t$ we have $\tilde u_{t'}\in A_t$ and $t\sim_dt'$ for $d=\tilde u_{t'}$. This is \cref{lem:hausdorff}.
+\end{enumerate}
+Fix $t_0$. We claim that for every $T\ge t_0$ there are an open interval $J\subset\R$ and a function $E\from J\to\R$ such that $d\in A_{E(d)}$ for $d\in J$; $E(d)\sim_{d'}E(d')$ for all $d\in J$ and all $d'$ close to $d$; and $\tilde u_t\in J$ and $E(d)\sim_dt$ for all $t\in[t_0,T]$, $d=\tilde u_t$. For $T=t_0$ take $J=A_{t_0}$ and $E=t_0$. By connectedness of $[t_0,\infty)$ it is enough to show that each $s\ge t_0$ has a neighborhood $I_s$ such that, if the claim holds for one $T\in I_s$, then it holds for every $T'\in I_s$ with $T'\ge T$ (for $T'\le T$ this is clear). Let $I_s$ be an open interval around $s$ on which (iii) holds for $t=s$, and let $J,E$ be given for $T\in I_s$. The set of all $d\in J\cap A_s$ with $E(d)\sim_ds$ contains $\tilde u_T$, by the property of $E$ and (iii). By (i), (ii) and the property of $E$ this set and its complement are open in the interval $J\cap A_s$. So it is all of $J\cap A_s$. Hence we may replace $J$ by $J\cup A_s$ and extend $E$ by $E=s$ on $A_s\sm J$, and the claim holds for $T'$ by (iii). This proves the claim.
+
+Now let $t_0\le t_1$ with $\tilde u_{t_0}=\tilde u_{t_1}=d$. With $T=t_1$ the claim gives $t_0\sim_dE(d)\sim_dt_1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:lift}]
+We claim that there is a ball $V_*\subset V$ around $a$ such that
+\begin{equation}\label{eq:test}
+\Tor(y,\tau)=\Tor(y',\tau'),\quad y,y'\in V_*\sm K\quad\Longrightarrow\quad s_\tau(y)=s_{\tau'}(y').
+\end{equation}
+By compactness of $(\R/\Z)^2$ it is enough to find, for all $\tau_0$ and $\tau_0'$, a ball around $a$ and neighborhoods of $\tau_0$ and $\tau_0'$ for which this holds. If $x_{\tau_0}\ne x_{\tau_0'}$, then $\Tor(y,\tau)\neq\Tor(y',\tau')$ for $y,y'$ close to $a$ and $\tau,\tau'$ close to $\tau_0,\tau_0'$. If $x_{\tau_0}=x_{\tau_0'}$, let $D$ be an open neighborhood of this point such that $\sigma_{\tau_0}=\sigma_{\tau_0'}$ on $D\sm\Khat$ (\cref{lem:globalgerm}). By \cref{lem:hausdorff}, for $y,y'$ close to $a$ and $\tau,\tau'$ close to $\tau_0,\tau_0'$ the point $z=\Tor(y,\tau)=\Tor(y',\tau')$ lies in $D$, and $s_\tau(y)=\sigma_{\tau_0}(z)=\sigma_{\tau_0'}(z)=s_{\tau'}(y')$.
+
+The set $\Tor(V_*\times\R/\Z)$ is open in $X$, because every $\Tor(\cdot,\tau)$ is an open map, and it contains $\Khat$, because $\tilde u$ maps $\R$ onto $\R$. By \eqref{eq:test}, $\sigma(\Tor(y,\tau))=s_\tau(y)$ defines a section over $\Tor(V_*\times\R/\Z)\sm\Khat$. It is continuous, since it equals $\sigma_\tau$ on the open set $\Tor(V_*,\tau)\sm\Khat$. Let $N_*$ be a neighborhood of $\Khat$ contained in $\Tor(V_*\times\R/\Z)$.
+
+For the last statement let $x\in N_*\sm\Khat$ and $\Lambda_x=\pi_*\pi_1(M_\Lambda,\sigma(x))$. It contains the image of $\pi_1(N_*\sm\Khat,x)$ because the inclusion lifts to $\sigma$. Project a path in $M_\Lambda$ from $m_0$ to $\sigma(x)$ to $M_0$, and call the projection $\beta$. Then $\Lambda_x=\beta^{-1}\Lambda\beta$, and $\zeta_x=\beta^{-1}\zeta\beta$ is central in $\Lambda_x$ and freely homotopic to $\zeta$.
+\end{proof}
+
+%=====================================================================
+\section{The region between two tori}\label{sec:region}
+
+\subsection{Order of the choices}\label{sec:order}
+The number $r$ is given. In \cref{sec:X} we chose $r'$, the clean step $G$ with \cref{eq:short}, and then $O$ and $X$. Now choose, in this order:
+\begin{enumerate}[label=(\roman*)]
+\item a neighborhood $N_0$ of $\Khat$, then the ball $V$, the group $\Lambda$, and $N_*$ as in \cref{sec:central};
+\item a neighborhood $N_1\subset N_*$ that is deep in $N_0$, and a neighborhood $N_2$ that is deep in $N_1$ (\cref{lem:deep});
+\item a torus $S\subset\inn N_2$ and $W\subset\inn N_1$ as in \cref{prop:torus};
+\item a number $\rho>0$ with $B(a,\rho)\subset V$ and $P(B(a,\rho))\subset\inn W$.
+\end{enumerate}
+This $\rho$ is the number promised in \cref{thm:loops}. Now let $\omega$ be a loop in $B(a,\rho)\sm K$ with $\lk(\omega,K)=0$. Choose
+\begin{enumerate}[label=(\roman*),resume]
+\item a neighborhood $N_3\subset\inn W$ of $\Khat$ that misses the compact set $P(\omega)$, and $N_4$ deep in $N_3$;
+\item a torus $S'\subset\inn N_4$ and $W'\subset\inn N_3$ by \cref{prop:torus}, applied to $N_4$ and $N_3$.
+\end{enumerate}
+Put $A=W\sm\inn W'$; see \cref{fig:tori}. This is a compact oriented $3$-manifold with $\partial A=S\sqcup S'$, and
+\[ P(\omega)\subset A\subset N_1\subset N_* .\]
+It is connected: a component of $A$ that misses $S$ would be closed or have boundary $S'$; in the first case it would be open and closed in $W$, in the second its union with $W'$ would be. Both are impossible, since $W$ is connected and $\partial W=S\neq\emptyset$.
+
+\subsection{The fundamental group of the region}
+\begin{proposition}\label{prop:region}
+$(\ell,\theta)\from\pi_1(A)\to\Z^2$ is an isomorphism.
+\end{proposition}
+The proof has four steps. Steps 1 and 4 use the tori and deep neighborhoods. Step 2 uses the motion, through \cref{prop:lift}, and it is decisive. To see what Step~2 excludes, consider a model case: let $S'$ bound a solid torus $W'\subset W$ whose core is the core of $W$ with a local trefoil tied in it, as for the nested tori of the knots of Bothe and Shilepsky. Then $A$ splits along a swallow-follow annulus into $\TT^2\times[0,1]$ and a trefoil exterior $E$, and $\pi_1(A)\cong\Z^2*_{\langle m\rangle}\pi_1(E)$ with $m$ a meridian of the trefoil. The homological properties used in Steps~1 and~4 hold, but every central element of this amalgam lies in $\langle m\rangle$ and has $\theta=0$. Step~2, which uses the motion, is exactly what excludes this situation.
+
+\step{Step 1. $A$ is a retract of $X^\circ$.} Recall the map $\Pi=(\ell,\theta)\from X^\circ\to\TT^2=(\R/\Z)^2$ of \cref{sec:classes}. Let $j\from\TT^2\to S$ and $j'\from\TT^2\to S'$ be homeomorphisms. By \cref{prop:torus}, $\Pi\circ j$ and $\Pi\circ j'$ induce isomorphisms on $\pi_1$. A map $\TT^2\to\TT^2$ is determined up to homotopy by its effect on $\pi_1$; more precisely, there are $B,B'\in GL_2(\Z)$ and continuous functions $b,b'\from\TT^2\to\R^2$ with
+\[ \Pi(j(x))=Bx+b(x),\qquad\Pi(j'(x))=B'x+b'(x)\qquad(x\in\TT^2).\]
+Here and below, elements of $\R^2$ are read modulo $\Z^2$ when they are added to elements of $\TT^2$. By Tietze's theorem there is a continuous $\Gamma\from X^\circ\to\R^2$ with $\Gamma\circ j=b$ and $\Gamma\circ j'=b'$. Put $\Pi_1=\Pi-\Gamma$. This map is homotopic to $\Pi$, and $\Pi_1(j(x))=Bx$, $\Pi_1(j'(x))=B'x$. Define $g\from X^\circ\to A$ by
+\[ g=\begin{cases} j\circ B^{-1}\circ\Pi_1&\text{on }X\sm\inn W,\\ \id&\text{on }A,\\ j'\circ B'^{-1}\circ\Pi_1&\text{on }W'\sm\Khat .\end{cases}\]
+The three pieces are closed in $X^\circ$, cover it, and meet only in $S$ and $S'$, where the formulas agree. So $g$ is a retraction. Moreover $\Pi_1\circ g=\Pi_1$, hence $\theta\circ g_*=\theta$.
+
+\step{Step 2. $\pi_1(A)$ has a central element $\xi$ with $\theta(\xi)=1$.} Let $x\in A$ and let $i\from A\to M_0$ be the inclusion. Since $A\subset N_*\sm\Khat$, \cref{prop:lift} gives $i_*\pi_1(A,x)\subset\Lambda_x$ and a central element $\zeta_x$ of $\Lambda_x$. Put $\xi=g_*(\zeta_x)$. It commutes with $g_*i_*\pi_1(A,x)=\pi_1(A,x)$, and $\theta(\xi)=\theta(\zeta_x)=1$.
+
+\step{Step 3. $A$ fibers over the circle, and $\pi_1(A)\cong Q\times\Z$ with $Q$ free of finite rank.} Let $Q$ be the kernel of $\theta\from\pi_1(A)\to\Z$. By Step 2, $\pi_1(A)=Q\times\langle\xi\rangle$. The group $\pi_1(A)$ is finitely generated, since $A$ is a compact manifold. So $Q\cong\pi_1(A)/\langle\xi\rangle$ is finitely generated. The boundary of $A$ consists of tori. By \cref{rem:irreducible} below, $A$ is irreducible, and $Q\ne\Z/2$, since $Q$ contains the element of $\pi_1(S)$ with $(\ell,\theta)=(1,0)$, which has infinite order. By Stallings' theorem (T3), $A$ is a fiber bundle over $\Sph^1$ whose fiber $F$ is a compact connected surface with $\pi_1(F)\cong Q$. Since $\partial A\neq\emptyset$, also $\partial F\ne\emptyset$, and so $Q$ is free.
+
+\step{Step 4. $Q\cong\Z$.} We count ranks of homology groups. The compact manifold $A$ has $\chi(A)=\frac12\chi(\partial A)=0$, and $H_3(A)=0$ because $\partial A\ne\emptyset$ and $A$ is connected. So
+\begin{equation}\label{eq:betti}
+\operatorname{rank}H_1(A)=\operatorname{rank}H_2(A)+1 .
+\end{equation}
+By Step 1 the map $H_2(A)\to H_2(X^\circ)$ is injective. Its image goes to zero in $H_2(X)$, because $A\subset N_1$ and $N_1$ is deep in $N_0$. By the exact sequence of the pair $(X,X^\circ)$, the image is contained in the image of $H_3(X,X^\circ)$, which is cyclic by (T8). Hence $\operatorname{rank}H_2(A)\le1$, and $\operatorname{rank}H_1(A)\le2$ by \cref{eq:betti}. Since $H_1(A)\cong\Z^{\operatorname{rank}Q}\oplus\Z$, the rank of $Q$ is at most $1$. On the other hand, $\pi_1(S)\cong\Z^2$ maps injectively to $\pi_1(A)$, because $(\ell,\theta)$ is injective on it. So $Q$ is not trivial, and $Q\cong\Z$.
+
+\begin{proof}[End of the proof of \cref{prop:region}]
+By Step 4, $Q$ is infinite cyclic, generated by some $q$. The loop of $S$ with $(\ell,\theta)=(1,0)$ lies in $Q$, so it is a power of $q$, and $\ell(q)=\pm1$. Hence $\ell$ is injective on $Q=\ker\theta$, and $(\ell,\theta)$ is injective on $\pi_1(A)$. It is onto, because it is already onto on the image of $\pi_1(S)$.
+\end{proof}
+
+\begin{remark}
+Step 4 uses only homology. One can also argue geometrically, by finding a torus and a curve in $A$ that meet once if the fiber has positive genus. That argument needs a product structure on $A$, or on a prime summand of $A$, and representatives in general position that avoid the balls of the connected sum. The count of Betti numbers makes these choices unnecessary.
+\end{remark}
+
+\begin{remark}[$A$ is irreducible]\label{rem:irreducible}
+Let $\Sigma\subset\inn A$ be a bicollared $2$-sphere. We show that it bounds a ball in $A$. We use that a free product of two nontrivial groups has trivial center, and that $\pi_1(A)$ has the nontrivial central element $\xi$ of Step 2. If $\Sigma$ does not separate $A$, then $\pi_1(A)\cong G*\Z$ for some group $G$ by van Kampen's theorem. So $G=1$ and $\pi_1(A)\cong\Z$. This is impossible, since $(\ell,\theta)$ maps $\pi_1(A)$ onto $\Z^2$. So $\Sigma$ separates $A$ into two connected regions $A_1,A_2$, each component of $\partial A$ lies in one of them, and $\pi_1(A)\cong\pi_1(A_1)*\pi_1(A_2)$. Hence one of them, say $A_1$, is simply connected. By (T4) no component of $\partial A_1$ is a torus. Since $\partial A$ consists of tori, $\partial A_1=\Sigma$. By the Poincar\'e conjecture (T10), $A_1$ with a ball attached to $\Sigma$ is a $3$-sphere, and the complement of an open bicollared ball in $\Sph^3$ is a ball by Brown's Schoenflies theorem \cite{Brown60}. So $A_1$ is a ball. Without this remark one can instead quote the version of Stallings' theorem without irreducibility in \cite[Theorem~1]{BKK}.
+\end{remark}
+
+\begin{remark}[avoiding the Poincar\'e conjecture]\label{rem:noperelman}
+\Cref{thm:loops}, \cref{thm:main} and \cref{cor:bing} do not depend on the Poincar\'e conjecture. Without it, use the prime decomposition of $A$ (Kneser \cite{Kneser29}, Milnor \cite{Milnor62}). By the argument of \cref{rem:irreducible}, exactly one prime summand has nontrivial fundamental group, the other summands are closed, and so $A\cong A_1\#\Sigma_2\#\cdots\#\Sigma_k$ with $A_1$ irreducible, $\partial A\subset A_1$, and $\Sigma_j$ closed homotopy spheres. Then $\pi_1(A)=\pi_1(A_1)$ and $H_*(A_1;\Q)\cong H_*(A;\Q)$ in degrees $\le2$, so Steps 3 and 4 apply to $A_1$ and still give $\pi_1(A)\cong\Z^2$. In \cref{sec:end} one then applies (T1) in $X$, in the form for arbitrary $3$-manifolds, instead of \cref{lem:solidtorus}, which uses the Poincar\'e conjecture. (This variant is not formalized; see \cref{sec:lean}.)
+\end{remark}
+
+\begin{corollary}\label{cor:product}
+$A$ is homeomorphic to $\TT^2\times[0,1]$. In particular the tori $S$ and $S'$ are parallel.
+\end{corollary}
+\begin{proof}
+By Steps 3 and 4 the fiber $F$ is compact and connected with $\pi_1(F)\cong\Z$ and $\partial F\ne\emptyset$, so $F$ is an annulus or a M\"obius band. Since $\partial A$ has two components, $F$ is an annulus and the monodromy preserves each boundary circle. Since $A$ is orientable, the monodromy preserves the orientation of $F$, and every such homeomorphism of the annulus is isotopic to the identity. So $A\cong F\times\Sph^1\cong\TT^2\times[0,1]$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:loops}}{the theorem on small loops}}
+By \cref{eq:classes}, $\ell(P\circ\omega)=\lk(\omega,K)=0$ and $\theta(P\circ\omega)=0$. By \cref{prop:region}, $P\circ\omega$ is null-homotopic in $A\subset X\sm\Khat$. We apply the folding map. By \cref{lem:Phi}, $\Phi\circ P\circ\omega$ is null-homotopic in $B(a,r)\sm K$, and $\omega$ is freely homotopic to $\Phi\circ P\circ\omega$ in $B(a,r)\sm K$. So $\omega$ is null-homotopic in $B(a,r)\sm K$. \qed
+
+\begin{remark}[the strongest form]\label{rem:cyclic}
+\Cref{thm:loops} says more than 1-ALG. Let $y\in B(a,\rho)\sm K$, and let $\omega_1,\omega_2$ be loops at $y$ in $B(a,\rho)\sm K$ with $\lk(\omega_1,K)=\lk(\omega_2,K)$. Then $\omega_1\omega_2^{-1}$ has linking number $0$, so it is freely null-homotopic in $B(a,r)\sm K$ by \cref{thm:loops}, hence null-homotopic as a based loop. Hence the image of $\pi_1(B(a,\rho)\sm K,y)\to\pi_1(B(a,r)\sm K,y)$ is mapped injectively to $\Z$ by $\lk$. By \cref{lem:meridian} the image contains a loop of linking number one, so it is infinite cyclic. This is the local behavior of a tame knot.
+\end{remark}
+
+%=====================================================================
+\section{Proof of \texorpdfstring{\cref{thm:main}}{Theorem A}}\label{sec:end}
+
+Suppose first that $K$ is locally flat at $p$. In a flat chart $(\R^3,\R)$, translations along $\R$, restricted to a small neighborhood of $p$, are a motion of $p$. So $p$ is locally movable.
+
+Conversely, let $p$ be locally movable. By \cref{lem:reduce} we may assume that $K$ is a simple closed curve in $\R^3$. We use the motion and the interval $[\alpha,\beta]$ of \cref{lem:range}. Recall that $p=\kappa(0)$ and $\alpha<0<\beta$. By \cref{thm:loops}, $\R^3\sm K$ is 1-ALG at $\kappa(v)$ for all $v\in[\alpha,\beta]$; by \cref{rem:cyclic} it even has the local fundamental group of a tame knot there.
+
+It remains to pass from a $1$-ALG arc of $K$ to local flatness. The theorem of Boyd and Wright (T1) concerns closed curves, so we close up a short arc around $p$ once more, and we arrange that a neighborhood of the closed curve embeds in $\R^3$, so that (T1) is needed only in $\R^3$.
+
+Fix $r>0$ and let $r'$ be as in \cref{lem:step}(b). Choose $v_0<0<v_1$ in $[\alpha,\beta]$ with $\diam\kappa([v_0,v_1])<\frac12r'$. By \cref{lem:step}(a) there is a clean step $G$ from $a=\kappa(v_0)$ to $\kappa(v_1)$, and \cref{sec:X,sec:tori,sec:central,sec:region} apply to it (no loop $\omega$ is needed). The reparametrization of \cref{sec:choices} may move the parameter of $p$, but $p$ still lies in the arc $\kappa((v_0,v_1))$, which is all that is used below. Choose $N_0,\dots,N_2$, $S$ and $W$ as in (i)--(iii) of \cref{sec:order}. Then choose $N_3\subset\inn W$ so small that the inclusion $N_3\to W$ is homotopic in $W$ to a map into $\Khat$ (possible by the proof of \cref{lem:deep}, applied to the neighborhood $W$), $N_4$ deep in $N_3$, and $S'$, $W'$ by \cref{prop:torus}. The proof of \cref{prop:region} did not use $\omega$, so $(\ell,\theta)\from\pi_1(A)\to\Z^2$ is an isomorphism for $A=W\sm\inn W'$.
+
+\begin{lemma}\label{lem:solidtorus}
+Every $W$ as in \textup{(iii)} of \cref{sec:order}, for a short clean step as above, is a solid torus.
+\end{lemma}
+\begin{proof}
+Choose $N_3$, $N_4$, $S'$, $W'$ as in the preceding paragraph. By \cref{prop:region,prop:torus}, $\pi_1(S')\to\pi_1(A)$ is an isomorphism, so by van Kampen's theorem $\pi_1(W')\to\pi_1(W)$ is onto. It factors through $\pi_1(\Khat)\cong\Z$, so $\pi_1(W)$ is cyclic, and $\theta$ maps it onto $\Z$; hence $\pi_1(W)\cong\Z$. Since $\Z^2$ does not inject into $\Z$, the loop theorem gives a properly embedded disk $D\subset W$ with $\partial D$ essential, hence nonseparating, in the torus $\partial W$. Cutting $W$ along $D$ gives a compact connected $W_1$ with $\partial W_1\cong\Sph^2$ and $\pi_1(W_1)*\Z\cong\Z$, so $\pi_1(W_1)=1$. By (T10), as in \cref{rem:irreducible}, $W_1$ is a $3$-ball, and $W$, which is orientable, is a $3$-ball with a $1$-handle, that is, a solid torus.
+\end{proof}
+
+\begin{proof}[End of the proof of \cref{thm:main}]
+Let $\iota\from\inn W\to\R^3$ be an embedding, which exists by \cref{lem:solidtorus}. Its image is open by invariance of domain. Every point of $\Khat$ has a neighborhood in $X$ that is identified by $P$ with a neighborhood in $\R^3$ of a point $\kappa(v)$, $v\in[v_0,v_1]$, and $\Khat$ corresponds to $K$. The 1-ALG property at a point depends only on arbitrarily small neighborhoods of the point. So $\R^3\sm\iota(\Khat)$ is 1-ALG at every point of the simple closed curve $\iota(\Khat)$. By the theorem of Boyd and Wright (T1) in $\R^3$, $\iota(\Khat)$ is tame, hence locally flat. Therefore $\Khat$ is locally flat in $X$, and $K$ is locally flat at $p$.
+\end{proof}
+
+\begin{remark}
+Boyd and Wright state their theorem for simple closed curves in arbitrary $3$-manifolds. With that version one may skip \cref{lem:solidtorus} and apply (T1) directly in $X$, for any clean step from $v_0<0$ to $v_1>0$. We have given the argument above so that only the Euclidean case of (T1) is needed. By \cref{cor:product} and \cref{lem:solidtorus}, $\Khat$ even has arbitrarily small solid-torus neighborhoods $W$, and for the nested pairs $W'\subset\inn W$ constructed above $W\sm\inn W'\cong\TT^2\times[0,1]$ (this uses the Poincar\'e conjecture).
+\end{remark}
+
+\begin{remark}[Bing's problem without the last step]
+If $K\subset\R^3$ is isotopically homogeneous, then every point of $K$ is locally movable, and \cref{thm:loops} applies at every point of $K$. So $\R^3\sm K$ is 1-ALG at every point, and $K$ is tame by (T1) in $\R^3$. The closed curve $\Khat$ is used in this last section only to treat a single movable point.
+\end{remark}
+
+%=====================================================================
+\section{Consequences}\label{sec:conseq}
+
+\subsection{All movements of a knot along itself}
+We prove \cref{thm:image}. Let $K\subset\R^3$ be a simple closed curve. By \cref{thm:main} a point of $K$ is locally movable exactly when it is locally flat. This gives one direction at once.
+
+\begin{corollary}\label{cor:pinned}
+Let $H$ be a $K$-preserving isotopy. Then $H_t(w)=w$ for all $w\in\Wild(K)$ and all $t$. If $K$ is wild at every point, in particular if $K$ is wild and ambiently homogeneous, then $H_t|_K=\id_K$ for all $t$.
+\end{corollary}
+
+For the other direction we push points along $K$ inside a tube that becomes thin near the wild points; see \cref{fig:tube}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\fill[red!12] (0,0) .. controls (1.5,1.0) and (6.5,1.0) .. (8,0) .. controls (6.5,-1.0) and (1.5,-1.0) .. (0,0);
+\draw[red!70!black] (0,0) .. controls (1.5,1.0) and (6.5,1.0) .. (8,0) .. controls (6.5,-1.0) and (1.5,-1.0) .. (0,0);
+\draw[thick,blue!60!black] (-1.6,0)--(9.6,0);
+\foreach \x in {1.7,2.9,4.1,5.3}{\draw[->,thick] (\x,0)--(\x+.75,0);}
+\foreach \x in {2.9,4.1}{\draw[->] (\x,.36)--(\x+.4,.36);\draw[->] (\x,-.36)--(\x+.4,-.36);}
+\fill (0,0) circle (2pt) node[above left] {$w$}; \fill (8,0) circle (2pt) node[above right] {$w'$};
+\node at (4,-1.1) {$J_i$};
+\end{tikzpicture}
+\caption{Proof of \cref{thm:image}. On a component $J_i$ of $K\sm\Wild(K)$ we slide along $J_i$ in a tube that shrinks toward the ends. The sliding is damped to zero at the boundary of the tube.}
+\label{fig:tube}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:image}]
+If $H$ is a $K$-preserving isotopy, then every $H_t|_K$ fixes $\Wild(K)$ pointwise by \cref{cor:pinned}, and $H_1|_K$ preserves orientation, since the path $H_t|_K$ joins it to $\id_K$ in $\Homeo(K)$.
+
+\step{The path from the identity.} (A homeomorphism of a circle preserves orientation if and only if it is homotopic to the identity; we take this as the definition of $\Homeo_+(K)$.) Let $g\in\Homeo_+(K)$ fix $\Wild(K)$ pointwise. We construct a path in $\Homeo(K)$ from $\id_K$ to $g$ that fixes $\Wild(K)$ pointwise. Identify $K$ with $\R/\Z$. Since $g$ preserves orientation, it has a continuous increasing lift $\tilde g\from\R\to\R$ with $\tilde g(x+1)=\tilde g(x)+1$. If $\Wild(K)\ne\emptyset$, choose the lift so that it fixes one point $x_0$ over $\Wild(K)$. Then it fixes every point $x$ over $\Wild(K)$: adding an integer to $x$ we may assume $x_0\le x<x_0+1$, so $x_0\le\tilde g(x)<x_0+1$, and $\tilde g(x)-x$ is an integer, hence $0$. The maps $x\mapsto(1-t)x+t\tilde g(x)$ are increasing and commute with $x\mapsto x+1$, so they induce the required path. So the last statement of the theorem follows from the first.
+
+Now let $(g_t)$ be a path in $\Homeo(K)$ with $g_0=\id_K$ such that every $g_t$ fixes $\Wild(K)$ pointwise. We extend it to a $K$-preserving isotopy.
+
+\step{Case 1: $\Wild(K)=\emptyset$.} Then $K$ is tame (T6), so it has a tube $\varphi\from K\times D^2\to\R^3$, an embedding onto a closed neighborhood of $K$ with $\varphi(v,0)=v$, where $D^2$ is the closed unit disk. Put $H_t\varphi(v,z)=\varphi(g_{t(1-|z|)}(v),z)$, and let $H_t$ be the identity outside the tube.
+
+\step{Case 2: $\Wild(K)\ne\emptyset$.} Let $J=K\sm\Wild(K)$. Every $g_t$ maps $J$ onto itself. The set $J$ is closed in the open $3$-manifold $\Omega=\R^3\sm\Wild(K)$, and it is a locally flat $1$-manifold there. By (T6), in the form valid for closed subsets of arbitrary $3$-manifolds \cite{Moise54}, there is a homeomorphism of $\Omega$ that carries $J$ onto a locally finite PL $1$-submanifold. A regular neighborhood of the latter is a disjoint union of $D^2$-bundles over open intervals, which are trivial. So $J$ has a closed tubular neighborhood, given by an embedding $\varphi\from J\times D^2\to\Omega$ onto a closed subset of $\Omega$ with $\varphi(v,0)=v$. We may replace $\varphi(v,z)$ by $\varphi(v,\lambda(v)z)$ with a continuous function $\lambda\from J\to(0,1]$. (Such a $\lambda$ exists: $m(v,s)=\diam\varphi(\{v\}\times sD^2)$ is continuous on $J\times[0,1]$ with $m(v,0)=0$, so $\{(v,s):m(v,s)<\frac12\dist(v,\Wild(K))\}$ is an open neighborhood of $J\times\{0\}$, and a partition of unity on $J$ gives $\lambda$ with graph in it; here we use that $m(v,s)$ is nondecreasing in $s$, so the set is a union of segments $\{v\}\times[0,s_v)$.) So we may assume that
+\begin{equation}\label{eq:thintube}
+\diam\varphi(\{v\}\times D^2)\le\tfrac12\dist(v,\Wild(K))\qquad\text{for all }v\in J.
+\end{equation}
+Define $H_t\varphi(v,z)=\varphi(g_{t(1-|z|)}(v),z)$, and let $H_t$ be the identity on the rest of $\R^3$. This is continuous on $\Omega\times[0,1]$. Let $w\in\Wild(K)$ and let $x_n=\varphi(v_n,z_n)\to w$. By \cref{eq:thintube}, $|x_n-v_n|\le\frac12|v_n-w|$, so $|v_n-w|\le2|x_n-w|\to0$. Since $(v,s)\mapsto g_s(v)$ is uniformly continuous on $K\times[0,1]$ and $g_s(w)=w$, we get $g_s(v_n)\to w$ uniformly in $s$, and by \cref{eq:thintube} again $H_t(x_n)\to w$ uniformly in $t$. So $H$ is continuous on $\R^3\times[0,1]$. The map $(v,s)\mapsto(g_s(v),s)$ is a continuous bijection of the compact space $K\times[0,1]$, hence a homeomorphism. So $(v,s)\mapsto g_s^{-1}(v)$ is continuous, and $g_s^{-1}$ fixes $\Wild(K)$. Hence $H_t^{-1}\varphi(v,z)=\varphi(g^{-1}_{t(1-|z|)}(v),z)$, and the argument above, with $g_s^{-1}$ in place of $g_s$, shows that $(x,t)\mapsto H_t^{-1}(x)$ is continuous on $\R^3\times[0,1]$. Hence $H$ is a $K$-preserving isotopy with $H_t|_K=g_t$ for all $t$. Case 1 is the same, without the points $w$.
+\end{proof}
+
+\begin{remark}\label{rem:continuous}
+The same proof works for a compact $1$-manifold $K$ (a link or an arc) in any $3$-manifold without boundary, using a metric on $M$; for an arc, replace $\Wild(K)$ by $\Wild(K)\cup\partial K$. In Case 2 the path $g_t$ constructed from $g$ and the homeomorphism $H_1$ depend continuously on $g$. So if $\Wild(K)\neq\emptyset$, the homeomorphisms of $K$ in \cref{thm:image} can be extended to $\R^3$ \emph{simultaneously and continuously}. The extension is not claimed to respect composition.
+\end{remark}
+
+Let $\Ps$ be the group of all $H_1$, where $H$ runs over the $K$-preserving isotopies.
+
+\begin{corollary}\label{cor:orbits}
+The orbits of $\Ps$ on $K$ are the single wild points and the components of $K\sm\Wild(K)$. If $K$ is ambiently homogeneous, then either $K$ is tame and $\Ps$ induces all of $\Homeo_+(K)$, or $K$ is wild and $\Ps$ acts trivially on $K$.
+\end{corollary}
+\begin{proof}
+Products and inverses of $K$-preserving isotopies are $K$-preserving isotopies, so $\Ps$ is a group. By \cref{cor:pinned} the orbit of a wild point is that point. Let $x\in K\sm\Wild(K)$, and let $J$ be the component of $K\sm\Wild(K)$ that contains $x$. If $H$ is a $K$-preserving isotopy, then the path $t\mapsto H_t(x)$ lies in $K\sm\Wild(K)$, since $H_t$ is injective and fixes $\Wild(K)$ pointwise. So $H_1(x)\in J$. Conversely, let $v\in K\sm\Wild(K)$. We identify $K$ with $\R/\Z$ and write $\|\cdot\|$ for the distance to $0$ in $\R/\Z$. Since $\Wild(K)$ is closed, there is $\eps>0$ such that $\|y-v\|\ge\eps$ for all $y\in\Wild(K)$. The function $\psi(y)=\max(0,\eps-\|y-v\|)$ has Lipschitz constant $1$. So for $|c|<1$ the maps $y\mapsto y+tc\,\psi(y)$, $0\le t\le1$, are a path in $\Homeo(K)$ that starts at $\id_K$ and fixes $\Wild(K)$ pointwise. By \cref{thm:image} it is realized by a $K$-preserving isotopy, and $H_1(v)=v+c\eps$. So the orbit of $v$ contains a neighborhood of $v$ in $K$. Hence the orbits in $K\sm\Wild(K)$ are open, and since $J$ is connected, it lies in one orbit.
+
+Now let $K$ be ambiently homogeneous. If $K$ has a wild point, all its points are wild, and $\Ps$ acts trivially by \cref{cor:pinned}. Otherwise $K$ is tame by (T6), and \cref{thm:image} with $\Wild(K)=\emptyset$ gives all of $\Homeo_+(K)$.
+\end{proof}
+
+\subsection{Toroidal knots, and knots that pierce no disk}\label{sec:toroidal}
+Many wild knots are constructed as intersections $K=\bigcap_iT_i$ of solid tori $T_0\supset T_1\supset\cdots$ with $T_{i+1}\subset\inn T_i$. Such knots are called \emph{toroidal}; see \cite{BSG21} for a recent study. They are the model for the general proof. For a toroidal knot the boundaries $\partial T_i$ are embedded tori around $K$ from the start. In the general case no such tori are given, and \cref{prop:torus} produces them around the closed-up curve $\Khat$. Two solid tori $T_{i+1}\subset\inn T_i$ are \emph{concentric} if $T_i\sm\inn T_{i+1}\cong\TT^2\times[0,1]$. A toroidal knot is wild if no two of the tame tori $T_i$ are concentric. This goes back to C.~H.~Edwards \cite{CHEdwards}; see also \cite[Cor.~2.1]{Shilepsky74}. We include a short proof below. We obtain:
+
+\begin{corollary}[toroidal knots]\label{cor:toroidal}
+Let $T_0\supset T_1\supset\cdots$ be tame solid tori in $\R^3$, each in the interior of the previous one and no two of them concentric, such that $K=\bigcap_iT_i$ is a simple closed curve. Then $K$ is not isotopically homogeneous. If $K$ is ambiently homogeneous, every $K$-preserving isotopy is the identity on $K$ at all times.
+\end{corollary}
+\begin{proof}
+We first prove a statement about concentric tori. \emph{Let $R_0\subset\inn R_1$ be concentric tame solid tori in $\R^3$, and let $T$ be a tame solid torus with $R_0\subset\inn T$ and $T\subset\inn R_1$. Then $T$ is concentric with both $R_0$ and $R_1$.} Let $Q=R_1\sm\inn R_0\cong\TT^2\times[0,1]$, $\Sigma=\partial T$ and $P=T\sm\inn R_0$. We may take a PL structure on $Q$ in which the bicollared torus $\Sigma$ is a PL surface \cite{Moise54}. The oriented compact manifold $P\subset Q$ has boundary $\Sigma\sqcup\partial R_0$, so $[\Sigma]=\pm[\partial R_0]$ is a generator of $H_2(Q)\cong\Z$. The torus $\Sigma$ is incompressible in $Q$: otherwise surgery along a compressing disk gives a $2$-sphere in $Q$ that is homologous to $\Sigma$. Since $Q$ is irreducible, this sphere bounds a ball, and $[\Sigma]=0$, a contradiction. By Waldhausen \cite[Cor.~3.2, p.~65]{Waldhausen68}, applied from both ends of $\TT^2\times[0,1]$, $\Sigma$ is parallel in $Q$ to $\partial R_0$ and to $\partial R_1$. Since $\Sigma$ separates $Q$ into two components, the two product regions are $P=T\sm\inn R_0$ and $R_1\sm\inn T$. This proves the statement.
+
+Now suppose that $K$ has no wild point. Then $K$ is tame (T6), so it has a tube $\varphi\from K\times D^2\to\R^3$ as in Case~1 of the proof of \cref{thm:image}, and we may take the solid tori $V_s=\varphi(K\times sD^2)$, $0<s\le1$, to be tame. Any two of them are concentric. The compact sets $T_i$ decrease to $K\subset\inn V_1$, so there is $i$ with $T_i\subset\inn V_1$. Let $j=i+1$. Since $K\subset T_{j+1}\subset\inn T_j$, there is $s$ with $V_s\subset\inn T_j$. By the statement for $V_s\subset T_i\subset V_1$, the tori $V_s$ and $T_i$ are concentric. By the statement for $V_s\subset T_j\subset T_i$, the tori $T_j$ and $T_i$ are concentric, a contradiction. So $K$ has a wild point.
+
+If $K$ were isotopically homogeneous, all its points would be locally flat by \cref{cor:bing}. So it is not. If $K$ is ambiently homogeneous, then all its points are wild, and the last claim is \cref{cor:pinned}.
+\end{proof}
+
+No assumption is made on the size of meridian disks of $T_i$. Many of the classical homogeneously embedded wild knots, such as Bothe's \cite{Bothe67}, are constructed as such intersections. That the knots of Bothe and Shilepsky are not isotopically homogeneous was announced in \cite{Shilepsky73}. (Our usage of ``toroidal'' follows \cite{BSG21}. In Bing's Problem~51 \cite[p.~373]{Lewis83} a toroidal curve is an intersection of nested solid tori with small meridional cross-sections, a stronger notion.) Bing's curve \cite{Bing56} is the classical example of a knot that pierces no (embedded) disk. Cannon's hypothesis (ii) concerns singular disks, and we do not know whether Bing's curve pierces a singular disk in Cannon's sense, so his theorem does not apply to it in any obvious way. A knot pierces an embedded disk at each locally flat point (see the proof below). Hence Bing's curve is wild at every point, and \cref{cor:pinned} gives:
+
+\begin{corollary}\label{cor:bingcurve}
+If a simple closed curve $K\subset\R^3$ pierces no disk, then every $K$-preserving isotopy is the identity on $K$ at all times.
+\end{corollary}
+\begin{proof}
+By \cref{cor:pinned} it suffices to show that $K$ pierces a disk at each locally flat point $p$. Let $W$ be an open neighborhood of $p$ with $(W,W\cap K)\cong(\R^3,\R)$, and let $D\subset W$ correspond to a flat disk with center $p$ orthogonal to the line. Then $K\cap D=\{p\}$. The inclusion of the circle that corresponds to $\partial D$ into the complement of the line in $\R^3$ is a homotopy equivalence. By \cref{lem:meridian} there is a loop in $W\sm K$ with linking number $1$. It is homotopic in $W\sm K$ to a power of $\partial D$. So $\lk(\partial D,K)=\pm1$.
+\end{proof}
+
+\subsection{Homeomorphisms that extend, but not continuously}
+Let $\mathcal H=\{h\in\Homeo(\R^3):h(K)=K\}$ with the compact-open topology. It is a topological group \cite{Arens46}, and it is separable and metrizable as a subspace of the separable metrizable space $C(\R^3,\R^3)$ with the compact-open topology. A path in $\mathcal H$ that starts at $\id$ is the same as a $K$-preserving isotopy.
+
+Bothe constructed a wild knot $K$ for which \emph{every} homeomorphism of $K$ extends to $\R^3$ \cite{Bothe67}. A natural question in the spirit of \cite{Bothe67} is whether the extensions can be chosen so that a group of homeomorphisms of $K$ is mapped isomorphically, as a topological group, into $\Homeo(\R^3)$.
+
+\begin{corollary}\label{cor:lift}
+Let $K\subset\R^3$ be wild at every point, and let $\Gamma\subset\Homeo(K)$ be a subgroup that contains a nonconstant path, for example the rotation group of $K$ in some parametrization. Then there is no continuous map $s\from\Gamma\to \mathcal H$ with $s(\gamma)|_K=\gamma$ for all $\gamma\in\Gamma$.
+\end{corollary}
+\begin{proof}
+Let $\gamma_t$ be a nonconstant path in $\Gamma$. Given $s$, the maps $s(\gamma_t)s(\gamma_0)^{-1}$ would form a $K$-preserving isotopy whose restriction to $K$ is not constant, against \cref{cor:pinned}.
+\end{proof}
+
+So the answer to this question is negative whenever $K$ is wild at every point and the group contains a nonconstant path, in particular for the full group $\Homeo(K)$ and for the group of rotations. The assumption that $K$ is wild \emph{at every point} is needed. If $\Wild(K)\ne K$, every flow on $K$ that fixes $\Wild(K)$ pointwise (for instance one supported in a component of $K\sm\Wild(K)$) extends to a flow on $\R^3$: use the formula of the proof of \cref{thm:image} with the flow in place of $g_t$; since $z$ is not moved, $H_{s+t}=H_sH_t$.
+
+\begin{corollary}\label{cor:components}
+Let $K\subset\R^3$ be wild and ambiently homogeneous. Then the set $\pi_0(\mathcal H)$ of path components of $\mathcal H$ has the cardinality of the continuum, and $\mathcal H$ is not locally path connected at any point. For Bothe's knot \cite{Bothe67} the restriction map induces a surjection of the group $\pi_0(\mathcal H)$ of path components onto $\Homeo(K)$.
+\end{corollary}
+\begin{proof}
+By \cref{cor:pinned} two elements of $\mathcal H$ in the same path component have the same restriction to $K$. Since $\mathcal H$ is transitive on $K$, there are at least continuum many different restrictions; and $|\mathcal H|$ is at most the continuum because a homeomorphism of $\R^3$ is determined by its values on a countable dense set. If $\mathcal H$ were locally path connected at some point, it would be so at every point, since it is a topological group; then its path components would be open, and $\mathcal H$ is separable and metrizable, so it has at most countably many disjoint nonempty open sets. The last claim holds because every homeomorphism of $K$ extends.
+\end{proof}
+
+This contrasts with homeomorphism groups of compact manifolds, which are locally contractible \cite[Cor.~1.1]{EdwardsKirby}.
+
+\subsection{One-dimensional orbits}
+\begin{corollary}\label{cor:orbit}
+Let a topological group $\mathcal G$ act continuously on a $3$-manifold $M$ without boundary, and let $K\subset M$ be a $\mathcal G$-invariant $1$-manifold. If $p\in K$ is not an endpoint of $K$ and is moved by an element of the path component of the identity of $\mathcal G$, then $K$ is locally flat at $p$. In particular, every orbit of a path connected group that is a $1$-manifold is locally flat.
+\end{corollary}
+\begin{proof}
+Choose $\gamma$ with $\gamma p\neq p$ and a path $\gamma_t$ from the identity to $\gamma$. The maps $x\mapsto\gamma_tx$ preserve $K$ and form a motion of $p$. Apply \cref{thm:main}. For the last statement, note that an orbit is homogeneous, so it has no endpoints, and every point of a nondegenerate orbit is moved by some element of the group.
+\end{proof}
+For a flow this is classical, by the theory of local cross sections \cite{Whitney33}. Near a nonstationary point the flow has a flow box $\Sigma\times(-\eps,\eps)$ with a local cross section $\Sigma$, and in a $3$-manifold such a cross section is a surface. \Cref{thm:main} may be regarded as an extension of this fact to motions without a group law. In dimension four a local cross section need not be a manifold, and the corollary fails even for circle actions: Cannon and Daverman \cite{CannonDaverman} constructed flows on manifolds of higher dimension for which every orbit is wild, and \cref{thm:high} gives simple examples in $\R^4$.
+
+\subsection{One-dimensional laminations}
+The next corollary extends \cref{thm:main} from curves to sets that are locally a product of a totally disconnected set and an arc, for example solenoids. Let $C$ be a subset of a $3$-manifold $M$ without boundary, and let $p\in C$. Suppose that $p$ has an open neighborhood $D$ in $M$ with a homeomorphism $\chi\from Z\times(-1,1)\to D\cap C$, where $Z$ is totally disconnected and $\chi(z_0,0)=p$. We call $J=\chi(\{z_0\}\times(-1,1))$ the \emph{local leaf} of $p$.
+
+\begin{corollary}\label{cor:lamination}
+Suppose that a motion $(U,H)$ as in \cref{def:movable}, with $C$ in place of $K$, moves $p$. Then the local leaf of $p$ is locally flat at $p$.
+\end{corollary}
+\begin{proof}
+As in the proof of \cref{lem:reduce} we may assume that $H_t(p)\neq p$ for all $t>0$. Choose $\eps>0$ and an open neighborhood $U'\subset D\cap U$ of $p$ with $H_t(U')\subset D$ for $t\le\eps$. If $x\in U'\cap C$, then $t\mapsto H_t(x)$ is a path in $D\cap C\cong Z\times(-1,1)$, so its $Z$-coordinate is constant. Hence $H_t(x)\in J$ if and only if $x\in J$. If $x\in U'\sm C$, then $H_t(x)\notin C$. So $H_t^{-1}(J)\cap U'=U'\cap J$ for $t\le\eps$, and after rescaling time we have a motion of $p$ for the $1$-manifold $J$. Apply \cref{thm:main}.
+\end{proof}
+
+\subsection{One-dimensional continua}
+We prove \cref{thm:continua}. The argument combines \cref{thm:main} with known results on homogeneous continua. Its first two steps are intrinsic and standard. They are related to a problem of Ungar \cite[Problem~83]{Pearl03}, which asks whether a finite-dimensional continuum whose homogeneity is realized by homeomorphisms isotopic to the identity must be a manifold.
+
+\begin{proof}[Proof of \cref{thm:continua}]
+\step{Step 1: $C$ is locally connected.} Let $\mathcal Q$ be the group of all paths $h\from[0,1]\to\Homeo(C)$ with $h_0=\id$, with pointwise multiplication and the topology of uniform convergence. Since $C$ is compact, $\Homeo(C)$ is a Polish group, and so is $\mathcal Q$. It acts continuously on $C$ by $h\cdot x=h_1(x)$. This action is transitive, because $C$ is isotopically homogeneous. By the theorem of Effros \cite{Effros65}, see \cite[Thm.~1.1]{vanMill04}, it is micro-transitive: if $\mathcal N$ is a neighborhood of the identity in $\mathcal Q$, then $\mathcal N\cdot x$ is a neighborhood of $x$. Let $U$ be an open neighborhood of $x$, and take for $\mathcal N$ the set of all $h$ with $h_t(x)\in U$ for all $t$. Every point of $\mathcal N\cdot x$ is joined to $x$ by the path $h_t(x)$ in $U$. So $C$ is locally path connected. (This step does not use that $C$ has dimension one.)
+
+\step{Step 2: $C$ is a simple closed curve.} By theorems of Anderson \cite{Anderson58a,Anderson58}, a homogeneous locally connected continuum of dimension one is a simple closed curve or the Menger curve. Suppose that $C$ is the Menger curve, that is, the set of all $x\in[0,1]^3$ such that for each $n\ge0$ at most one of the numbers $3^nx_1,3^nx_2,3^nx_3$ has its fractional part in $(\frac13,\frac23)$. It contains the twelve edges of the cube. Let $S_1,S_2,S_3$ be the boundaries of the three faces of the cube that contain the vertex $y=(0,0,0)$. They are simple closed curves in $C$ with $S_1\cap S_2\cap S_3=\{y\}$. Let $h_t$ be a path in $\Homeo(C)$ with $h_0=\id$. For each $t$ the loops $S_i$ and $h_t(S_i)$ are freely homotopic in $C$, and both are embedded. We claim that they have the same image; this is a special case of \cite[Thm.~3.9]{CannonConner}. Let $f,g\from\R/\Z\to C$ be freely homotopic embeddings, and suppose that $f(s_0)$ is not in the image of $g$. Choose a neighborhood of $f(s_0)$ in the image of $f$ that misses the image of $g$, and a map $\phi$ from the union of the two images to $\R/\Z$ that is $0$ outside this neighborhood and for which $\phi\circ f$ has degree $1$. Since $C$ has dimension one, $\phi$ extends to a map $\Psi\from C\to\R/\Z$ \cite[Thm.~VI.4]{HurewiczWallman}. Then $\Psi\circ f$ has degree $1$ and $\Psi\circ g$ has degree $0$, although they are homotopic, a contradiction. By symmetry this proves the claim. So $h_t(S_i)=S_i$ for $i=1,2,3$, and $h_t(y)=y$. So no isotopy of $C$ moves $y$, a contradiction. (More is known: the homeomorphism group of the Menger curve is totally disconnected \cite{Brechner66}; see also \cite{Brechner82,Dijkstra05}.)
+
+Steps~1 and~2 do not use the ambient manifold $M$. They show that a one-dimensional continuum that is homogeneous under homeomorphisms in the path component of the identity of $\Homeo(C)$ is a simple closed curve. This is the one-dimensional case of Ungar's question \cite[Problem~83, p.~174]{Pearl03} mentioned above; it follows quickly from known results and is probably known to experts, but we have not found it in print.
+
+\step{Step 3: $C$ is tame.} Apply \cref{cor:bing}.
+\end{proof}
+
+%=====================================================================
+\section{Other dimensions}\label{sec:high}
+
+In dimension three, locally movable points of $1$-manifolds are locally flat. We now show that this fails in all higher dimensions, already for orbits of circle actions. The idea goes back to the work of Andrews and Curtis \cite{AndrewsCurtis}, and the local model below is that of Rushing \cite[Example~2.6.5, p.~89]{Rushing73}. Shrink a wild arc $\alpha\subset\R^m$ to a point. The quotient $\R^m/\alpha$ may fail to be a manifold at the point $[\alpha]$, but its product with a line is $\R^{m+1}$. So $\{[\alpha]\}\times\R$ is a line in $\R^{m+1}$. Translations move it along itself, although the space around it is bad at every point; see \cref{fig:dim4}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\begin{scope}
+\fill[gray!12] (0,0) circle (1.2); \draw (0,0) circle (1.2);
+\draw[very thick,blue!60!black] (-.75,0) .. controls (-.6,.35) and (-.45,-.35) .. (-.3,.15) .. controls (-.2,.6) and (.1,-.6) .. (.15,0) .. controls (.2,.4) and (.35,-.3) .. (.45,.1) .. controls (.5,.25) and (.58,-.1) .. (.65,0);
+\node at (0,-.75) {$\alpha$}; \node at (0,-1.6) {$B^m$};
+\end{scope}
+\draw[->,thick] (1.6,0)--(2.6,0) node[midway,above,font=\small] {shrink $\alpha$};
+\begin{scope}[xshift=4.2cm]
+\fill[gray!12] (0,0) circle (1.2); \draw (0,0) circle (1.2);
+\fill[red!75!black] (0,0) circle (2.4pt) node[below=3pt,black] {$[\alpha]$};
+\node at (0,-1.6) {$Q=B^m/\alpha$};
+\end{scope}
+\draw[->,thick] (5.8,0)--(6.8,0) node[midway,above] {$\times\,\Sph^k$};
+\begin{scope}[xshift=9.4cm]
+\fill[gray!12,even odd rule] (0,0) ellipse (2.2 and 1.25) (0,0) ellipse (.8 and .3);
+\draw (0,0) ellipse (2.2 and 1.25); \draw (0,0) ellipse (.8 and .3);
+\draw[very thick,red!75!black] (0,0) ellipse (1.5 and .78);
+\draw[->,thick] (2.45,-.55) arc (-25:25:2.7 and 1.3);
+\node[red!75!black] at (0,-1.02) {$K$};
+\node at (0,-1.65) {$Q\times\Sph^k\subset\Sph^n$};
+\end{scope}
+\end{tikzpicture}
+\caption{The construction for \cref{thm:high}. The sphere $K=\{[\alpha]\}\times\Sph^k$ is wild at every point, and rotations of the second factor move it along itself.}
+\label{fig:dim4}
+\end{figure}
+
+\begin{lemma}\label{lem:arc}
+Let $m\ge3$ and let $\alpha\subset\R^m$ be an arc such that $\R^m\sm\alpha$ is not simply connected. Then every open set $V\supset\alpha$ contains a loop in $V\sm\alpha$ that is not null-homotopic in $\R^m\sm\alpha$.
+\end{lemma}
+\begin{proof}
+Suppose that $V\supset\alpha$ is open and every loop in $V\sm\alpha$ is null-homotopic in $\R^m\sm\alpha$. We show that every loop $\lambda\from[0,1]\to\R^m\sm\alpha$ is null-homotopic there. Since $m\ge3$, the space $B\sm\alpha$ is path connected for every open ball $B$ \cite[Thm.~IV.4, Cor.~1]{HurewiczWallman}. In particular $\R^m\sm\alpha$ is path connected, so it is then simply connected, a contradiction. Choose $\delta>0$ such that every open ball of radius $6\delta$ that meets $\alpha$ lies in $V$. Then every loop in $B\sm\alpha$, for a ball $B$ of radius $6\delta$, is null-homotopic in $\R^m\sm\alpha$: if $B$ meets $\alpha$, by assumption, and otherwise because $B$ is convex.
+
+Let $f(s,t)=(1-t)\lambda(s)+t\lambda(0)$ for $s,t\in[0,1]$. Take a grid $(s_i,t_j)$, $0\le i\le n$, $0\le j\le q$, in the square such that the values of $f$ at neighboring grid points, and the values of $\lambda$ on each $[s_i,s_{i+1}]$, differ by less than $\delta$. For $j\ge1$ choose a point $v_{ij}\in\R^m\sm\alpha$ with $|v_{ij}-f(s_i,t_j)|<\delta$ for each $i$, and join $v_{ij}$ to $v_{i+1,j}$ by a path in $\R^m\sm\alpha$ in the ball of radius $2\delta$ around $f(s_i,t_j)$. For $j=0$ let $v_{i0}=\lambda(s_i)$, with the restrictions of $\lambda$ as paths. Join also $v_{ij}$ to $v_{i,j+1}$ by a path in $\R^m\sm\alpha$ in the ball of radius $2\delta$ around $f(s_i,t_j)$. The boundary of each small square is a loop in a ball of radius $6\delta$, so it is null-homotopic in $\R^m\sm\alpha$. Hence $\lambda$ is homotopic in $\R^m\sm\alpha$, with fixed endpoints, to the composition of the paths on the other three sides of the square. On these sides $f=\lambda(0)$, so this composition lies in one ball of radius $6\delta$ and is null-homotopic.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:high}]
+Let $m=n-k\ge3$. There is an arc $\alpha\subset\R^m$ whose complement is not simply connected, by Fox and Artin \cite[Example~1.1]{FoxArtin} for $m=3$ and Blankinship \cite{Blankinship} for $m\ge4$. We may assume that $\alpha$ lies in the interior of the closed unit ball $B^m$. Let $Q=B^m/\alpha$ and
+\[ Z=(Q\times\Sph^k)\cup_{\Sph^{m-1}\times\Sph^k}(\Sph^{m-1}\times B^{k+1}).\]
+The group $SO(k+1)$ acts on $Z$ by its linear action on $\Sph^k$ and $B^{k+1}$.
+
+\emph{$Z$ is homeomorphic to $\Sph^n$.} By \cite{AndrewsCurtis}, $(\R^m/\alpha)\times\R\cong\R^{m+1}$. Since $k\ge1$, $\inn Q\times\Sph^k$ is locally homeomorphic to $(\R^m/\alpha)\times\R\times\R^{k-1}\cong\R^n$. Near $\partial Q\times\Sph^k$ the space $Q$ coincides with $B^m$, so $Z$ is also a manifold along the gluing locus, and $Z$ is a closed $n$-manifold. The arc $\alpha$ is a closed AR in the AR $B^m$, so the pair $(B^m,\alpha)$ has the homotopy extension property by Borsuk's theorem \cite[Ch.~IV]{Hu65}. Since $\alpha$ is contractible, the quotient map $B^m\to Q$ is a homotopy equivalence \cite[Prop.~0.17]{HatcherAT}, so $Q$ is contractible. Write $Z=Z_1\cup Z_2$ with $Z_1=Q\times\Sph^k\simeq\Sph^k$ and $Z_2=\Sph^{m-1}\times B^{k+1}\simeq\Sph^{m-1}$, glued along the bicollared $Z_1\cap Z_2=\Sph^{m-1}\times\Sph^k$. Since $m\ge3$, $Z_2$ is simply connected and $\pi_1(Z_1\cap Z_2)\to\pi_1(Z_1)$ is onto, so $\pi_1(Z)=1$ by van Kampen's theorem. The Mayer--Vietoris sequence gives $H_*(Z)\cong H_*(\Sph^n)$. So $Z$ is a homotopy $n$-sphere. By the topological Poincar\'e conjecture, proved by Freedman \cite{Freedman82} for $n=4$ and by Newman \cite{Newman66} for $n\ge5$, $Z\cong\Sph^n$.
+
+\emph{The action on $\R^n$.} The points of $\Sph^{m-1}\times\{0\}$ are fixed. Remove one of them. We obtain an action on $\R^n$, and $K=\{[\alpha]\}\times\Sph^k$ is one of its orbits. Since $SO(k+1)$ is path connected and transitive on $\Sph^k$, $K$ is isotopically homogeneous.
+
+\emph{$K$ is wild at every point.} Suppose that $K$ is locally flat at $x=([\alpha],y)$. Then every neighborhood $O$ of $x$ contains a neighborhood $O'$ of $x$ such that loops in $O'\sm K$ are null-homotopic in $O\sm K$, since the complement of $\R^k$ in $\R^n$ is simply connected for $n-k\ge3$. Let $O=(\inn B^m/\alpha)\times Y$, where $Y$ is an open cell around $y$ in $\Sph^k$, and let $O'$ be as above. It contains $(V/\alpha)\times\{y\}$ for some open $V\supset\alpha$. A loop in $V\sm\alpha$ gives a loop in $O'\sm K$. It is null-homotopic in $O\sm K=(\inn B^m\sm\alpha)\times Y$, and hence, after projection, in $\R^m\sm\alpha$. This contradicts \cref{lem:arc}.
+
+\emph{Isotopies of $K$ extend.} Let $g_t$ be an isotopy of $\Sph^k$ with $g_0=\id$. Choose a continuous function $\lambda\from Q\to[0,1]$ with $\lambda([\alpha])=1$ and $\lambda=0$ near $\partial Q$. The maps $(q,y)\mapsto(q,g_{t\lambda(q)}(y))$ on $Q\times\Sph^k$, extended by the identity, form an isotopy of $Z$ that extends $g_t$ and fixes the point that we removed.
+\end{proof}
+
+\begin{remark}[earlier examples]\label{rem:earlier}
+Everywhere wild spheres obtained from the products $(\R^{n-1}/\alpha)\times\R\cong\R^n$ are in Rushing's book \cite[Examples~2.6.5, 2.6.8 and~2.6.9, pp.~89--90]{Rushing73}: first the line $\{[\alpha]\}\times\R$, then its products with Euclidean spaces, and then their one-point compactifications. The construction above differs from this in that the second factor is a sphere from the start, which makes the wild sphere an orbit of a compact group.
+
+Circles in dimension four occur in dynamics. Kwasik and Schultz \cite[\S1]{KwasikSchultz} consider the dogbone space $B$ of Bing \cite{Bing59E4}, which is not a manifold although $B\times\R\cong\R^4$. They note that $\Sph^1\times B$ is homeomorphic to $\Sph^1\times\R^3$, which therefore has a free circle action whose orbit space is not a manifold. (This does not say that the orbits are wild.) Cannon and Daverman \cite{CannonDaverman} constructed, for every smooth manifold $N$ without boundary of dimension at least three, a periodic flow on $N\times\Sph^1$ for which every orbit is a wild circle; the orbits are the fibers of a trivial circle bundle. (We rely here on the description in \cite[\S5.2]{Teixeira}.) For $N=\R^3$ this gives a wild isotopically homogeneous circle in $\R^4$, as follows. Let $\psi$ be such a flow on $\R^3\times\Sph^1$, let $J$ be one of its orbits, and regard $\R^3\times\Sph^1$ as an open subset of $\R^4$. Since the orbits are the fibers of a circle bundle, the map to the orbit space is proper, and the orbit space is a locally compact Hausdorff space. So there is a continuous function $\lambda\from\R^3\times\Sph^1\to[0,1]$ with compact support that is constant on each orbit and equal to $1$ on $J$. The maps $x\mapsto\psi_{\lambda(x)t}(x)$, extended by the identity, form a flow on $\R^4$ that preserves $J$ and is transitive on it. Since $J$ is wild at one point, it is wild at every point.
+
+Ferry and Pedersen \cite{FerryPedersen} constructed wild circles in $\Sph^n$ from finiteness obstructions in $\widetilde K_0(\Z\pi)$ and showed that, for trivially symmetric obstructions, their circles are \emph{isotopy homogeneous} (their term). Our examples are of a different, more elementary kind. For all $k\ge1$ and $n\ge k+4$ there are examples of yet another kind. If $\Sigma^d$, $d\ge3$, is a homology sphere that is not simply connected, then $\Sph^k*\Sigma$, an iterated suspension of $\Sigma$ with at least two suspensions, is homeomorphic to $\Sph^{k+d+1}$ by the double suspension theorem \cite{Edwards06,Cannon79}, and the sphere $\Sph^k$ is wild at every point and isotopically homogeneous, since $SO(k+1)$ acts on the join. For $k=1$ this is the suspension circle, which is homogeneous by ambient isotopy and not locally flat \cite[\S1.3, Thm.~3]{Edwards06}, hence wild at every point. That circle has a manifold mapping cylinder neighborhood; by a result of Bryant and Lacher quoted in \cite[\S1.3]{Edwards06}, such wild circles do not exist in dimensions $\le4$, so the circle of \cref{thm:high} in $\R^4$ is of a different nature.
+\end{remark}
+
+\begin{remark}[the pointwise statement in codimension two]\label{rem:codim2}
+\Cref{thm:main} has no analogue in codimension two for $n\ge4$. Let $K\subset\R^3$ be wild and ambiently homogeneous, and let $L=K\times\R^{n-3}\subset\R^n$. Translations in the second factor are motions of every point of $L$. But $L$ is not locally flat at any point: otherwise small loops near a point of $L$ with linking number zero would contract near that point in the complement of $L$ (at a locally flat point a small flat ball $O'$ has $O'\sm L\simeq\Sph^1$; $O'$ contains a product neighborhood, hence a loop $c\times\{s\}$ with $\lk=1$ by \cref{lem:meridian}, so $H_1(O'\sm L)\to H_1(\R^n\sm L)\cong\Z$ is an isomorphism, and a loop in $O'\sm L$ with linking number zero is null-homologous, hence null-homotopic, in $O'\sm L$), and after projection to $\R^3$ the same would hold for $K$ at some point, hence by homogeneity at every point. By (T1), $K$ would be tame. So the condition in \cref{q:codim} must be about moving \emph{every} point to every other one.
+\end{remark}
+
+\Cref{tab:dim} summarizes what we know about the existence of isotopically homogeneous wild spheres. For spheres of codimension one there is a result under a stronger hypothesis. Answering a question of Daverman \cite{Daverman78}, Garza \cite{Garza79} proved that a $2$-sphere in $\R^3$ is tame if every isotopy of the sphere extends to $\R^3$, and he remarks that the argument works for $(n-1)$-spheres in $\R^n$, $n\ne4$.
+
+\begin{table}[t]
+\caption{Wild spheres that are isotopically homogeneous.}
+\label{tab:dim}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+$\Sph^k\subset\R^n$ & Isotopically homogeneous wild embeddings & Source\\
+\midrule
+$k=1$, $n=2$ & none & Schoenflies theorem\\
+$k=1$, $n=3$ & none & \cref{cor:bing}\\
+$k=2$, $n=3$ & none if \emph{every} isotopy of the sphere extends; in general not known to the author & \cite{Garza79}; stated without proof in \cite{Shilepsky73}, see \cite[\S4.5]{Burgess75}\\
+$k\ge1$, $n\ge k+4$ & exist, as orbits of $SO(k+1)$ & iterated suspensions \cite{Edwards06,Cannon79}; \cref{thm:high}\\
+$k\ge1$, $n=k+3$ & exist, as orbits of $SO(k+1)$ & \cref{thm:high}; for the existence when $k=1$ see also \cite{CannonDaverman} and \cref{rem:earlier}\\
+$k=n-1$, $n\ge4$ & none for $n\ne4$ if \emph{every} isotopy of the sphere extends; otherwise not known to the author & \cite{Garza79}; \cref{q:codim}\\
+$k=n-2$, $n\ge4$ & not known to the author & \cref{q:codim}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================
+\section{Hypotheses and open questions}\label{sec:hyp}
+
+\subsection{Where each hypothesis is used}
+\Cref{tab:hyp} lists the hypotheses of \cref{thm:main} and the places where the proof needs them. The most important one is that $K$ is preserved at every time. For the knots of Bothe and Shilepsky there are single homeomorphisms $h$ of $\R^3$ that preserve $K$ and move a point $a$ to a nearby point $b$. With such an $h$ we can still construct $X$ and $\Khat$. But if we join $h$ to the identity by maps that do not preserve $K$, the swept torus \cref{eq:sweep} meets $\Khat$. Then the construction gives no torus in $X^\circ$ with \cref{eq:alpha}, no central element, and no folding map.
+
+\begin{table}[ht]
+\caption{The role of the hypotheses of \cref{thm:main}.}
+\label{tab:hyp}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Hypothesis & Where it is used, and what fails without it\\
+\midrule
+$H_t^{-1}(K)=U\cap K$ for \emph{all} $t$ & \Cref{lem:range,lem:step} (the track of $p$ stays in $K$), \cref{lem:periodic} ($\Tor$ avoids $\Khat$), \cref{lem:central,lem:transportlift} (the swept tori and the lifts lie in $M_0$), \cref{lem:Phi} ($\Phi$ and the homotopy $F_s$ avoid $K$). Fails for the knots of \cite{Bothe67,Shilepsky74} if only $t=0,1$ are required.\\
+$H_t$ is continuous in $t$ & \Cref{lem:step}, \cref{eq:T}, \cref{lem:Phi}.\\
+$H_t$ is an open embedding & $h=G_1$ is a gluing map in \cref{def:X}; the open embeddings $\Tor(\cdot,\tau)$ and the sections $\sigma_\tau$ in \cref{sec:central} and the folding map \cref{eq:Phi} use $G_\tau^{-1}$ for all $\tau$. By invariance of domain, (M1) only asks that each $H_t$ be injective.\\
+$H_t(p)\neq p$ for some $t$ & \Cref{lem:range}. Without it there is nothing to close up; the constant isotopy exists for every $K$.\\
+$K$ is a $1$-manifold near $p$ & \Cref{lem:reduce} and the choice of a clean step, which uses the order of an arc.\\
+$\dim M=3$ & (T2), (T3), (T4) in \cref{prop:torus,prop:region}, (T1), the loop theorem and the Poincar\'e conjecture in \cref{lem:solidtorus}, and $H_1(\R^3\sm K)\cong\Z$ in \cref{lem:meridian}. \Cref{thm:high} shows that the theorem fails for $\dim M\ge4$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+No assumption is made on neighborhoods of $K$: we do not ask that $K$ is toroidal, pierces a disk, or has thin tubes. The isotopy is not assumed to be uniformly continuous on $\R^3$ or to have compact support, since only its restriction to a small neighborhood of one point is used.
+
+\subsection{Open questions}
+\Cref{thm:main} deals with $1$-manifolds. Motions make sense for every closed subset of a manifold.
+
+\begin{question}[laminations]
+In the situation of \cref{cor:lamination}, let $Z$ be a Cantor set. Is $C$ near $p$ equivalent to the product of a Cantor set in a disk and an arc?
+\end{question}
+\Cref{cor:lamination} says that each local leaf near $p$ is locally flat. The question is whether nearby leaves can be straightened at the same time.
+
+\begin{question}[continua of dimension two]
+Let $C\subset\R^3$ be an isotopically homogeneous continuum of dimension two. Is $C$ a tame closed surface?
+\end{question}
+By Step 1 of the proof of \cref{thm:continua} such a continuum is locally connected. By a theorem of Prajs \cite{Prajs90} a homogeneous continuum in $\R^{n+1}$ that contains an $n$-cube is an $n$-manifold. So the first problem is to find a disk in $C$.
+
+\begin{question}[codimension one and two]\label{q:codim}
+Let $n\ge4$ and $k\in\{n-2,n-1\}$. Is there a wild embedding of $\Sph^k$ in $\R^n$ that is isotopically homogeneous?
+\end{question}
+This is the part of Lewis's Problem 168 that remains open here; the case $k=2$, $n=3$ is also open as far as we know (see \cref{tab:dim}). The construction in \cref{sec:high} does not help, since the quotient of a ball of dimension at most two by an arc in its interior is a ball. In codimension two there are ambiently homogeneous wild knots $\Sph^k\subset\Sph^{k+2}$ for $1\le k\le5$, constructed by Hinojosa and Verjovsky as limit sets of Kleinian groups \cite{HVhigh}. For $k=1$ they are not isotopically homogeneous, by \cref{cor:bing}; the same applies to the ambiently homogeneous wild knots in $\Sph^3$ arising as limit sets of Kleinian groups \cite{HV06}, on which every knot-preserving isotopy is constant. For $k\ge2$ we do not know.
+
+\begin{question}[weaker motions]
+In \cref{def:movable} replace open embeddings by continuous maps $H_t\from U\to M$ with $H_t^{-1}(K)=U\cap K$. If such a homotopy moves $p$, is $K$ locally flat at $p$? What if only $H_1$ is required to be an embedding?
+\end{question}
+Our proof uses embeddings at all times: for the gluing map $h$, for the neighborhoods $V_\tau$ in \cref{sec:central}, and for the inverse maps in the folding map.
+
+\begin{question}[groups that extend]
+Let $K$ be a wild knot for which every homeomorphism extends to $\R^3$, as in \cite{Bothe67}. Which finite subgroups $\Gamma\subset\Homeo(K)$ lift isomorphically to subgroups of $\Homeo(\R^3)$?
+\end{question}
+\Cref{cor:lift} excludes continuous lifts for all $\Gamma$ that contain a nonconstant path.
+
+\begin{question}[mapping class groups of wild knots]
+For an ambiently homogeneous wild knot the restriction to $K$ defines an action of $\pi_0(\mathcal H)$ on $K$, by \cref{cor:components}, and this action is transitive. Describe its kernel. How much of the knot does the group $\pi_0(\mathcal H)$ determine?
+\end{question}
+
+\begin{question}[a more elementary proof]
+The proof of \cref{thm:main} uses the equality of the singular and the Thurston norm and Stallings' fibration theorem (and, in the form given in \cref{sec:end}, the Poincar\'e conjecture, which can be avoided by \cref{rem:noperelman}). Is there a proof that uses only the methods of Dehn's lemma and the loop theorem?
+\end{question}
+
+\subsection{Relation to Shilepsky's paper}\label{sec:priority}
+Shilepsky's paper \cite{Shilepsky73}, based on his dissertation \cite{Shilepsky71}, is devoted to homogeneity by isotopy of simple closed curves and precedes this work. The special cases of our results that are proved there are due to Shilepsky, and we claim no priority for them. This applies in particular to parts of \cref{cor:toroidal}. The general theorem does not depend on that paper.
+
+%=====================================================================
+\section{Formalization in Lean 4}\label{sec:lean}
+
+A large part of this paper has been formalized in Lean~4 with the library Mathlib. The Lean code was written by Claude Opus~5.6 (Anthropic). The development is available at \url{https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem}, in the folder \texttt{lean/}. The formalization does not prove \cref{thm:main} or \cref{cor:bing} from the axioms of mathematics alone. It proves them \emph{from the outside theorems} listed below, which are not in Mathlib. This section says exactly what is proved, and from what. \Cref{sec:leanmap} gives the Lean name of every numbered result that is formalized.
+
+\subsection*{What is proved without hypotheses}
+The following are proved without hypotheses: \cref{lem:reduce,lem:range,lem:transport,lem:inverse,lem:step}; the statements on orientation and on the translation \cref{eq:translate} in \cref{sec:choices}; \cref{lem:tube,lem:X,lem:periodic,lem:Phi,lem:central}; the argument on the line in the proof of \cref{lem:globalgerm}; and \cref{lem:arc}. So the construction of the manifold $X$, of the periodic family $\Tor$ and of the folding map $\Phi$ from a motion is verified completely.
+
+Several theorems that this paper quotes and that are not in Mathlib are also proved in Lean, so they are not hypotheses: (T7), in two forms: a closed subset of a connected $3$-manifold that embeds in a circle does not separate it, and an arc does not separate a ball of $\R^m$, $m\ge3$; invariance of domain; the covering space that belongs to a subgroup of $\pi_1$, for $3$-manifolds; the two consequences of van Kampen's theorem used in \cref{lem:meridian,lem:solidtorus}; the fact that two maps into a $3$-manifold are homotopic if one of them has values in a compact set and they are sufficiently close; the finite generation of $\pi_1$ of a compact connected $3$-manifold; the theorem of Effros on transitive actions of Polish groups on compact metrizable spaces; and the two facts on dimension one used in Step~2 of the proof of \cref{thm:continua}, that is, the extension of maps to the circle and the claim on embedded loops. Among these, only the first form of (T7) is itself one of the compared theorems (see below); the others belong to the library and are used in the proofs of the compared theorems.
+
+\subsection*{What is proved from outside theorems}
+All other formalized results take one or more outside theorems as explicit hypotheses. Each hypothesis is a named proposition with its source; none is an axiom of the formal system. There are twenty of them.
+\begin{itemize}[leftmargin=1.5em]
+\item \Cref{thm:loops} uses thirteen: (T2), (T3), (T4), (T5), (T8), (T10), the splitting of $\pi_1$ along a sphere in (T9), and these textbook facts: $H_1(\R^3\sm K)\cong\Z$; $H_1(\R^3\sm C)=0$ for an arc $C$; the homology of the torus; intersection numbers with a torus; $\pi_1$ of a compact surface with nonempty boundary is free; the count of Betti numbers \cref{eq:betti}.
+\item \Cref{thm:main} uses all of these and two more: (T1), and the loop theorem in the form ``a compact $3$-manifold with one compressible torus as boundary is a $1$-handle attached to a manifold bounded by a sphere''. \Cref{cor:pinned,cor:bingcurve,cor:lift,cor:components,cor:orbit,cor:lamination} use nothing more.
+\item \Cref{cor:bing} uses in addition (T6) in $\R^3$. \Cref{thm:image} and \cref{cor:orbits} use tubular neighborhoods of the locally flat part of $K$ (and (T6) for the last sentence of \cref{cor:orbits}). \Cref{cor:product} uses the classification of annulus bundles, \cref{cor:toroidal} tubular neighborhoods and the theorem of Waldhausen on incompressible tori in $\TT^2\times[0,1]$, and \cref{thm:continua} the theorems of Anderson on homogeneous curves (and (T6) for tameness in $\R^3$).
+\end{itemize}
+In particular the formal proofs of \cref{thm:loops}, \cref{thm:main} and \cref{cor:bing} depend on the Poincar\'e conjecture. The way around it in \cref{rem:noperelman} is not formalized.
+
+A formal proof from hypotheses is only as good as the hypotheses. The hypotheses were written in the form in which the proof uses them. Some are the textbook statements. Others are consequences of the cited theorems, and then a short standard step, which this paper writes out in most cases, belongs to the hypothesis and is not checked by Lean. These steps are: the passage from closed manifolds to manifolds with boundary in (T2), that is, \cref{lem:normzero}; the count of intersection points in Step~3 and the equality $[S_i]=\pm\partial\gamma$ in Step~5 of the proof of \cref{prop:torus}; in the proof of \cref{prop:region}, the claim $\partial F\ne\emptyset$ of Step~3, and \cref{eq:betti} and the use of the exact sequence of $(X,X^\circ)$ in Step~4; attaching a ball and removing it again when (T10) is applied; cutting $W$ along the disk and attaching the handle in the proof of \cref{lem:solidtorus}; the part of the proof of \cref{cor:product} after $\pi_1(F)\cong\Z$; in the proof of \cref{cor:toroidal}, the choice of a PL structure, and the step from a torus that projects homeomorphically to $\TT^2$ to a level torus (a vertical isotopy, not written out in the proof); and the construction of the tube $\varphi$ in the proof of \cref{thm:image}. None of these steps uses the motion. All hypotheses were checked by further instances of the model that had not written the code. The printed sources were not opened for this purpose, except \cite[p.~65]{Waldhausen68}. For the following two sources this matters most, because the exact wording of the theorem is not known to us: \cite[Thm.~11.6]{Hempel76} and Moise \cite{Moise54} for noncompact curves.
+
+\subsection*{What is not formalized}
+\Cref{thm:high}; \cref{lem:normzero}, which is part of a hypothesis; the last sentence of \cref{cor:components}, on Bothe's knot; tameness (as opposed to local flatness at every point) in $3$-manifolds other than $\R^3$ in \cref{cor:bing,thm:continua}; \cref{rem:noperelman,rem:continuous,rem:codim2}, and the other remarks that are not in the table of \cref{sec:leanmap}; and the remark on flows after \cref{cor:lift}. In the Lean statements of \cref{cor:pinned,cor:orbits,cor:toroidal,cor:components}, ``$K$ is wild'' means that $K$ has a wild point; this agrees with the definition in the introduction by (T6).
+
+\subsection*{Form of the statements}
+Some Lean statements have a different form. First homology is the abelianized fundamental group, classes in $H^1$ are maps to $\R/\Z$, and neighborhoods in \cref{sec:tori} are regions as defined there. The theorem \texttt{section\_\allowbreak 4\_\allowbreak closing} asserts that there is a structure (\texttt{Closing}) with the properties proved in \cref{lem:X,lem:periodic,lem:Phi}, and the statements of \cref{sec:tori,sec:central,sec:region} hold for every such structure. \Cref{lem:central} says that $\zeta$ commutes with each $P\circ\omega$, which is what its proof shows. The Lean form of \cref{prop:lift} is the last sentence of the proposition; the lift is constructed in the proof. \Cref{prop:region}, \cref{rem:irreducible} and \cref{cor:product} are proved for all $S,W,S',W'$ as in \cref{prop:torus} in sufficiently small neighborhoods. The Lean proof of \cref{cor:toroidal} shows in another way that $\Sigma$ is incompressible in $Q$, without homology groups of degree two: a map $Q\to\R/\Z$ whose restriction to $\Sigma$ is null-homotopic can be changed to a map that is unchanged on one side of $\Sigma$ and null-homotopic on the other. So the original map has degree $0$ on the loops of one boundary torus of $Q$, hence on all loops. It follows that $H^1(Q)\to H^1(\Sigma)$ is injective, and so is $\pi_1(\Sigma)\to\pi_1(Q)$. In \cref{cor:lift,cor:components} the topology of $\mathcal H$ is the compact-open topology for $h$ and $h^{-1}$ together; for $\R^3$ this is the same as the compact-open topology \cite{Arens46}, which is not proved in Lean.
+
+\subsection*{Checks}
+The project uses Lean~4.35.0-rc2 and a fixed commit of Mathlib. The library and the file \texttt{Solution.lean} contain no \texttt{sorry}; in the statement file \texttt{Challenge.lean} the proofs are replaced by \texttt{sorry} on purpose. The command \texttt{\#print axioms} reports for each of the 46 compared theorems only the three standard axioms \texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice}. The file \texttt{Challenge.lean} contains all definitions, hypotheses and statements and imports only Mathlib; the tool Comparator confirms that the library proves exactly these statements, and the independent type checker Nanoda accepts the proofs. Comparator was run without its sandbox. No human has reviewed the Lean code.
+
+\section*{Use of artificial intelligence}
+The main model was Claude Opus~5.6 (Anthropic). The author proposed the problem to the model, gave the directions of the work and proposed the generalizations, in the chat with the model. The main writing of the paper and the proofs were done by Claude Opus~5.6.
+
+
+\appendix
+\section{Numbered results and Lean names}\label{sec:leanmap}
+The compared theorems are in the namespace \texttt{BingProblem.Paper}, and the definitions in \texttt{BingProblem}. The last column lists the hypotheses: L stands for all outside theorems used for \cref{thm:loops} in \cref{sec:lean} (the structure \texttt{LoopInputs}), and M for all those used for \cref{thm:main} (the structure \texttt{MainInputs}, which contains L). ``None'' means that the Lean theorem has no outside theorem among its hypotheses. Further abbreviations: arcs, $H_1(\R^3\sm C)=0$; torus, the homology of the torus; tubes, tubular neighborhoods; Anderson and Waldhausen, their theorems quoted in the proofs. A semicolon separates the entries of several Lean theorems. The names of the theorems follow the numbering of the results. The lemma \texttt{agree\_of\_same\_level} belongs to the library (namespace \texttt{BingProblem}) and is not among the compared theorems.
+
+\medskip
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Paper & Lean & Outside theorems\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+(T7) of \cref{tab:tools}, for subsets of $3$-manifolds that embed in a circle & \texttt{fact\_\allowbreak T7} & none\\
+\cref{def:isotopy} & \texttt{KIsotopy}, \texttt{IsotopicallyHomogeneous} & \\
+\cref{def:movable} & \texttt{IsMotion}, \texttt{LocallyMovable}, \texttt{LocallyFlatAt} & \\
+\cref{thm:main} & \texttt{theorem\_\allowbreak A} & M\\
+\cref{cor:bing} & \texttt{cor\_\allowbreak 1\_\allowbreak 3}; \texttt{cor\_\allowbreak 1\_\allowbreak 3\_\allowbreak manifold} & M, (T6); M\\
+\cref{thm:image} & \texttt{theorem\_\allowbreak B}, \texttt{theorem\_\allowbreak B\_\allowbreak endpoint} & M, tubes\\
+\cref{thm:continua} & \texttt{theorem\_\allowbreak C}; \texttt{theorem\_\allowbreak C\_\allowbreak R3}; \texttt{theorem\_\allowbreak C\_\allowbreak intrinsic} & M, Anderson; M, (T6), Anderson; Anderson\\
+\cref{thm:high} & -- & not formalized\\
+\cref{lem:reduce} & \texttt{lemma\_\allowbreak 2\_\allowbreak 1} & none\\
+\cref{lem:meridian} & \texttt{lemma\_\allowbreak 2\_\allowbreak 2} & arcs\\
+\cref{lem:normzero} & -- (its case of one torus is the hypothesis \texttt{TorusNormZero}, contained in L) & not formalized\\
+\cref{lem:range} & \texttt{lemma\_\allowbreak 3\_\allowbreak 1} & none\\
+\cref{lem:transport} & \texttt{lemma\_\allowbreak 3\_\allowbreak 2} & none\\
+\cref{lem:inverse} & \texttt{lemma\_\allowbreak 3\_\allowbreak 3}, \texttt{lemma\_\allowbreak 3\_\allowbreak 3\_\allowbreak injective} & none\\
+\cref{def:step} & \texttt{IsCleanStep} & \\
+\cref{lem:step} & \texttt{lemma\_\allowbreak 3\_\allowbreak 5} & none\\
+\cref{thm:loops} & \texttt{theorem\_\allowbreak 3\_\allowbreak 6}, \texttt{theorem\_\allowbreak 3\_\allowbreak 6\_\allowbreak oneALG} & L\\
+\Cref{sec:choices} & \texttt{sec\_\allowbreak 4\_\allowbreak 1\_\allowbreak orientation}, \texttt{sec\_\allowbreak 4\_\allowbreak 1\_\allowbreak translate} & none\\
+\cref{lem:tube} & \texttt{lemma\_\allowbreak 4\_\allowbreak 1} & none\\
+\cref{def:X} & \texttt{ClosedUp} & \\
+\cref{lem:X} & \texttt{lemma\_\allowbreak 4\_\allowbreak 3} & none\\
+\cref{lem:periodic} & \texttt{section\_\allowbreak 4\_\allowbreak closing} (fields \texttt{T}, \texttt{T\_\allowbreak mem}, \texttt{T\_\allowbreak deg}, \texttt{T\_\allowbreak emb}) & none\\
+\cref{lem:Phi} & \texttt{section\_\allowbreak 4\_\allowbreak closing} (fields $\Phi$, $\Phi$\texttt{\_K}, \texttt{fold}) & none\\
+\cref{eq:alpha} & \texttt{eq\_\allowbreak 4\_\allowbreak alpha} & torus\\
+\cref{def:deep} & \texttt{Closing.Deep} & \\
+\cref{lem:deep} & \texttt{lemma\_\allowbreak 5\_\allowbreak 2} & (T5), torus\\
+\cref{prop:torus} & \texttt{prop\_\allowbreak 5\_\allowbreak 3} & L\\
+\cref{lem:central} & \texttt{lemma\_\allowbreak 6\_\allowbreak 1} & none\\
+\cref{prop:lift} & \texttt{prop\_\allowbreak 6\_\allowbreak 2} (the last statement) & (T5)\\
+\cref{lem:transportlift,lem:cell,lem:hausdorff} & steps of the proof of \texttt{prop\_\allowbreak 6\_\allowbreak 2} & as above\\
+\cref{lem:globalgerm} & \texttt{agree\_\allowbreak of\_\allowbreak same\_\allowbreak level}, and a step of \texttt{prop\_\allowbreak 6\_\allowbreak 2} & none; as above\\
+\cref{prop:region} & \texttt{prop\_\allowbreak 7\_\allowbreak 1} & L\\
+\cref{rem:irreducible} & \texttt{remark\_\allowbreak 7\_\allowbreak 3} & L\\
+\cref{cor:product} & \texttt{cor\_\allowbreak 7\_\allowbreak 5} & L, annulus bundles\\
+\cref{rem:cyclic} & \texttt{remark\_\allowbreak 7\_\allowbreak 6} & L\\
+\cref{lem:solidtorus} & \texttt{lemma\_\allowbreak 8\_\allowbreak 1} & M\\
+\cref{cor:pinned} & \texttt{cor\_\allowbreak 9\_\allowbreak 1} & M\\
+\cref{cor:orbits} & \texttt{cor\_\allowbreak 9\_\allowbreak 3}; \texttt{cor\_\allowbreak 9\_\allowbreak 3\_\allowbreak homogeneous} & M, tubes; M, tubes, (T6)\\
+\cref{cor:toroidal} & \texttt{cor\_\allowbreak 9\_\allowbreak 4}; \texttt{cor\_\allowbreak 9\_\allowbreak 4\_\allowbreak wild} (the wildness of $K$) & M, tubes, Waldhausen; tubes, Waldhausen\\
+\cref{cor:bingcurve} & \texttt{cor\_\allowbreak 9\_\allowbreak 5} & M\\
+\cref{cor:lift} & \texttt{cor\_\allowbreak 9\_\allowbreak 6}, \texttt{cor\_\allowbreak 9\_\allowbreak 6\_\allowbreak group} & M\\
+\cref{cor:components} & \texttt{cor\_\allowbreak 9\_\allowbreak 7} (without the last sentence) & M\\
+\cref{cor:orbit} & \texttt{cor\_\allowbreak 9\_\allowbreak 8}, \texttt{cor\_\allowbreak 9\_\allowbreak 8\_\allowbreak orbit} & M\\
+\cref{cor:lamination} & \texttt{cor\_\allowbreak 9\_\allowbreak 9} & M\\
+\cref{lem:arc} & \texttt{lemma\_\allowbreak 10\_\allowbreak 1} & none\\
+\end{longtable}}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,2 @@
+declarations audited: 46 (expected 46)
+all audited declarations use only propext, Quot.sound, Classical.choice
