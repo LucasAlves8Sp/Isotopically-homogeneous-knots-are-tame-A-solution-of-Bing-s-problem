@@ -1,5 +1,7 @@
 # Isotopically homogeneous knots are tame: a solution of Bing's problem
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25620849.svg)](https://doi.org/10.5281/zenodo.25620849)
+[![Hexagon](https://img.shields.io/badge/hexagon-2612.07572-1d4ed8.svg)](https://hexagonmath.org/2612.07572)
 [![Lean 4](https://img.shields.io/badge/Lean_4-46_statements,_14_unconditional-2f6f4f.svg)](lean/)
 [![CI](https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem/actions/workflows/ci.yml/badge.svg)](https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem/actions/workflows/ci.yml)
 
@@ -12,6 +14,8 @@
 | | |
 | --- | --- |
 | Paper (PDF) | [`paper/Isotopically_Homogeneous_Knots_Are_Tame.pdf`](paper/Isotopically_Homogeneous_Knots_Are_Tame.pdf), preprint, not peer reviewed |
+| Zenodo | [doi:10.5281/zenodo.25620850](https://doi.org/10.5281/zenodo.25620850) (all versions: [10.5281/zenodo.25620849](https://doi.org/10.5281/zenodo.25620849)), published 25 December 2026 |
+| Hexagon preprint | [hexagon:2612.07572v1](https://hexagonmath.org/2612.07572) [math.GT], 25 December 2026 |
 | Lean formalization | [`lean/`](lean/); 46 statements compared by Comparator, main theorem `BingProblem.Paper.theorem_A`, Bing's problem `BingProblem.Paper.cor_1_3` |
 | Review and verification | [`REVIEW_AND_VERIFICATION.md`](REVIEW_AND_VERIFICATION.md) |
 | AI disclosure | [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) |
@@ -98,7 +102,7 @@ Lean `v4.35.0-rc2` and Mathlib at commit [`0653561`](https://github.com/leanprov
 | [`lean/reports/`](lean/reports/), [`lean/logs/`](lean/logs/) | Verification report, reviews by separate AI agents, logs of the last full run |
 | [`REVIEW_AND_VERIFICATION.md`](REVIEW_AND_VERIFICATION.md) | Coverage of the paper by the Lean code, divergences, checks |
 | [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) | Use of AI |
-| [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json) | Citation metadata (no DOI has been assigned yet) |
+| [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json) | Citation metadata |
 | [`LICENSE.md`](LICENSE.md) | CC BY 4.0 for the paper and texts; Apache-2.0 for the Lean code |
 
 ## The Lean formalization
@@ -151,15 +155,19 @@ bash scripts/verify_all.sh           # every check, logs in logs/verify-*/
 
 ## How to cite
 
-Lucas Alves de Almeida, *Isotopically homogeneous knots are tame: a solution of Bing's problem*, preprint, 2026.
+Lucas Alves de Almeida, *Isotopically homogeneous knots are tame: a solution of Bing's problem*, preprint, Zenodo, 2026. [doi:10.5281/zenodo.25620849](https://doi.org/10.5281/zenodo.25620849). Also hexagon:2612.07572.
+
+The DOI above always resolves to the latest version. Version 1 is [10.5281/zenodo.25620850](https://doi.org/10.5281/zenodo.25620850).
 
 ```bibtex
 @misc{AlvesdeAlmeida2026bing,
   author = {Alves de Almeida, Lucas},
   title  = {Isotopically homogeneous knots are tame: a solution of {Bing}'s problem},
   year   = {2026},
-  note   = {Preprint},
-  url    = {https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem}
+  publisher = {Zenodo},
+  note   = {Preprint, hexagon:2612.07572},
+  doi    = {10.5281/zenodo.25620849},
+  url    = {https://doi.org/10.5281/zenodo.25620849}
 }
 ```
 

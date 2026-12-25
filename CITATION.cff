@@ -7,8 +7,20 @@ authors:
     given-names: "Lucas"
     affiliation: "Independent researcher"
     orcid: "https://orcid.org/0009-0009-5606-7291"
-date-released: "2026-12-24"
+date-released: "2026-12-25"
 license: CC-BY-4.0
+version: v1
+doi: 10.5281/zenodo.25620849
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25620849
+    description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.25620850
+    description: "Zenodo, version 1"
+  - type: other
+    value: "hexagon:2612.07572"
+    description: "Hexagon preprint"
 repository-code: "https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem"
 keywords:
   - wild knot
