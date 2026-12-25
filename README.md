@@ -36,7 +36,7 @@ Section 9 draws consequences for ambiently homogeneous wild knots, toroidal knot
 2. **Closing up the motion** (Sections 3–4). The motion pushes a point $a$ of $K$ a short way to $b$. Cut out the piece of $K$ between them and glue its ends by the motion: $K$ becomes a closed curve $\widehat K$ in a new 3-manifold $X$, and the motion becomes a periodic family of local maps.
 3. **Embedded tori** (Section 5). A small loop around $K$ sweeps out a singular torus. A theorem of Gabai replaces it by embedded tori around $\widehat K$, as close to $\widehat K$ as we like.
 4. **A central element** (Section 6). The track of a point under the periodic family commutes with every small loop.
-5. **The region between two tori** (Section 7). It has a central element in its fundamental group, so by Stallings' theorem it fibers over the circle, and a count of Betti numbers shows that its fundamental group is $\mathbb Z^2$. So a loop that has linking number zero and does not go around $\\widehat K$ contracts there.
+5. **The region between two tori** (Section 7). It has a central element in its fundamental group, so by Stallings' theorem it fibers over the circle, and a count of Betti numbers shows that its fundamental group is $\mathbb Z^2$. So a loop that has linking number zero and does not go around $\widehat K$ contracts there.
 6. **Coming back** (Sections 7–8). A folding map $X\to\mathbb R^3$, built from the inverse motion, carries the contraction to a small ball and keeps it off $K$. This gives Theorem 3.6 (small loops contract), and with the loop theorem and Boyd–Wright, Theorem A.
 
 ## Dependencies
@@ -130,9 +130,9 @@ Here `IsotopicallyHomogeneous K` says that for all `p q ∈ K` there is a level-
 | Palomar-style run with external kernels | accepted (unsandboxed; not a submission to Palomar) |
 | `lake check --paranoid` on the whole export | not run (needs more memory than the 8 GB machine has) |
 | negative controls (a `sorry` in `Solution.lean`; an altered definition in `Challenge.lean`) | both rejected, as they should be |
-| GitHub Actions, sandboxed ([workflow](.github/workflows/ci.yml)) | configured to run on every push to `main`; no result recorded here yet |
+| GitHub Actions, sandboxed ([run 51715287308](https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem/actions/runs/51715287308)): clean build, axiom audit, Comparator, `lake check`, `lake comparator --paranoid`, Palomar-style run, negative controls | all passed (negative controls rejected); whole-export `lake check --paranoid` not run there (memory) |
 
-The [CI workflow](.github/workflows/ci.yml) runs the suite sandboxed on GitHub Actions, except the replay of the whole export. No result is recorded here yet. These checks show that the Lean proofs are complete. They say nothing about the truth of the 20 hypotheses, or about whether the Lean statements say what the paper says.
+The local runs were unsandboxed, because bubblewrap was not available where the code was written. The [CI workflow](.github/workflows/ci.yml) runs the suite sandboxed on GitHub Actions, except the replay of the whole export; the [run of 25 December 2026](https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem/actions/runs/51715287308) on commit `17c2c97` passed. These checks show that the Lean proofs are complete. They say nothing about the truth of the 20 hypotheses, or about whether the Lean statements say what the paper says.
 
 ## Building
 

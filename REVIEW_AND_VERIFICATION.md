@@ -121,8 +121,8 @@ All reviews were made by separate instances of Claude Opus 5.6 that had not writ
 | Palomar-style run with external kernels | accepted (unsandboxed; not a submission to Palomar) |
 | `lake check --paranoid` on the whole export | not run (needs more memory than the 8 GB machine has) |
 | negative controls (a `sorry` in `Solution.lean`; an altered definition in `Challenge.lean`) | both rejected, as they should be |
-| GitHub Actions, sandboxed ([workflow](.github/workflows/ci.yml)) | configured to run on every push to `main`; no result recorded here yet |
+| GitHub Actions, sandboxed ([run 51715287308](https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem/actions/runs/51715287308)): clean build, axiom audit, Comparator, `lake check`, `lake comparator --paranoid`, Palomar-style run, negative controls | all passed (negative controls rejected); whole-export `lake check --paranoid` not run there (memory) |
 
-The [CI workflow](.github/workflows/ci.yml) runs the suite sandboxed on GitHub Actions, except the replay of the whole export. No result is recorded here yet.
+The local runs were unsandboxed, because bubblewrap was not available where the code was written. The [CI workflow](.github/workflows/ci.yml) runs the suite sandboxed on GitHub Actions, except the replay of the whole export; the [run of 25 December 2026](https://github.com/LucasAlves8Sp/Isotopically-homogeneous-knots-are-tame-A-solution-of-Bing-s-problem/actions/runs/51715287308) on commit `17c2c97` passed.
 
-The unsandboxed runs were made where the code was written, because bubblewrap was not available there. The logs are in [`lean/logs/`](lean/logs/).
+The logs of the local run are in [`lean/logs/`](lean/logs/).
